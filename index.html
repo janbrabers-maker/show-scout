@@ -146,6 +146,10 @@ details.std summary{font-size:14px;color:var(--azure);cursor:pointer;padding:4px
 .poste{font-size:14px;line-height:1.5;color:#444;font-style:italic}
 .postd{font-size:12px;color:#6a6d60;margin-top:5px;font-style:normal}
 .savedat{font-size:11px;color:#8a8d80;margin-top:8px}
+.cinput{width:100%;padding:11px 12px;font-size:15px;border:1.5px solid var(--dove);border-radius:10px;background:#fff;margin-bottom:8px;font-family:inherit;color:var(--ink)}
+.cambtn{display:block;width:100%;border:1.5px dashed var(--azure);background:#fff;color:var(--azure);border-radius:12px;padding:14px;font-size:15px;margin-top:4px}
+.cardimg{width:100%;border-radius:12px;margin-top:10px;display:block;border:1px solid var(--dove)}
+.camrm{background:none;border:none;color:#8a2f0f;font-size:13px;padding:8px 0 0;text-decoration:underline}
 </style>
 <div class="ovl" id="detailOvl" hidden>
   <div class="bar"><h2 id="dName"></h2><button class="closebtn" id="dClose">&#215;</button></div>
@@ -242,6 +246,7 @@ details.std summary{font-size:14px;color:var(--azure);cursor:pointer;padding:4px
 <input type="file" id="packFile" accept=".json,application/json" hidden>
 <input type="file" id="listFile" accept=".csv,.xlsx,.xls,text/csv" hidden>
 <input type="file" id="notesFile" accept=".json,application/json" hidden>
+<input type="file" id="cardFile" accept="image/*" capture="environment" hidden>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -420,6 +425,26 @@ function openDetail(id){
   act.appendChild(ta);
   if(n.updatedAt)act.appendChild(el("div","savedat","Saved "+new Date(n.updatedAt).toLocaleString()));
   body.appendChild(act);
+
+  /* contact captured at the stand */
+  const con=el("div","sec");con.appendChild(el("h3",null,"Contact (fill in during or after the chat)"));
+  const c=n.contact||{};
+  [["cName","Name",c.name],["cRole","Role",c.role],["cEmail","Email",c.email],["cPhone","Phone",c.phone]].forEach(([cid,ph,val])=>{
+    const inp=el("input","cinput");inp.type=cid==="cEmail"?"email":(cid==="cPhone"?"tel":"text");
+    inp.placeholder=ph;inp.value=val||"";inp.autocapitalize=cid==="cEmail"?"off":"words";
+    inp.addEventListener("input",()=>{
+      const cur=(myNote(id)&&myNote(id).contact)||{};
+      cur[{cName:"name",cRole:"role",cEmail:"email",cPhone:"phone"}[cid]]=inp.value;
+      saveNote(id,{contact:cur},b.name,b.adhoc);
+    });
+    con.appendChild(inp);
+  });
+  const camBtn=el("button","cambtn",n.cardImg?"Retake business card photo":"\uD83D\uDCF7 Photo of business card");
+  camBtn.addEventListener("click",()=>{cardTarget={id,name:b.name,adhoc:b.adhoc};$("cardFile").click()});
+  con.appendChild(camBtn);
+  if(n.cardImg){const im=el("img","cardimg");im.src=n.cardImg;im.alt="Business card";con.appendChild(im);
+    const rm=el("button","camrm","Remove photo");rm.addEventListener("click",async()=>{await saveNote(id,{cardImg:null},b.name,b.adhoc);openDetail(id)});con.appendChild(rm)}
+  body.appendChild(con);
   otherNotes(id).forEach(o=>{
     if(!o.note&&!o.lead&&!o.visited&&!(o.steps&&o.steps.length))return;
     const ob=el("div","othernote");ob.appendChild(el("div","who",(o.author||"?")+(o.visited?" · visited":"")+(o.lead?" · lead":"")));
@@ -537,9 +562,18 @@ function exportPayload(){
 function exportText(){
   const p=exportPayload();
   const L=[p.showName+" — notes by "+p.author+" ("+new Date().toLocaleDateString()+")",""];
-  const leads=p.notes.filter(n=>n.lead),rest=p.notes.filter(n=>!n.lead&&(n.note||n.visited||(n.steps&&n.steps.length)));
-  if(leads.length){L.push("LEADS:");leads.forEach(n=>{L.push("• "+n.brandName+(n.steps&&n.steps.length?" ["+n.steps.join(", ")+"]":""));if(n.note)L.push("  "+n.note.replace(/\n/g,"\n  "))});L.push("")}
-  if(rest.length){L.push("OTHER VISITS:");rest.forEach(n=>{L.push("• "+n.brandName+(n.steps&&n.steps.length?" ["+n.steps.join(", ")+"]":""));if(n.note)L.push("  "+n.note.replace(/\n/g,"\n  "))})}
+  const hasC=n=>{const c=n.contact||{};return c.name||c.role||c.email||c.phone||n.cardImg};
+  const leads=p.notes.filter(n=>n.lead),rest=p.notes.filter(n=>!n.lead&&(n.note||n.visited||hasC(n)||(n.steps&&n.steps.length)));
+  function lineOf(n){
+    L.push("• "+n.brandName+(n.steps&&n.steps.length?" ["+n.steps.join(", ")+"]":""));
+    const c=n.contact||{};
+    const cl=[c.name,c.role,c.email,c.phone].filter(Boolean).join(" · ");
+    if(cl)L.push("  Contact: "+cl);
+    if(n.cardImg)L.push("  (business card photo in the .json file)");
+    if(n.note)L.push("  "+n.note.replace(/\n/g,"\n  "));
+  }
+  if(leads.length){L.push("LEADS:");leads.forEach(lineOf);L.push("")}
+  if(rest.length){L.push("OTHER VISITS:");rest.forEach(lineOf)}
   if(!leads.length&&!rest.length)L.push("No notes yet.");
   return L.join("\n");
 }
@@ -581,6 +615,36 @@ $("notesFile").addEventListener("change",async e=>{
     alert("Imported "+n+" notes from "+(p.author||"file")+".");renderList();
   }catch(err){alert("That is not a Show Scout notes file.")}
 });
+
+/* ================= business card photo ================= */
+let cardTarget=null;
+$("cardFile").addEventListener("change",async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f||!cardTarget)return;
+  try{
+    const dataUri=await compressImage(f,1400,0.72);
+    await saveNote(cardTarget.id,{cardImg:dataUri},cardTarget.name,cardTarget.adhoc);
+    openDetail(cardTarget.id);
+  }catch(err){alert("Could not read that photo.")}
+});
+function compressImage(file,maxSide,quality){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file);
+    const img=new Image();
+    img.onload=()=>{
+      try{
+        let w=img.naturalWidth,h=img.naturalHeight;
+        const sc=Math.min(1,maxSide/Math.max(w,h));
+        w=Math.round(w*sc);h=Math.round(h*sc);
+        const cv=document.createElement("canvas");cv.width=w;cv.height=h;
+        cv.getContext("2d").drawImage(img,0,0,w,h);
+        URL.revokeObjectURL(url);
+        res(cv.toDataURL("image/jpeg",quality));
+      }catch(e){rej(e)}
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("bad image"))};
+    img.src=url;
+  });
+}
 
 /* ================= QR ================= */
 $("qrBtn").addEventListener("click",()=>{$("qrOvl").hidden=false});
