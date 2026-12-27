@@ -83,7 +83,7 @@ button{font-family:inherit;cursor:pointer}
 .count{font-size:12px;color:#6a6d60;margin:6px 2px}
 .brow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:none;border-radius:12px;padding:13px 14px;margin-bottom:8px;box-shadow:0 1px 2px rgba(19,39,68,.07)}
 .brow .nm{font-weight:500;font-size:16px;color:var(--ink)}
-.brow .sub{font-size:12px;color:#6a6d60;margin-top:2px}
+.brow .sub{font-size:12px;color:#6a6d60;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brow .left{flex:1;min-width:0}
 .tags{display:flex;gap:5px;flex:none;align-items:center}
 .fit{font-family:'Space Grotesk';font-weight:700;font-size:13px;border-radius:7px;padding:3px 7px;color:#fff;background:#9aa0a6}
@@ -398,6 +398,7 @@ function openDetail(id){
   [["Category",b.category],["Price",b.priceRange],["Style",b.style],["Booth",b.booth],["Country",b.country]].forEach(([k,v])=>{if(v){const kv=el("div","kv");kv.appendChild(el("span","k",k));kv.appendChild(el("span",null,String(v)));prof.appendChild(kv)}});
   if(b.profile)prof.appendChild(el("p",null,b.profile));
   if(b.website&&String(b.website).indexOf("https://")===0){const a=el("a","weblink",b.website);a.href=b.website;a.target="_blank";a.rel="noopener";prof.appendChild(a)}
+  if(b.instagram&&String(b.instagram).indexOf("https://")===0){const a=el("a","weblink","Instagram: @"+b.instagram.split("/").filter(Boolean).pop());a.href=b.instagram;a.target="_blank";a.rel="noopener";a.style.display="block";a.style.marginTop="4px";prof.appendChild(a)}
   body.appendChild(prof);
   if(b.markets&&b.markets.length){const m=el("div","sec");m.appendChild(el("h3",null,"Wholesale markets today"));m.appendChild(el("p",null,b.markets.join(" · ")));body.appendChild(m)}
   if(b.post&&b.post.text){const po=el("div","sec");po.appendChild(el("h3",null,"Latest post (snapshot)"));po.appendChild(el("p","poste","\u201C"+b.post.text+"\u201D"));po.appendChild(el("div","postd",b.post.date||""));body.appendChild(po)}
