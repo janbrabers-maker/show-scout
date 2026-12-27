@@ -341,7 +341,7 @@ function passFilter(b,n,others){
   const anyVisited=(n&&n.visited)||others.some(o=>o.visited);
   switch(state.filter){
     case "must":return !!b.mustVisit;
-    case "fit":return (b.fit||0)>=75;
+    case "fit":return (b.fit||0)>=70;
     case "lead":return anyLead;
     case "visited":return anyVisited;
     case "unvisited":return !anyVisited;
