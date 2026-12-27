@@ -150,6 +150,8 @@ details.std summary{font-size:14px;color:var(--azure);cursor:pointer;padding:4px
 .cambtn{display:block;width:100%;border:1.5px dashed var(--azure);background:#fff;color:var(--azure);border-radius:12px;padding:14px;font-size:15px;margin-top:4px}
 .cardimg{width:100%;border-radius:12px;margin-top:10px;display:block;border:1px solid var(--dove)}
 .camrm{background:none;border:none;color:#8a2f0f;font-size:13px;padding:8px 0 0;text-decoration:underline}
+.agrow{display:flex;gap:8px;align-items:center;font-size:14px;margin:2px 0 10px;cursor:pointer}
+.agrow input{width:18px;height:18px;accent-color:#994214}
 </style>
 <div class="ovl" id="detailOvl" hidden>
   <div class="bar"><h2 id="dName"></h2><button class="closebtn" id="dClose">&#215;</button></div>
@@ -440,6 +442,14 @@ function openDetail(id){
     });
     con.appendChild(inp);
   });
+  const agRow=el("label","agrow");
+  const agCb=document.createElement("input");agCb.type="checkbox";agCb.checked=!!(c.isAgent);
+  agCb.addEventListener("change",()=>{const cur=(myNote(id)&&myNote(id).contact)||{};cur.isAgent=agCb.checked;saveNote(id,{contact:cur},b.name,b.adhoc);agencyInp.hidden=!agCb.checked});
+  agRow.appendChild(agCb);agRow.appendChild(el("span",null,"This contact is an agent, not in-house"));
+  con.appendChild(agRow);
+  const agencyInp=el("input","cinput");agencyInp.type="text";agencyInp.placeholder="Agency name";agencyInp.value=c.agency||"";agencyInp.hidden=!c.isAgent;
+  agencyInp.addEventListener("input",()=>{const cur=(myNote(id)&&myNote(id).contact)||{};cur.agency=agencyInp.value;saveNote(id,{contact:cur},b.name,b.adhoc)});
+  con.appendChild(agencyInp);
   const camBtn=el("button","cambtn",n.cardImg?"Retake business card photo":"\uD83D\uDCF7 Photo of business card");
   camBtn.addEventListener("click",()=>{cardTarget={id,name:b.name,adhoc:b.adhoc};$("cardFile").click()});
   con.appendChild(camBtn);
@@ -568,7 +578,8 @@ function exportText(){
   function lineOf(n){
     L.push("• "+n.brandName+(n.steps&&n.steps.length?" ["+n.steps.join(", ")+"]":""));
     const c=n.contact||{};
-    const cl=[c.name,c.role,c.email,c.phone].filter(Boolean).join(" · ");
+    let cl=[c.name,c.role,c.email,c.phone].filter(Boolean).join(" · ");
+    if(c.isAgent)cl+=(cl?" · ":"")+"AGENT"+(c.agency?" ("+c.agency+")":"");
     if(cl)L.push("  Contact: "+cl);
     if(n.cardImg)L.push("  (business card photo in the .json file)");
     if(n.note)L.push("  "+n.note.replace(/\n/g,"\n  "));
