@@ -12,7 +12,9 @@ const SHELL = [
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
-    caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())
+    caches.open(VERSION).then((c) =>
+      Promise.all(SHELL.map((u) => c.add(u).catch(() => {})))  /* one missing file must not block install */
+    ).then(() => self.skipWaiting())
   );
 });
 
