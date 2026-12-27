@@ -231,6 +231,15 @@ details.std summary{font-size:14px;color:var(--azure);cursor:pointer;padding:4px
 .qrclose{background:var(--beige);color:var(--blue);border:none;border-radius:10px;padding:12px 26px;font-family:'Space Grotesk';font-weight:700;font-size:15px}
 .idovl{position:fixed;inset:0;z-index:60;background:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px}
 .idovl h2{color:var(--beige);font-size:22px}
+.syncovl{position:fixed;inset:0;z-index:55;background:var(--blue);color:var(--beige);display:flex;flex-direction:column;justify-content:center;gap:10px;padding:26px;overflow:auto}
+.syncovl h2{font-size:22px;font-family:'Space Grotesk'}
+.syncovl p{font-size:13px;line-height:1.5;color:#cdd4de}
+.syncovl label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8fa0b8;margin-top:6px}
+.syncovl input{background:#1d3356;border:1px solid #2c4a7c;border-radius:10px;padding:12px;color:var(--beige);font-size:15px;width:100%}
+.syncovl .row{display:flex;gap:10px;margin-top:8px}
+.syncovl button{flex:1;background:var(--beige);color:var(--blue);border:none;border-radius:11px;padding:13px;font-family:'Space Grotesk';font-weight:700;font-size:15px}
+.syncovl button.ghost{background:none;border:1px solid #2c4a7c;color:var(--beige);font-weight:400}
+.syncovl .status{font-size:13px;color:#9fd0a9;min-height:18px}
 .idbtn{width:min(80vw,280px);background:var(--beige);color:var(--blue);border:none;border-radius:12px;padding:16px;font-family:'Space Grotesk';font-weight:700;font-size:17px}
 </style>
 <div class="qrovl" id="qrOvl" hidden>
@@ -238,6 +247,17 @@ details.std summary{font-size:14px;color:var(--azure);cursor:pointer;padding:4px
   <img id="qrImg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyCAIAAABnRsZeAAAIaklEQVR4Xu3csa3kyBlGUY2wwSgIZaO4lI2CkDv2S0KQt1YBq++Wqt/sOT7JapJ9UcYP/vj6+vkXgM5fu1MB/JesADFZAWKyAsRkBYjJChCTFSAmK0BMVoCYrAAxWQFisgLEZAWIyQoQkxUgJitATFaAmKwAMVkBYr8t5/vb3/+xHP6B/v2vf15a1flevbru2bKq5d04X3c582f+3s+0PH27FSAmK0BMVoCYrAAxWQFisgLEZAWIyQoQkxUgNk3Zni1TevcsM5r3JmWXM9879uzVdZe3bnn6i1/vv3BmtwLEZAWIyQoQkxUgJitATFaAmKwAMVkBYrICxC5O2Z7dm3e8N9H46huryzzr2XKvPvPYe/fqnu/4XzizWwFisgLEZAWIyQoQkxUgJitATFaAmKwAMVkBYs+mbPm9ZWJ1mSv9jsculnnW5Rn92ditADFZAWKyAsRkBYjJChCTFSAmK0BMVoCYrAAxU7Z/wDKTevZq+vPV5Oir6/L/YbcCxGQFiMkKEJMVICYrQExWgJisADFZAWKyAsSeTdl+xznL85qXGdzlzMt1v6NlIvkzfcf/wpndChCTFSAmK0BMVoCYrAAxWQFisgLEZAWIyQoQuzhl++tNQy7zrMuxZ8uErmN/794be+/Mn8luBYjJChCTFSAmK0BMVoCYrAAxWQFisgLEZAWI/fj6+hmfkj9umcFdJjiXKdvFq+ue/XrflH3FbgWIyQoQkxUgJitATFaAmKwAMVkBYrICxGQFiE1TtvdmQ5cpzHvH/np+vSd49pnvxvIUzu6d+cxuBYjJChCTFSAmK0BMVoCYrAAxWQFisgLEZAWITVO2Z8s3Vs/uzUp+5pqXu7F4NaO5PIXle7TLdRfLmu/9B5dV2a0AMVkBYrICxGQFiMkKEJMVICYrQExWgJisALHf4vP9zqtZ2HvXPVtmNJc135uFXVa1zGi+sqx5efqLV9c9s1sBYrICxGQFiMkKEJMVICYrQExWgJisADFZAWIXp2zvTX8ulsnRV5bpz7NlRvPequ49o3u/d7kbyz/l3r1a2K0AMVkBYrICxGQFiMkKEJMVICYrQExWgJisALFpynaZWTz7jme+Z5nCPFtmQ7+jZSb13ju5rOp87HLmhd0KEJMVICYrQExWgJisADFZAWKyAsRkBYjJChCbpmzP7k34LbOhy7H33JvgPFvmd18de++9uvc+L2/dcuwrditATFaAmKwAMVkBYrICxGQFiMkKEJMVICYrQGyasv3M+b9XE6uvpj8Xr57gct1lunfxmdf9THYrQExWgJisADFZAWKyAsRkBYjJChCTFSAmK0BsmrJdLDOpr+Ydz+6tapkbXo5dZmFf3avlumfLG7uceXkK997JM7sVICYrQExWgJisADFZAWKyAsRkBYjJChCTFSA2TdkuE5yLe3OH39G9Scp7z3d5govlusvdWK67eHVduxUgJitATFaAmKwAMVkBYrICxGQFiMkKEJMVIDZN2Z4t3/68Nx34mau6Z5kNfeXVmu9d994k9Nnyi5b/oN0KEJMVICYrQExWgJisADFZAWKyAsRkBYjJChD78fX1838+5asZvrNlVYtlKvE7rnl5Csu9enXd5Rm9+r2LZc12K0BMVoCYrAAxWQFisgLEZAWIyQoQkxUgJitA7OK3bO+592XQ5czLsfe+sLvMhi7Hni336tWxy9TpcifP1321qjO7FSAmK0BMVoCYrAAxWQFisgLEZAWIyQoQkxUgNn3L9myZLDy7N1m4TLsua17u1b27ce8XvbrPr97Yez7zTtqtADFZAWKyAsRkBYjJChCTFSAmK0BMVoCYrACxD/2W7avZweU7qYtlUvaVZTJ4OXZx77qvnuC9X7SwWwFisgLEZAWIyQoQkxUgJitATFaAmKwAMVkBYtOU7TKTej723uzgvTMvljt5du/33puEPluu++rYe7/oM9mtADFZAWKyAsRkBYjJChCTFSAmK0BMVoCYrACxacp2mVk8W74Mem9idXFvVa/OvMzvLm/Oct3vaPkvvGK3AsRkBYjJChCTFSAmK0BMVoCYrAAxWQFisgLEfnx9/fyfT/lqvvOeVxONv97k6DJHu1ie4Hd8Cvd+73JmuxUgJitATFaAmKwAMVkBYrICxGQFiMkKEJMVIDZN2f7ZLFOYy8zi2b1Z51fu3ed7Z1585qoWditATFaAmKwAMVkBYrICxGQFiMkKEJMVICYrQOy35XzLdOBnOs/Cvvo+69mr+d17q7r3i+65N+v86q1bnoLdChCTFSAmK0BMVoCYrAAxWQFisgLEZAWIyQoQm6Zsz5YpvXvuTQYv05D37tWr37tY1vxqTvreE1z+ZcudXNitADFZAWKyAsRkBYjJChCTFSAmK0BMVoCYrACxi1O2Z/fm/+7NO977Xum9u3F27169evr3vHpG9966e+xWgJisADFZAWKyAsRkBYjJChCTFSAmK0BMVoDYsynb7+je12pfTVIu112OPVtmf5dZ2OW6i1d3crlXZ3YrQExWgJisADFZAWKyAsRkBYjJChCTFSAmK0DMlO0fsExD3ptoXFZ1b650WRW/t7w5957vmd0KEJMVICYrQExWgJisADFZAWKyAsRkBYjJChB7NmX7av5v8WrNy5zlcuyr33v26/2is+UpvJp1tlsBYrICxGQFiMkKEJMVICYrQExWgJisADFZAWIXp2yXacjPdG9m8TxJuVx3OXZxbzZ08eqdXO7GPffeDbsVICYrQExWgJisADFZAWKyAsRkBYjJChCTFSD24+vrZ3xK4M/NbgWIyQoQkxUgJitATFaAmKwAMVkBYrICxGQFiMkKEJMVICYrQExWgJisADFZAWKyAsRkBYjJChCTFSD2H0Uh0dcA7hAxAAAAAElFTkSuQmCC" alt="QR code to the Hyperscout kit page">
   <p>Jan's contact card and Hyperscout in 90 seconds.</p>
   <button class="qrclose" id="qrClose">Close</button>
+</div>
+<div class="syncovl" id="syncOvl" hidden>
+  <h2>Auto-sync notes</h2>
+  <p>Syncs notes between the phones through a private GitHub space, whenever the app is open and has internet. Nothing public. Works alongside manual export.</p>
+  <label>Private repo (owner/name)</label>
+  <input id="syncRepo" placeholder="janbrabers-maker/show-scout-notes" autocapitalize="off" autocorrect="off">
+  <label>Access token</label>
+  <input id="syncToken" placeholder="github_pat_..." autocapitalize="off" autocorrect="off">
+  <div class="status" id="syncStatus"></div>
+  <div class="row"><button id="syncSave">Turn on</button><button class="ghost" id="syncOff">Turn off</button></div>
+  <div class="row"><button class="ghost" id="syncNowBtn">Sync now</button><button class="ghost" id="syncClose">Close</button></div>
 </div>
 <div class="idovl" id="idOvl" hidden>
   <h2>Who is using this phone?</h2>
@@ -290,7 +310,9 @@ document.querySelectorAll(".idbtn").forEach(b=>b.addEventListener("click",()=>{m
 $("whoBtn").addEventListener("click",()=>{$("idOvl").hidden=false});
 
 /* ================= net badge ================= */
-function updateNet(){const on=navigator.onLine;$("netDot").className="dot"+(on?"":" off");$("netTxt").textContent=on?"online":"offline - all saved on phone"}
+function updateNet(){const on=navigator.onLine;$("netDot").className="dot"+(on?"":" off");
+  const cfg=lsGet("ss_sync",null);const t=cfg&&cfg.on&&cfg.lastOk?new Date(cfg.lastOk):null;
+  $("netTxt").textContent=on?("online"+(t?" · synced "+t.getHours()+":"+String(t.getMinutes()).padStart(2,"0"):"")):"offline - all saved on phone"}
 addEventListener("online",updateNet);addEventListener("offline",updateNet);
 
 /* ================= shows ================= */
@@ -306,6 +328,7 @@ async function saveNote(brandId,patch,brandName,adhoc){
   const rec=showNotes[k]||{key:k,show:state.showId,brand:brandId,brandName:brandName||brandId,author:me,note:"",lead:false,visited:false,steps:[],adhoc:!!adhoc};
   Object.assign(rec,patch,{updatedAt:Date.now()});
   showNotes[k]=rec;try{await dbPut("notes",rec)}catch(e){}
+  if(typeof queueSync==="function")queueSync();
 }
 function otherNotes(brandId){const out=[];for(const k in showNotes){const r=showNotes[k];if(r.brand===brandId&&r.author!==me)out.push(r)}return out}
 function adhocBrands(){const seen={},out=[];for(const k in showNotes){const r=showNotes[k];if(r.adhoc&&!seen[r.brand]){seen[r.brand]=1;out.push({id:r.brand,name:r.brandName||r.brand,adhoc:true,fit:null,category:"Added at the show",markets:[],questions:[]})}}return out}
@@ -719,6 +742,94 @@ async function pullBundledPacks(){
   }catch(e){}
 }
 
+/* ================= auto-sync (private GitHub repo as relay) ================= */
+let syncBusy=false,syncTimer=null;
+function syncCfg(){return lsGet("ss_sync",{repo:"",token:"",on:false,lastOk:0})}
+function ghHdr(cfg,raw){return {Authorization:"Bearer "+cfg.token,Accept:raw?"application/vnd.github.raw+json":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}}
+function b64(s){return btoa(unescape(encodeURIComponent(s)))}
+async function mergeIncoming(p){ /* same safety rules as manual import */
+  if(!p||p.type!=="showscout-notes"||!Array.isArray(p.notes))return 0;let n=0;
+  for(const rec of p.notes){
+    if(!rec.brand||!rec.author||!rec.show)continue;
+    if(rec.author===me)continue; /* my own notes never come back over sync */
+    rec.key=rec.show+"__"+rec.brand+"__"+rec.author;
+    const cur=await dbGet("notes",rec.key);
+    if(cur&&(cur.updatedAt||0)>=(rec.updatedAt||0))continue;
+    await dbPut("notes",rec);n++;
+    if(rec.show===state.showId)showNotes[rec.key]=rec;
+  }
+  return n;
+}
+async function syncNow(manual){
+  const cfg=syncCfg();
+  if(!cfg.on||!cfg.repo||!cfg.token||!navigator.onLine||!idb||syncBusy){if(manual)setSyncStatus(navigator.onLine?"Sync is off or not set up.":"Offline, will sync later.");return}
+  syncBusy=true;
+  try{
+    const base="https://api.github.com/repos/"+cfg.repo+"/contents/sync";
+    /* 1. list remote note files */
+    let files=[];
+    const lr=await fetch(base,{headers:ghHdr(cfg),cache:"no-store"});
+    if(lr.status===404)files=[];
+    else if(lr.status===401||lr.status===403)throw new Error("token");
+    else if(!lr.ok)throw new Error("list "+lr.status);
+    else{const j=await lr.json();files=Array.isArray(j)?j:[]}
+    const seen=lsGet("ss_sync_seen",{});
+    /* 2. pull everyone else's files that changed */
+    let pulled=0;
+    for(const f of files){
+      if(!/^notes-.+\.json$/.test(f.name))continue;
+      if(f.name.endsWith("-"+(me||"").toLowerCase()+".json"))continue;
+      if(seen[f.name]===f.sha)continue;
+      const fr=await fetch(base+"/"+encodeURIComponent(f.name),{headers:ghHdr(cfg,true),cache:"no-store"});
+      if(!fr.ok)continue;
+      try{pulled+=await mergeIncoming(JSON.parse(await fr.text()));seen[f.name]=f.sha}catch(e){}
+    }
+    lsSet("ss_sync_seen",seen);
+    /* 3. push my notes, one file per show, only when changed */
+    const mine={};(await dbAll("notes")).forEach(n=>{if(n.author===me){(mine[n.show]=mine[n.show]||[]).push(n)}});
+    const pushed=lsGet("ss_sync_pushed",{});
+    for(const showId in mine){
+      const notes=mine[showId];
+      const stamp=notes.length+":"+Math.max(0,...notes.map(n=>n.updatedAt||0));
+      if(pushed[showId]===stamp)continue;
+      const name="notes-"+showId+"-"+(me||"me").toLowerCase()+".json";
+      const body={message:"notes "+me+" "+new Date().toISOString(),
+                  content:b64(JSON.stringify({type:"showscout-notes",show:showId,author:me,exported:new Date().toISOString(),notes}))};
+      const cur=files.find(x=>x.name===name);if(cur)body.sha=cur.sha;
+      let pr=await fetch(base+"/"+encodeURIComponent(name),{method:"PUT",headers:ghHdr(cfg),body:JSON.stringify(body)});
+      if(pr.status===409||pr.status===422){ /* sha moved: refetch and retry once */
+        const rr=await fetch(base+"/"+encodeURIComponent(name),{headers:ghHdr(cfg),cache:"no-store"});
+        if(rr.ok){body.sha=(await rr.json()).sha;pr=await fetch(base+"/"+encodeURIComponent(name),{method:"PUT",headers:ghHdr(cfg),body:JSON.stringify(body)})}
+      }
+      if(pr.ok)pushed[showId]=stamp;else if(pr.status===401||pr.status===403)throw new Error("token");
+    }
+    lsSet("ss_sync_pushed",pushed);
+    cfg.lastOk=Date.now();lsSet("ss_sync",cfg);updateNet();
+    setSyncStatus("Synced "+new Date().toLocaleTimeString().slice(0,5)+(pulled?(" · "+pulled+" new from the team"):""));
+    if(pulled&&state.view==="show"){renderList();if(state.brandId)openDetail(state.brandId)}
+  }catch(e){
+    setSyncStatus(e.message==="token"?"Token rejected. Check repo name and token.":"Could not reach GitHub, will retry.");
+  }finally{syncBusy=false}
+}
+function setSyncStatus(t){const s=$("syncStatus");if(s)s.textContent=t||""}
+function queueSync(){clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(false),8000)}
+/* overlay wiring */
+document.querySelector(".netwrap").addEventListener("click",()=>{
+  const cfg=syncCfg();$("syncRepo").value=cfg.repo||"";$("syncToken").value=cfg.token||"";
+  setSyncStatus(cfg.on?("Auto-sync is ON."+(cfg.lastOk?" Last sync "+new Date(cfg.lastOk).toLocaleString():"")):"Auto-sync is off.");
+  $("syncOvl").hidden=false;
+});
+$("syncClose").addEventListener("click",()=>{$("syncOvl").hidden=true});
+$("syncSave").addEventListener("click",()=>{
+  const repo=$("syncRepo").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\/+$/,"");
+  const token=$("syncToken").value.trim();
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){setSyncStatus("Repo must look like owner/name.");return}
+  if(!token){setSyncStatus("Paste the access token.");return}
+  lsSet("ss_sync",{repo,token,on:true,lastOk:0});setSyncStatus("Saved. Syncing...");syncNow(true);
+});
+$("syncOff").addEventListener("click",()=>{const c=syncCfg();c.on=false;lsSet("ss_sync",c);setSyncStatus("Auto-sync is off. Manual export still works.");updateNet()});
+$("syncNowBtn").addEventListener("click",()=>{setSyncStatus("Syncing...");syncNow(true)});
+
 /* ================= boot ================= */
 (async function(){
   try{idb=await openDb()}catch(e){alert("This browser blocks storage (private mode?). Notes will not survive a restart.");}
@@ -730,6 +841,11 @@ async function pullBundledPacks(){
   setTimeout(()=>{if(!shows.length)pullBundledPacks()},6000);
   setInterval(pullBundledPacks,120000);
   addEventListener("online",pullBundledPacks);
+  /* auto-sync: on open, when internet returns, every 2 min while open */
+  setTimeout(()=>syncNow(false),2500);
+  setInterval(()=>syncNow(false),120000);
+  addEventListener("online",()=>syncNow(false));
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncNow(false)});
 })();
 </script>
 </body>
