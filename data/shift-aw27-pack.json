@@ -1,0 +1,625 @@
+{
+ "type": "showscout-pack",
+ "id": "shift-aw27",
+ "name": "SHIFT AW27",
+ "city": "Amsterdam, Kromhouthal",
+ "dates": "4 Jan 2027",
+ "updated": "2026-12-28a",
+ "brands": [
+  {
+   "id": "actrunning",
+   "name": "ACT RUNNING",
+   "category": "Performance running",
+   "instagram": "https://www.instagram.com/act_running/"
+  },
+  {
+   "id": "akyna",
+   "name": "AKYNA",
+   "category": "Contemporary",
+   "instagram": "https://www.instagram.com/akyna.project/"
+  },
+  {
+   "id": "americanvintage",
+   "name": "AMERICAN VINTAGE",
+   "category": "Casualwear",
+   "instagram": "https://www.instagram.com/americanvintage_officiel/"
+  },
+  {
+   "id": "arborantwerp",
+   "name": "ARBOR ANTWERP",
+   "category": "Antwerp menswear",
+   "instagram": "https://www.instagram.com/arborantwerp/"
+  },
+  {
+   "id": "arborelle",
+   "name": "ARBORELLE"
+  },
+  {
+   "id": "arcteryxveilance",
+   "name": "ARC'TERYX VEILANCE",
+   "category": "Technical luxury",
+   "instagram": "https://www.instagram.com/veilance/"
+  },
+  {
+   "id": "arkkcopenhagen",
+   "name": "ARKK COPENHAGEN",
+   "category": "Scandi sneakers",
+   "instagram": "https://www.instagram.com/arkkcopenhagen/"
+  },
+  {
+   "id": "aspesi",
+   "name": "ASPESI",
+   "category": "Italian luxury sportswear",
+   "instagram": "https://www.instagram.com/aspesiofficial/"
+  },
+  {
+   "id": "aystudios",
+   "name": "AY STUDIOS",
+   "category": "Contemporary",
+   "instagram": "https://www.instagram.com/ay___________studios/"
+  },
+  {
+   "id": "baracuta",
+   "name": "BARACUTA",
+   "category": "British heritage",
+   "instagram": "https://www.instagram.com/baracuta/"
+  },
+  {
+   "id": "bareen",
+   "name": "BAREEN",
+   "instagram": "https://www.instagram.com/bareen/"
+  },
+  {
+   "id": "benk",
+   "name": "BENK",
+   "instagram": "https://www.instagram.com/twojeys/"
+  },
+  {
+   "id": "benzakdenimdevelopers",
+   "name": "BENZAK DENIM DEVELOPERS",
+   "category": "Amsterdam selvedge denim",
+   "instagram": "https://www.instagram.com/benzakdenimdevelopers/"
+  },
+  {
+   "id": "bleu",
+   "name": "BLEU"
+  },
+  {
+   "id": "bluechampionpinnacle",
+   "name": "BLUE CHAMPION PINNACLE",
+   "category": "Champion premium line",
+   "instagram": "https://www.instagram.com/champion/"
+  },
+  {
+   "id": "bobbyblanks",
+   "name": "BOBBY BLANKS",
+   "category": "Blanks",
+   "instagram": "https://www.instagram.com/bobbyblanksclo/"
+  },
+  {
+   "id": "bonneuniform",
+   "name": "BONNE UNIFORM",
+   "category": "Amsterdam suits",
+   "instagram": "https://www.instagram.com/bonne_uniform/"
+  },
+  {
+   "id": "buttero",
+   "name": "BUTTERO",
+   "category": "Italian footwear",
+   "instagram": "https://www.instagram.com/buttero_official/"
+  },
+  {
+   "id": "chpo",
+   "name": "CHPO",
+   "category": "Watches and eyewear",
+   "instagram": "https://www.instagram.com/chpobrand/"
+  },
+  {
+   "id": "ciele",
+   "name": "CIELE",
+   "category": "Run caps",
+   "instagram": "https://www.instagram.com/cieleathletics/"
+  },
+  {
+   "id": "converse",
+   "name": "CONVERSE",
+   "category": "Global sneakers",
+   "instagram": "https://www.instagram.com/converse/"
+  },
+  {
+   "id": "darkseas",
+   "name": "DARKSEAS",
+   "category": "US workwear-surf"
+  },
+  {
+   "id": "db",
+   "name": "DB",
+   "category": "Bags",
+   "instagram": "https://www.instagram.com/dbjourney/"
+  },
+  {
+   "id": "denham",
+   "name": "DENHAM",
+   "category": "Amsterdam denim",
+   "instagram": "https://www.instagram.com/denham/"
+  },
+  {
+   "id": "deusexmachina",
+   "name": "DEUS EX MACHINA",
+   "category": "Moto-surf lifestyle",
+   "instagram": "https://www.instagram.com/deusexmachina/"
+  },
+  {
+   "id": "devold",
+   "name": "DEVOLD",
+   "category": "Norwegian wool",
+   "instagram": "https://www.instagram.com/devoldofnorway/"
+  },
+  {
+   "id": "deys",
+   "name": "DEYS",
+   "category": "NL workwear-inspired",
+   "instagram": "https://www.instagram.com/deys.work/"
+  },
+  {
+   "id": "drmartens",
+   "name": "DR MARTENS",
+   "category": "Global footwear",
+   "instagram": "https://www.instagram.com/drmartensofficial/"
+  },
+  {
+   "id": "eatdust",
+   "name": "EAT DUST",
+   "category": "Belgian denim-workwear",
+   "instagram": "https://www.instagram.com/eatdust/"
+  },
+  {
+   "id": "edwinsupply",
+   "name": "EDWIN SUPPLY",
+   "category": "Japanese denim",
+   "instagram": "https://www.instagram.com/edwineurope/"
+  },
+  {
+   "id": "elliker",
+   "name": "ELLIKER",
+   "category": "UK bags",
+   "instagram": "https://www.instagram.com/elliker/"
+  },
+  {
+   "id": "elvine",
+   "name": "ELVINE",
+   "category": "Swedish outerwear",
+   "instagram": "https://www.instagram.com/elvineclothing/"
+  },
+  {
+   "id": "etnies",
+   "name": "ETNIES",
+   "category": "Skate",
+   "instagram": "https://www.instagram.com/etnies/"
+  },
+  {
+   "id": "evisu",
+   "name": "EVISU",
+   "category": "Japanese denim",
+   "instagram": "https://www.instagram.com/evisu1991/"
+  },
+  {
+   "id": "fearofgodessentials",
+   "name": "FEAR OF GOD ESSENTIALS",
+   "category": "Hype basics",
+   "instagram": "https://www.instagram.com/essentials/"
+  },
+  {
+   "id": "fila",
+   "name": "FILA",
+   "category": "Global sportswear",
+   "instagram": "https://www.instagram.com/filaeurope/"
+  },
+  {
+   "id": "filson",
+   "name": "FILSON",
+   "category": "US heritage",
+   "instagram": "https://www.instagram.com/filson1897/"
+  },
+  {
+   "id": "foret",
+   "name": "FORET",
+   "category": "Danish outdoor-casual",
+   "instagram": "https://www.instagram.com/foretstudio/"
+  },
+  {
+   "id": "gstar",
+   "name": "G-STAR",
+   "category": "Amsterdam denim giant",
+   "instagram": "https://www.instagram.com/gstarraw/"
+  },
+  {
+   "id": "girlofdust",
+   "name": "GIRL OF DUST",
+   "category": "Belgian workwear",
+   "instagram": "https://www.instagram.com/girlsofdust/"
+  },
+  {
+   "id": "goodiessportive",
+   "name": "GOODIES SPORTIVE",
+   "category": "Sportive",
+   "instagram": "https://www.instagram.com/goodies.sportive/"
+  },
+  {
+   "id": "gramicci",
+   "name": "GRAMICCI",
+   "category": "Climbing heritage",
+   "instagram": "https://www.instagram.com/gramicci/"
+  },
+  {
+   "id": "grimey",
+   "name": "GRIMEY",
+   "category": "Spanish streetwear",
+   "instagram": "https://www.instagram.com/grimey_wear/"
+  },
+  {
+   "id": "halo",
+   "name": "HALO",
+   "category": "Danish performance street",
+   "instagram": "https://www.instagram.com/newline.halo/"
+  },
+  {
+   "id": "hanwag",
+   "name": "HANWAG",
+   "category": "Outdoor boots",
+   "instagram": "https://www.instagram.com/hanwagofficial/"
+  },
+  {
+   "id": "henribolt",
+   "name": "HENRI BOLT",
+   "category": "NL label",
+   "instagram": "https://www.instagram.com/henribolt/"
+  },
+  {
+   "id": "horati",
+   "name": "HORATI",
+   "instagram": "https://www.instagram.com/horati_label/"
+  },
+  {
+   "id": "illegalvintage",
+   "name": "ILLEGAL VINTAGE",
+   "category": "Vintage",
+   "instagram": "https://www.instagram.com/illegalvintage_/"
+  },
+  {
+   "id": "jaywalk",
+   "name": "JAYWALK",
+   "category": "NL streetwear",
+   "instagram": "https://www.instagram.com/jaywalk.nl/"
+  },
+  {
+   "id": "juicycouture",
+   "name": "JUICY COUTURE",
+   "category": "License",
+   "instagram": "https://www.instagram.com/juicycouture/"
+  },
+  {
+   "id": "kappydesign",
+   "name": "KAPPY DESIGN",
+   "category": "Caps",
+   "instagram": "https://www.instagram.com/kappydesign/"
+  },
+  {
+   "id": "karhu",
+   "name": "KARHU",
+   "category": "Finnish runners",
+   "instagram": "https://www.instagram.com/karhuofficial/"
+  },
+  {
+   "id": "kenner",
+   "name": "KENNER",
+   "instagram": "https://www.instagram.com/kenner/"
+  },
+  {
+   "id": "kleman",
+   "name": "KLEMAN",
+   "category": "French work shoes",
+   "instagram": "https://www.instagram.com/kleman_france/"
+  },
+  {
+   "id": "komono",
+   "name": "KOMONO",
+   "category": "Belgian accessories",
+   "instagram": "https://www.instagram.com/komono/"
+  },
+  {
+   "id": "lapaz",
+   "name": "LA PAZ",
+   "category": "Porto menswear",
+   "instagram": "https://www.instagram.com/lapaz_diary/"
+  },
+  {
+   "id": "labelgarment",
+   "name": "LABEL GARMENT",
+   "instagram": "https://www.instagram.com/labelgarment/"
+  },
+  {
+   "id": "lawofthesea",
+   "name": "LAW OF THE SEA",
+   "category": "Dutch outerwear",
+   "instagram": "https://www.instagram.com/_lawofthesea/"
+  },
+  {
+   "id": "lemontstmichel",
+   "name": "LE MONT ST. MICHEL",
+   "category": "French heritage workwear",
+   "instagram": "https://www.instagram.com/lemontstmichel/"
+  },
+  {
+   "id": "leegold",
+   "name": "LEE GOLD",
+   "category": "Lee premium line",
+   "website": "https://eu.lee.com/dk-en/shop/men/collections/lee-gold"
+  },
+  {
+   "id": "lee101",
+   "name": "LEE101",
+   "category": "Lee heritage line",
+   "instagram": "https://www.instagram.com/lee101official/"
+  },
+  {
+   "id": "neutra",
+   "name": "NEUTRA",
+   "instagram": "https://www.instagram.com/neutra/"
+  },
+  {
+   "id": "neuw",
+   "name": "NEUW",
+   "category": "Australian denim",
+   "instagram": "https://www.instagram.com/neuwdenim/"
+  },
+  {
+   "id": "newoffsprings",
+   "name": "NEW OFFSPRINGS",
+   "category": "Contemporary",
+   "instagram": "https://www.instagram.com/newoffsprings/"
+  },
+  {
+   "id": "nittoknitwear",
+   "name": "NITTO KNITWEAR",
+   "category": "Japanese knitwear",
+   "instagram": "https://www.instagram.com/nittoknitwear/"
+  },
+  {
+   "id": "noproblemo",
+   "name": "NO PROBLEMO",
+   "category": "NL casual",
+   "instagram": "https://www.instagram.com/noproblemo/"
+  },
+  {
+   "id": "nordarun",
+   "name": "NORDA RUN",
+   "category": "Trail running",
+   "instagram": "https://www.instagram.com/nordarun/"
+  },
+  {
+   "id": "nudiejeans",
+   "name": "NUDIE JEANS",
+   "category": "Swedish denim",
+   "instagram": "https://www.instagram.com/nudiejeans/"
+  },
+  {
+   "id": "numeris",
+   "name": "NUMERIS",
+   "instagram": "https://www.instagram.com/numeris_"
+  },
+  {
+   "id": "padmorebarnes",
+   "name": "PADMORE & BARNES",
+   "category": "Irish footwear",
+   "instagram": "https://www.instagram.com/padmorebarnes/"
+  },
+  {
+   "id": "pastrouve",
+   "name": "PAS TROUVE",
+   "category": "Contemporary",
+   "instagram": "https://www.instagram.com/pastrouve__/"
+  },
+  {
+   "id": "permanent",
+   "name": "PERMANENT",
+   "category": "Contemporary",
+   "instagram": "https://www.instagram.com/permanentclothing.eu/"
+  },
+  {
+   "id": "porterinternational",
+   "name": "PORTER INTERNATIONAL",
+   "category": "Taiwanese bags",
+   "instagram": "https://www.instagram.com/porter_international/"
+  },
+  {
+   "id": "purplemountainobservatory",
+   "name": "PURPLE MOUNTAIN OBSERVATORY",
+   "category": "Outdoor-tech",
+   "instagram": "https://www.instagram.com/purple_mountain_observatory/"
+  },
+  {
+   "id": "pyrenex",
+   "name": "PYRENEX",
+   "category": "French down",
+   "instagram": "https://www.instagram.com/pyrenex_officiel/"
+  },
+  {
+   "id": "quartz",
+   "name": "QUARTZ",
+   "category": "Canadian premium outerwear",
+   "instagram": "https://www.instagram.com/quartzco/"
+  },
+  {
+   "id": "rains",
+   "name": "RAINS",
+   "category": "Danish rainwear",
+   "instagram": "https://www.instagram.com/rains/"
+  },
+  {
+   "id": "redwingheritage",
+   "name": "RED WING HERITAGE",
+   "category": "US heritage boots",
+   "instagram": "https://www.instagram.com/redwingheritage/"
+  },
+  {
+   "id": "resterods",
+   "name": "RESTERODS",
+   "category": "Swedish basics",
+   "instagram": "https://www.instagram.com/resterods/"
+  },
+  {
+   "id": "royrogersworkwear",
+   "name": "ROY ROGER'S WORKWEAR",
+   "category": "Italian denim line",
+   "instagram": "https://www.instagram.com/royrogers_workwear/"
+  },
+  {
+   "id": "sandqvist",
+   "name": "SANDQVIST",
+   "category": "Swedish bags",
+   "instagram": "https://www.instagram.com/sandqvistbags/"
+  },
+  {
+   "id": "sauconyoriginals",
+   "name": "SAUCONY ORIGINALS",
+   "category": "Sneakers",
+   "instagram": "https://www.instagram.com/sauconyoriginals_benelux/"
+  },
+  {
+   "id": "sergiotacchini",
+   "name": "SERGIO TACCHINI",
+   "category": "Heritage tennis",
+   "instagram": "https://www.instagram.com/sergiotacchini/"
+  },
+  {
+   "id": "serviceworks",
+   "name": "SERVICE WORKS",
+   "category": "UK workwear",
+   "instagram": "https://www.instagram.com/service.works/"
+  },
+  {
+   "id": "snowpeak",
+   "name": "SNOW PEAK",
+   "category": "Japanese outdoor",
+   "instagram": "https://www.instagram.com/snowpeak_official/"
+  },
+  {
+   "id": "sorel",
+   "name": "SOREL",
+   "category": "Boots",
+   "instagram": "https://www.instagram.com/sorelfootwear/"
+  },
+  {
+   "id": "studentsgolf",
+   "name": "STUDENTS GOLF",
+   "category": "NL golf-streetwear",
+   "instagram": "https://www.instagram.com/studentsgolf/"
+  },
+  {
+   "id": "taionjapan",
+   "name": "TAION JAPAN",
+   "category": "Japanese inner down"
+  },
+  {
+   "id": "tenue",
+   "name": "TENUE",
+   "category": "Amsterdam denim",
+   "instagram": "https://www.instagram.com/tenue.jeans/"
+  },
+  {
+   "id": "thecoutureclub",
+   "name": "THE COUTURE CLUB",
+   "category": "UK streetwear",
+   "instagram": "https://www.instagram.com/thecoutureclub/"
+  },
+  {
+   "id": "theloosecompany",
+   "name": "THE LOOSE COMPANY",
+   "category": "NL contemporary",
+   "instagram": "https://www.instagram.com/theloosecompany/"
+  },
+  {
+   "id": "theneworiginals",
+   "name": "THE NEW ORIGINALS",
+   "category": "Amsterdam creative streetwear",
+   "instagram": "https://www.instagram.com/theneworiginals.eu/"
+  },
+  {
+   "id": "thesing",
+   "name": "THESING",
+   "category": "Berlin menswear",
+   "instagram": "https://www.instagram.com/thesing.berlin/"
+  },
+  {
+   "id": "twojeys",
+   "name": "TWOJEYS",
+   "category": "Barcelona jewelry",
+   "instagram": "https://www.instagram.com/twojeys/"
+  },
+  {
+   "id": "universalworks",
+   "name": "UNIVERSAL WORKS",
+   "category": "UK menswear",
+   "instagram": "https://www.instagram.com/universal_works/"
+  },
+  {
+   "id": "vans",
+   "name": "VANS",
+   "category": "Global",
+   "instagram": "https://www.instagram.com/vans/"
+  },
+  {
+   "id": "veja",
+   "name": "VEJA",
+   "category": "Sneakers",
+   "instagram": "https://www.instagram.com/veja/"
+  },
+  {
+   "id": "verygoodsstudio",
+   "name": "VERY GOODS STUDIO",
+   "category": "Contemporary",
+   "website": "https://verygoods.studio/"
+  },
+  {
+   "id": "vibae",
+   "name": "VIBAE",
+   "category": "Finnish footwear",
+   "instagram": "https://www.instagram.com/vibaeofficial/"
+  },
+  {
+   "id": "visitcaps",
+   "name": "VISIT CAPS",
+   "category": "Caps",
+   "instagram": "https://www.instagram.com/visit.caps/"
+  },
+  {
+   "id": "vulcans",
+   "name": "VULCANS",
+   "category": "Footwear",
+   "instagram": "https://www.instagram.com/vulcansshoescom/"
+  },
+  {
+   "id": "wiggys",
+   "name": "WIGGY'S"
+  },
+  {
+   "id": "wranglerbluebell",
+   "name": "WRANGLER BLUE BELL",
+   "category": "Heritage denim line",
+   "instagram": "https://www.instagram.com/wrangler/"
+  },
+  {
+   "id": "yuxus",
+   "name": "YUXUS",
+   "category": "Madrid streetwear",
+   "instagram": "https://www.instagram.com/yuxus/"
+  },
+  {
+   "id": "zardus",
+   "name": "ZARDUS",
+   "category": "Handmade footwear",
+   "instagram": "https://www.instagram.com/zardus_shoes/"
+  }
+ ]
+}

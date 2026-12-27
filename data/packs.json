@@ -1,1 +1,4 @@
-{"packs":[{"id":"pitti-uomo-111","file":"data/pitti-111-pack.json","updated":"2026-12-27b"}]}
+{"packs":[
+ {"id":"pitti-uomo-111","file":"data/pitti-111-pack.json","updated":"2026-12-27b"},
+ {"id":"shift-aw27","file":"data/shift-aw27-pack.json","updated":"2026-12-28a"}
+]}
