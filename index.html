@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Show Scout</title>
+<meta name="description" content="Hyperscout trade show companion: brand prep, meeting notes and leads, offline.">
+<meta name="theme-color" content="#132744">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Show Scout">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=DM+Sans:wght@400;500&display=swap">
+<style>
+:root{--blue:#132744;--beige:#EBEBE1;--azure:#22708F;--ink:#23241F;--dove:#C4CBD2;--orange:#994214;--card:#fff}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:'DM Sans',Arial,sans-serif;background:var(--beige);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;color:var(--blue)}
+button{font-family:inherit;cursor:pointer}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.topbar{position:sticky;top:0;z-index:20;background:var(--blue);color:var(--beige);padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;display:flex;align-items:center;gap:10px}
+.topbar .mark{font-family:'Space Grotesk';font-size:18px;white-space:nowrap}
+.topbar .mark b{font-weight:700}.topbar .mark span{font-weight:300}
+.topbar .spacer{flex:1}
+.netwrap{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--dove)}
+.dot{width:9px;height:9px;border-radius:50%;background:#7bd389}
+.dot.off{background:#c2b067}
+.whoami{background:none;border:1px solid #3a4f70;color:var(--beige);border-radius:8px;padding:4px 9px;font-size:12px}
+.qrbtn{background:var(--beige);color:var(--blue);border:none;border-radius:8px;padding:6px 10px;font-weight:700;font-family:'Space Grotesk';font-size:12px}
+.banner{background:var(--azure);color:#fff;font-size:13px;padding:9px 14px;display:flex;gap:10px;align-items:center}
+.banner button{background:#fff;color:var(--azure);border:none;border-radius:7px;padding:5px 10px;font-weight:700;font-size:12px}
+.banner .x{background:none;color:#cfe4ec;font-weight:400;font-size:16px;padding:0 4px}
+</style>
+<header class="topbar">
+  <div class="mark"><b>Show</b><span> Scout</span></div>
+  <div class="spacer"></div>
+  <div class="netwrap"><span class="dot" id="netDot"></span><span id="netTxt"></span></div>
+  <button class="whoami" id="whoBtn"></button>
+  <button class="qrbtn" id="qrBtn">KIT QR</button>
+</header>
+<div class="banner" id="updBanner" hidden><span>New version ready.</span><button id="updBtn">Refresh</button><div style="flex:1"></div><button class="x" id="updX">&#215;</button></div>
+<div class="banner" id="iosHint" hidden><span>Install: tap Share, then "Add to Home Screen". Then it works offline.</span><div style="flex:1"></div><button class="x" id="iosX">&#215;</button></div>
+
+<style>
+.view{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+.showcard{display:block;width:100%;text-align:left;background:var(--card);border:none;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(19,39,68,.08)}
+.showcard h2{font-size:19px;margin-bottom:3px}
+.showcard .meta{font-size:13px;color:#6a6d60}
+.badge-sample{display:inline-block;background:var(--orange);color:#fff;font-size:10px;letter-spacing:.08em;border-radius:5px;padding:2px 6px;margin-left:8px;vertical-align:2px}
+.homehint{font-size:13px;color:#6a6d60;line-height:1.5;margin-top:14px}
+.primary{display:block;width:100%;background:var(--blue);color:var(--beige);border:none;border-radius:12px;padding:15px;font-family:'Space Grotesk';font-weight:700;font-size:16px;margin-bottom:10px}
+.ghost{display:block;width:100%;background:none;border:1.5px dashed var(--azure);color:var(--azure);border-radius:12px;padding:13px;font-size:14px}
+</style>
+<main class="view" id="homeView">
+  <div id="showList"></div>
+  <button class="primary" id="addShowBtn">+ Add a show</button>
+  <button class="ghost" id="demoBtn">Load the demo show</button>
+  <p class="homehint">Open the show once while online before entering the venue. After that everything works offline, notes included.</p>
+  <p class="homehint">For a prepped show pack (profiles, photos, fit scores, questions) send Jan's Claude the exhibitor list or show URL, then import the pack here.</p>
+</main>
+
+<style>
+.showhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.backbtn{background:none;border:none;font-size:22px;color:var(--blue);padding:4px 8px 4px 0}
+.showhead h2{font-size:18px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toolrow{display:flex;gap:7px;margin-bottom:10px}
+.tool{flex:1;background:#fff;border:1px solid var(--dove);border-radius:9px;padding:8px 4px;font-size:12px;color:var(--blue);font-weight:500}
+.tool.danger{color:#8a2f0f}
+.search{width:100%;padding:13px 14px;font-size:17px;border:1.5px solid var(--dove);border-radius:12px;background:#fff;color:var(--ink)}
+.search:focus{outline:2px solid var(--azure)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 0 4px;-webkit-overflow-scrolling:touch}
+.chip{flex:none;border:1px solid var(--dove);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink)}
+.chip.on{background:var(--blue);color:var(--beige);border-color:var(--blue)}
+.count{font-size:12px;color:#6a6d60;margin:6px 2px}
+.brow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:none;border-radius:12px;padding:13px 14px;margin-bottom:8px;box-shadow:0 1px 2px rgba(19,39,68,.07)}
+.brow .nm{font-weight:500;font-size:16px;color:var(--ink)}
+.brow .sub{font-size:12px;color:#6a6d60;margin-top:2px}
+.brow .left{flex:1;min-width:0}
+.tags{display:flex;gap:5px;flex:none;align-items:center}
+.fit{font-family:'Space Grotesk';font-weight:700;font-size:13px;border-radius:7px;padding:3px 7px;color:#fff;background:#9aa0a6}
+.fit.hi{background:var(--azure)}.fit.mid{background:#6d7f99}
+.star{color:var(--orange);font-size:16px}
+.mini{font-size:10px;border-radius:5px;padding:2px 5px;background:var(--dove);color:var(--blue);font-weight:700;letter-spacing:.04em}
+.mini.agent{background:#f3d9a4;color:#6b4a00}
+.mini.lead{background:var(--orange);color:#fff}
+.mini.seen{background:#d9e8d9;color:#2c5e2c}
+.addrow{width:100%;border:1.5px dashed var(--azure);background:none;color:var(--azure);border-radius:12px;padding:14px;font-size:15px;margin-top:6px}
+.samplebar{background:var(--orange);color:#fff;font-size:12px;border-radius:8px;padding:8px 12px;margin-bottom:10px;line-height:1.4}
+</style>
+<main class="view" id="showView" hidden>
+  <div class="showhead">
+    <button class="backbtn" id="backBtn">&#8592;</button>
+    <h2 id="showTitle"></h2>
+  </div>
+  <div class="toolrow">
+    <button class="tool" id="exportBtn">Export notes</button>
+    <button class="tool" id="importNotesBtn">Import notes</button>
+    <button class="tool danger" id="deleteShowBtn">Delete show</button>
+  </div>
+  <div class="samplebar" id="sampleBar" hidden>DEMO DATA — these brands are invented to show the flow.</div>
+  <input class="search" id="searchBox" type="search" placeholder="Type a brand name..." autocomplete="off">
+  <div class="chips" id="chips"></div>
+  <div class="count" id="countTxt"></div>
+  <div id="brandList"></div>
+</main>
+
+<style>
+.ovl{position:fixed;inset:0;z-index:40;background:var(--beige);overflow-y:auto;padding:0 0 60px}
+.ovl .bar{position:sticky;top:0;background:var(--blue);color:var(--beige);padding:calc(env(safe-area-inset-top) + 10px) 14px 12px;display:flex;align-items:center;gap:10px;z-index:5}
+.ovl .bar h2{color:var(--beige);font-size:18px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.closebtn{background:none;border:none;color:var(--beige);font-size:24px;padding:2px 8px}
+.inner{max-width:640px;margin:0 auto;padding:14px}
+.sec{background:#fff;border-radius:14px;padding:15px;margin-bottom:12px;box-shadow:0 1px 2px rgba(19,39,68,.07)}
+.sec h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#6a6d60;margin-bottom:8px;font-family:'DM Sans'}
+.sec p{font-size:15px;line-height:1.55}
+.kv{display:flex;gap:8px;padding:5px 0;font-size:14px}
+.kv .k{width:92px;flex:none;color:#6a6d60}
+.agentbox{background:#f9efd8;border:1px solid #e6c777;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;margin-bottom:12px}
+.agentbox b{color:#6b4a00}
+.qlist{list-style:none}
+.qlist li{padding:9px 0 9px 24px;position:relative;font-size:15px;line-height:1.45;border-top:1px solid #eee}
+.qlist li:first-child{border-top:0}
+.qlist li::before{content:"?";position:absolute;left:0;top:9px;font-family:'Space Grotesk';font-weight:700;color:var(--azure)}
+details.std summary{font-size:14px;color:var(--azure);cursor:pointer;padding:4px 0}
+.actions{display:flex;gap:8px;margin-bottom:12px}
+.act{flex:1;border-radius:12px;border:1.5px solid var(--dove);background:#fff;padding:12px;font-size:15px;font-weight:500;color:var(--ink)}
+.act.on-visited{background:#2c5e2c;border-color:#2c5e2c;color:#fff}
+.act.on-lead{background:var(--orange);border-color:var(--orange);color:#fff}
+.steps{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:4px}
+.stepchip{border:1px solid var(--dove);background:#fff;border-radius:999px;padding:7px 12px;font-size:13px}
+.stepchip.on{background:var(--azure);border-color:var(--azure);color:#fff}
+.notebox{width:100%;min-height:110px;border:1.5px solid var(--dove);border-radius:12px;padding:12px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink);resize:vertical}
+.othernote{background:#eef2f5;border-radius:10px;padding:11px 13px;font-size:14px;line-height:1.5;margin-top:10px}
+.othernote .who{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#6a6d60;margin-bottom:4px}
+.bphoto{width:100%;border-radius:12px;margin-bottom:12px;display:block}
+.weblink{color:var(--azure);font-size:14px;word-break:break-all}
+.poste{font-size:14px;line-height:1.5;color:#444;font-style:italic}
+.postd{font-size:12px;color:#6a6d60;margin-top:5px;font-style:normal}
+.savedat{font-size:11px;color:#8a8d80;margin-top:8px}
+</style>
+<div class="ovl" id="detailOvl" hidden>
+  <div class="bar"><h2 id="dName"></h2><button class="closebtn" id="dClose">&#215;</button></div>
+  <div class="inner" id="dBody"></div>
+</div>
+
+<style>
+.modal{position:fixed;inset:0;z-index:45;background:rgba(19,39,68,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--beige);border-radius:18px 18px 0 0;width:100%;max-width:640px;max-height:88vh;overflow-y:auto;padding:18px 16px calc(env(safe-area-inset-bottom) + 20px)}
+.sheet h2{font-size:19px;margin-bottom:12px}
+.sheet label{display:block;font-size:13px;color:#6a6d60;margin:10px 0 4px}
+.sheet input[type=text]{width:100%;padding:11px 12px;font-size:15px;border:1.5px solid var(--dove);border-radius:10px;background:#fff}
+.sheet textarea{width:100%;min-height:120px;padding:11px 12px;font-size:14px;border:1.5px solid var(--dove);border-radius:10px;background:#fff;font-family:inherit}
+.tabrow{display:flex;gap:7px;margin-bottom:8px}
+.tabb{flex:1;border:1px solid var(--dove);background:#fff;border-radius:9px;padding:9px 4px;font-size:12.5px;font-weight:500;color:var(--ink)}
+.tabb.on{background:var(--blue);color:var(--beige);border-color:var(--blue)}
+.filebtn{display:block;width:100%;border:1.5px dashed var(--azure);background:#fff;color:var(--azure);border-radius:12px;padding:16px;font-size:15px;text-align:center;margin-top:8px}
+.sheetfoot{display:flex;gap:8px;margin-top:16px}
+.sbtn{flex:1;border-radius:11px;padding:13px;font-size:15px;font-weight:700;font-family:'Space Grotesk';border:none}
+.sbtn.go{background:var(--blue);color:var(--beige)}
+.sbtn.no{background:none;border:1.5px solid var(--dove);color:var(--ink)}
+.err{color:#8a2f0f;font-size:13px;margin-top:8px;line-height:1.4}
+.ok{color:#2c5e2c;font-size:13px;margin-top:8px;line-height:1.4}
+</style>
+<div class="modal" id="addModal" hidden>
+  <div class="sheet">
+    <h2>Add a show</h2>
+    <div class="tabrow">
+      <button class="tabb on" data-tab="pack">Import pack</button>
+      <button class="tabb" data-tab="file">Upload list</button>
+      <button class="tabb" data-tab="paste">Paste names</button>
+    </div>
+    <div id="tab-pack">
+      <p style="font-size:13.5px;color:#55584e;line-height:1.5">A show pack is the enriched file from Claude: profiles, photos, fit scores, agent flags and questions. One tap and the whole show is on this phone.</p>
+      <button class="filebtn" id="packPick">Choose show pack (.json)</button>
+    </div>
+    <div id="tab-file" hidden>
+      <label>Show name</label><input type="text" id="fShowName" placeholder="e.g. Pitti Uomo 111">
+      <label>City / dates (optional)</label><input type="text" id="fShowMeta" placeholder="Florence - 13-16 Jan 2027">
+      <button class="filebtn" id="filePick">Choose exhibitor list (.csv or .xlsx)</button>
+      <p style="font-size:12.5px;color:#6a6d60;margin-top:6px">First row should be headers. A column named brand / name / exhibitor becomes the brand name; booth, website, category and country are picked up when present.</p>
+    </div>
+    <div id="tab-paste" hidden>
+      <label>Show name</label><input type="text" id="pShowName" placeholder="e.g. Pitti Uomo 111">
+      <label>City / dates (optional)</label><input type="text" id="pShowMeta" placeholder="Florence - 13-16 Jan 2027">
+      <label>Brand names, one per line</label><textarea id="pNames" placeholder="Brand A&#10;Brand B&#10;Brand C"></textarea>
+    </div>
+    <div class="err" id="addErr" hidden></div>
+    <div class="sheetfoot">
+      <button class="sbtn no" id="addCancel">Cancel</button>
+      <button class="sbtn go" id="addGo">Add show</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="exportModal" hidden>
+  <div class="sheet">
+    <h2>Export notes</h2>
+    <p style="font-size:14px;line-height:1.5;color:#55584e">Sends your notes, leads and next steps for this show. Share the file to WhatsApp or mail, or paste the text to Claude for the recap and HubSpot follow-up.</p>
+    <div class="sheetfoot">
+      <button class="sbtn go" id="shareBtn">Share file</button>
+      <button class="sbtn go" id="copyBtn">Copy text</button>
+    </div>
+    <div class="sheetfoot">
+      <button class="sbtn no" id="dlBtn">Download .json</button>
+      <button class="sbtn no" id="expClose">Close</button>
+    </div>
+    <div class="ok" id="expMsg" hidden></div>
+  </div>
+</div>
+
+<style>
+.qrovl{position:fixed;inset:0;z-index:50;background:var(--blue);color:var(--beige);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center}
+.qrovl img{width:min(78vw,340px);border-radius:16px}
+.qrovl h2{color:var(--beige);font-size:22px}
+.qrovl p{color:var(--dove);font-size:14px;max-width:300px;line-height:1.5}
+.qrclose{background:var(--beige);color:var(--blue);border:none;border-radius:10px;padding:12px 26px;font-family:'Space Grotesk';font-weight:700;font-size:15px}
+.idovl{position:fixed;inset:0;z-index:60;background:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px}
+.idovl h2{color:var(--beige);font-size:22px}
+.idbtn{width:min(80vw,280px);background:var(--beige);color:var(--blue);border:none;border-radius:12px;padding:16px;font-family:'Space Grotesk';font-weight:700;font-size:17px}
+</style>
+<div class="qrovl" id="qrOvl" hidden>
+  <h2>Scan for the Hyperscout kit</h2>
+  <img id="qrImg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyCAIAAABnRsZeAAAIaklEQVR4Xu3csa3kyBlGUY2wwSgIZaO4lI2CkDv2S0KQt1YBq++Wqt/sOT7JapJ9UcYP/vj6+vkXgM5fu1MB/JesADFZAWKyAsRkBYjJChCTFSAmK0BMVoCYrAAxWQFisgLEZAWIyQoQkxUgJitATFaAmKwAMVkBYr8t5/vb3/+xHP6B/v2vf15a1flevbru2bKq5d04X3c582f+3s+0PH27FSAmK0BMVoCYrAAxWQFisgLEZAWIyQoQkxUgNk3Zni1TevcsM5r3JmWXM9879uzVdZe3bnn6i1/vv3BmtwLEZAWIyQoQkxUgJitATFaAmKwAMVkBYrICxC5O2Z7dm3e8N9H46huryzzr2XKvPvPYe/fqnu/4XzizWwFisgLEZAWIyQoQkxUgJitATFaAmKwAMVkBYs+mbPm9ZWJ1mSv9jsculnnW5Rn92ditADFZAWKyAsRkBYjJChCTFSAmK0BMVoCYrAAxU7Z/wDKTevZq+vPV5Oir6/L/YbcCxGQFiMkKEJMVICYrQExWgJisADFZAWKyAsSeTdl+xznL85qXGdzlzMt1v6NlIvkzfcf/wpndChCTFSAmK0BMVoCYrAAxWQFisgLEZAWIyQoQuzhl++tNQy7zrMuxZ8uErmN/794be+/Mn8luBYjJChCTFSAmK0BMVoCYrAAxWQFisgLEZAWI/fj6+hmfkj9umcFdJjiXKdvFq+ue/XrflH3FbgWIyQoQkxUgJitATFaAmKwAMVkBYrICxGQFiE1TtvdmQ5cpzHvH/np+vSd49pnvxvIUzu6d+cxuBYjJChCTFSAmK0BMVoCYrAAxWQFisgLEZAWITVO2Z8s3Vs/uzUp+5pqXu7F4NaO5PIXle7TLdRfLmu/9B5dV2a0AMVkBYrICxGQFiMkKEJMVICYrQExWgJisALHf4vP9zqtZ2HvXPVtmNJc135uFXVa1zGi+sqx5efqLV9c9s1sBYrICxGQFiMkKEJMVICYrQExWgJisADFZAWIXp2zvTX8ulsnRV5bpz7NlRvPequ49o3u/d7kbyz/l3r1a2K0AMVkBYrICxGQFiMkKEJMVICYrQExWgJisALFpynaZWTz7jme+Z5nCPFtmQ7+jZSb13ju5rOp87HLmhd0KEJMVICYrQExWgJisADFZAWKyAsRkBYjJChCbpmzP7k34LbOhy7H33JvgPFvmd18de++9uvc+L2/dcuwrditATFaAmKwAMVkBYrICxGQFiMkKEJMVICYrQGyasv3M+b9XE6uvpj8Xr57gct1lunfxmdf9THYrQExWgJisADFZAWKyAsRkBYjJChCTFSAmK0BsmrJdLDOpr+Ydz+6tapkbXo5dZmFf3avlumfLG7uceXkK997JM7sVICYrQExWgJisADFZAWKyAsRkBYjJChCTFSA2TdkuE5yLe3OH39G9Scp7z3d5govlusvdWK67eHVduxUgJitATFaAmKwAMVkBYrICxGQFiMkKEJMVIDZN2Z4t3/68Nx34mau6Z5kNfeXVmu9d994k9Nnyi5b/oN0KEJMVICYrQExWgJisADFZAWKyAsRkBYjJChD78fX1838+5asZvrNlVYtlKvE7rnl5Csu9enXd5Rm9+r2LZc12K0BMVoCYrAAxWQFisgLEZAWIyQoQkxUgJitA7OK3bO+592XQ5czLsfe+sLvMhi7Hni336tWxy9TpcifP1321qjO7FSAmK0BMVoCYrAAxWQFisgLEZAWIyQoQkxUgNn3L9myZLDy7N1m4TLsua17u1b27ce8XvbrPr97Yez7zTtqtADFZAWKyAsRkBYjJChCTFSAmK0BMVoCYrACxD/2W7avZweU7qYtlUvaVZTJ4OXZx77qvnuC9X7SwWwFisgLEZAWIyQoQkxUgJitATFaAmKwAMVkBYtOU7TKTej723uzgvTMvljt5du/33puEPluu++rYe7/oM9mtADFZAWKyAsRkBYjJChCTFSAmK0BMVoCYrACxacp2mVk8W74Mem9idXFvVa/OvMzvLm/Oct3vaPkvvGK3AsRkBYjJChCTFSAmK0BMVoCYrAAxWQFisgLEfnx9/fyfT/lqvvOeVxONv97k6DJHu1ie4Hd8Cvd+73JmuxUgJitATFaAmKwAMVkBYrICxGQFiMkKEJMVIDZN2f7ZLFOYy8zi2b1Z51fu3ed7Z1585qoWditATFaAmKwAMVkBYrICxGQFiMkKEJMVICYrQOy35XzLdOBnOs/Cvvo+69mr+d17q7r3i+65N+v86q1bnoLdChCTFSAmK0BMVoCYrAAxWQFisgLEZAWIyQoQm6Zsz5YpvXvuTQYv05D37tWr37tY1vxqTvreE1z+ZcudXNitADFZAWKyAsRkBYjJChCTFSAmK0BMVoCYrACxi1O2Z/fm/+7NO977Xum9u3F27169evr3vHpG9966e+xWgJisADFZAWKyAsRkBYjJChCTFSAmK0BMVoDYsynb7+je12pfTVIu112OPVtmf5dZ2OW6i1d3crlXZ3YrQExWgJisADFZAWKyAsRkBYjJChCTFSAmK0DMlO0fsExD3ptoXFZ1b650WRW/t7w5957vmd0KEJMVICYrQExWgJisADFZAWKyAsRkBYjJChB7NmX7av5v8WrNy5zlcuyr33v26/2is+UpvJp1tlsBYrICxGQFiMkKEJMVICYrQExWgJisADFZAWIXp2yXacjPdG9m8TxJuVx3OXZxbzZ08eqdXO7GPffeDbsVICYrQExWgJisADFZAWKyAsRkBYjJChCTFSD24+vrZ3xK4M/NbgWIyQoQkxUgJitATFaAmKwAMVkBYrICxGQFiMkKEJMVICYrQExWgJisADFZAWKyAsRkBYjJChCTFSD2H0Uh0dcA7hAxAAAAAElFTkSuQmCC" alt="QR code to the Hyperscout kit page">
+  <p>Jan's contact card and Hyperscout in 90 seconds.</p>
+  <button class="qrclose" id="qrClose">Close</button>
+</div>
+<div class="idovl" id="idOvl" hidden>
+  <h2>Who is using this phone?</h2>
+  <button class="idbtn" data-who="Jan">Jan</button>
+  <button class="idbtn" data-who="Richard">Richard</button>
+</div>
+
+<input type="file" id="packFile" accept=".json,application/json" hidden>
+<input type="file" id="listFile" accept=".csv,.xlsx,.xls,text/csv" hidden>
+<input type="file" id="notesFile" accept=".json,application/json" hidden>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script>
+"use strict";
+/* ================= helpers ================= */
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function lsGet(k,fb){try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb}catch(e){return fb}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")}
+function slug(s){return norm(s).slice(0,48)||("b"+Date.now())}
+
+/* ================= IndexedDB ================= */
+let idb=null;
+function openDb(){return new Promise((res,rej)=>{
+  const r=indexedDB.open("showscout",1);
+  r.onupgradeneeded=()=>{const d=r.result;
+    if(!d.objectStoreNames.contains("shows"))d.createObjectStore("shows",{keyPath:"id"});
+    if(!d.objectStoreNames.contains("notes"))d.createObjectStore("notes",{keyPath:"key"});};
+  r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error);
+})}
+function tx(store,mode){return idb.transaction(store,mode).objectStore(store)}
+function dbAll(store){return new Promise((res,rej)=>{const r=tx(store,"readonly").getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)})}
+function dbGet(store,k){return new Promise((res,rej)=>{const r=tx(store,"readonly").get(k);r.onsuccess=()=>res(r.result||null);r.onerror=()=>rej(r.error)})}
+function dbPut(store,v){return new Promise((res,rej)=>{const r=tx(store,"readwrite").put(v);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+function dbDel(store,k){return new Promise((res,rej)=>{const r=tx(store,"readwrite").delete(k);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+
+/* ================= state ================= */
+let state={view:"home",showId:null,brandId:null,q:"",filter:"all"};
+let me=lsGet("ss_user",null);
+let shows=[];            // [{id,name,city,dates,sample,count}]
+let showData=null;       // active pack
+let showNotes={};        // all notes for active show, key -> rec (mine + imported)
+const STEPS=["Send kit","Follow up","Book demo","Intro Richard","Not a fit"];
+
+/* ================= identity ================= */
+function ensureId(){if(me){$("whoBtn").textContent=me;$("idOvl").hidden=true;return true}$("idOvl").hidden=false;return false}
+document.querySelectorAll(".idbtn").forEach(b=>b.addEventListener("click",()=>{me=b.dataset.who;lsSet("ss_user",me);ensureId();render()}));
+$("whoBtn").addEventListener("click",()=>{$("idOvl").hidden=false});
+
+/* ================= net badge ================= */
+function updateNet(){const on=navigator.onLine;$("netDot").className="dot"+(on?"":" off");$("netTxt").textContent=on?"online":"offline - all saved on phone"}
+addEventListener("online",updateNet);addEventListener("offline",updateNet);
+
+/* ================= shows ================= */
+async function refreshShows(){const all=await dbAll("shows");shows=all.map(p=>({id:p.id,name:p.name,city:p.city,dates:p.dates,sample:!!p.sample,count:(p.brands||[]).length}))}
+async function savePack(pack){await dbPut("shows",pack);await refreshShows()}
+async function openShow(id){showData=await dbGet("shows",id);showNotes={};(await dbAll("notes")).forEach(n=>{if(n.show===id)showNotes[n.key]=n})}
+
+/* ================= notes ================= */
+function nkey(brandId,author){return state.showId+"__"+brandId+"__"+(author||me)}
+function myNote(brandId){return showNotes[nkey(brandId)]||null}
+async function saveNote(brandId,patch,brandName,adhoc){
+  const k=nkey(brandId);
+  const rec=showNotes[k]||{key:k,show:state.showId,brand:brandId,brandName:brandName||brandId,author:me,note:"",lead:false,visited:false,steps:[],adhoc:!!adhoc};
+  Object.assign(rec,patch,{updatedAt:Date.now()});
+  showNotes[k]=rec;try{await dbPut("notes",rec)}catch(e){}
+}
+function otherNotes(brandId){const out=[];for(const k in showNotes){const r=showNotes[k];if(r.brand===brandId&&r.author!==me)out.push(r)}return out}
+function adhocBrands(){const seen={},out=[];for(const k in showNotes){const r=showNotes[k];if(r.adhoc&&!seen[r.brand]){seen[r.brand]=1;out.push({id:r.brand,name:r.brandName||r.brand,adhoc:true,fit:null,category:"Added at the show",markets:[],questions:[]})}}return out}
+
+/* ================= rendering ================= */
+function render(){$("homeView").hidden=state.view!=="home";$("showView").hidden=state.view!=="show";
+  if(state.view==="home")renderHome();else renderShow()}
+function renderHome(){
+  const box=$("showList");box.textContent="";
+  if(!shows.length)box.appendChild(el("p","homehint","No shows yet. Add one below, or load the demo to see how it works."));
+  shows.forEach(s=>{
+    const b=el("button","showcard");
+    const h=el("h2",null,s.name);
+    if(s.sample)h.appendChild(el("span","badge-sample","DEMO"));
+    b.appendChild(h);
+    b.appendChild(el("div","meta",[s.city,s.dates,(s.count+" brands")].filter(Boolean).join(" · ")));
+    b.addEventListener("click",async()=>{state.showId=s.id;state.view="show";state.q="";state.filter="all";$("searchBox").value="";await openShow(s.id);render()});
+    box.appendChild(b);
+  });
+}
+const FILTERS=[["all","All"],["must","Must visit"],["fit","Strong fit"],["lead","Leads"],["unvisited","Not visited"],["visited","Visited"],["agent","Agent on stand"]];
+function renderShow(){
+  const meta=shows.find(s=>s.id===state.showId);
+  $("showTitle").textContent=meta?meta.name:"";
+  $("sampleBar").hidden=!(showData&&showData.sample);
+  const ch=$("chips");ch.textContent="";
+  FILTERS.forEach(([id,label])=>{const c=el("button","chip"+(state.filter===id?" on":""),label);c.addEventListener("click",()=>{state.filter=id;renderShow()});ch.appendChild(c)});
+  renderList();
+}
+function brandList(){const base=(showData&&showData.brands)||[];return base.concat(adhocBrands().filter(a=>!base.some(b=>b.id===a.id)))}
+function passFilter(b,n,others){
+  const anyLead=(n&&n.lead)||others.some(o=>o.lead);
+  const anyVisited=(n&&n.visited)||others.some(o=>o.visited);
+  switch(state.filter){
+    case "must":return !!b.mustVisit;
+    case "fit":return (b.fit||0)>=75;
+    case "lead":return anyLead;
+    case "visited":return anyVisited;
+    case "unvisited":return !anyVisited;
+    case "agent":return !!b.agentFlag;
+    default:return true}
+}
+function renderList(){
+  const box=$("brandList");box.textContent="";
+  const qn=norm(state.q);
+  let list=brandList().filter(b=>!qn||norm(b.name).includes(qn));
+  list=list.filter(b=>passFilter(b,myNote(b.id),otherNotes(b.id)));
+  list.sort((a,b)=>(b.mustVisit?1:0)-(a.mustVisit?1:0)||(b.fit||0)-(a.fit||0)||a.name.localeCompare(b.name));
+  $("countTxt").textContent=list.length+" brand"+(list.length===1?"":"s");
+  const frag=document.createDocumentFragment();
+  list.slice(0,300).forEach(b=>{
+    const n=myNote(b.id),others=otherNotes(b.id);
+    const row=el("button","brow");
+    const left=el("div","left");
+    left.appendChild(el("div","nm",b.name));
+    const sub=[b.category,(b.markets||[]).join(", "),b.booth].filter(Boolean).join(" · ");
+    if(sub)left.appendChild(el("div","sub",sub));
+    row.appendChild(left);
+    const tags=el("div","tags");
+    if((n&&n.lead)||others.some(o=>o.lead))tags.appendChild(el("span","mini lead","LEAD"));
+    if((n&&n.visited)||others.some(o=>o.visited))tags.appendChild(el("span","mini seen","SEEN"));
+    if(b.agentFlag)tags.appendChild(el("span","mini agent","AGENT"));
+    if(b.mustVisit)tags.appendChild(el("span","star","\u2605"));
+    if(b.fit!=null)tags.appendChild(el("span","fit"+(b.fit>=75?" hi":b.fit>=50?" mid":""),String(b.fit)));
+    row.appendChild(tags);
+    row.addEventListener("click",()=>openDetail(b.id));
+    frag.appendChild(row);
+  });
+  box.appendChild(frag);
+  if(list.length>300)box.appendChild(el("p","homehint","Showing first 300. Type to narrow down."));
+  if(qn&&!list.length){
+    const add=el("button","addrow","No match. Add \u201C"+state.q.trim()+"\u201D and take notes anyway");
+    add.addEventListener("click",async()=>{const id=slug(state.q);await saveNote(id,{},state.q.trim(),true);openDetail(id)});
+    box.appendChild(add);
+  }
+}
+$("searchBox").addEventListener("input",e=>{state.q=e.target.value;renderList()});
+$("backBtn").addEventListener("click",()=>{state.view="home";state.brandId=null;render()});
+
+/* ================= detail ================= */
+function findBrand(id){return brandList().find(b=>b.id===id)}
+function openDetail(id){
+  state.brandId=id;const b=findBrand(id);if(!b)return;
+  $("dName").textContent=b.name;
+  const body=$("dBody");body.textContent="";
+  if(showData&&showData.sample&&!b.adhoc)body.appendChild(el("div","samplebar","DEMO brand — invented."));
+  if(b.img&&typeof b.img==="string"&&b.img.indexOf("data:image/")===0){const im=el("img","bphoto");im.src=b.img;im.alt=b.name;body.appendChild(im)}
+  if(b.agentFlag){const ab=el("div","agentbox");ab.appendChild(el("b",null,"Agent likely on the stand. "));ab.appendChild(document.createTextNode(b.agentNote||"Ask who owns wholesale in-house."));body.appendChild(ab)}
+  const prof=el("div","sec");prof.appendChild(el("h3",null,"Profile"));
+  if(b.fit!=null){const kv=el("div","kv");kv.appendChild(el("span","k","Fit"));kv.appendChild(el("span",null,b.fit+" · "+(b.fitLabel||"")+(b.mustVisit?" · \u2605 must visit":"")));prof.appendChild(kv)}
+  if(b.fitWhy){const p=el("p",null,b.fitWhy);p.style.marginBottom="8px";prof.appendChild(p)}
+  [["Category",b.category],["Price",b.priceRange],["Style",b.style],["Booth",b.booth],["Country",b.country]].forEach(([k,v])=>{if(v){const kv=el("div","kv");kv.appendChild(el("span","k",k));kv.appendChild(el("span",null,String(v)));prof.appendChild(kv)}});
+  if(b.profile)prof.appendChild(el("p",null,b.profile));
+  if(b.website&&String(b.website).indexOf("https://")===0){const a=el("a","weblink",b.website);a.href=b.website;a.target="_blank";a.rel="noopener";prof.appendChild(a)}
+  body.appendChild(prof);
+  if(b.markets&&b.markets.length){const m=el("div","sec");m.appendChild(el("h3",null,"Wholesale markets today"));m.appendChild(el("p",null,b.markets.join(" · ")));body.appendChild(m)}
+  if(b.post&&b.post.text){const po=el("div","sec");po.appendChild(el("h3",null,"Latest post (snapshot)"));po.appendChild(el("p","poste","\u201C"+b.post.text+"\u201D"));po.appendChild(el("div","postd",b.post.date||""));body.appendChild(po)}
+  const qs=el("div","sec");qs.appendChild(el("h3",null,"Ask them"));
+  const ul=el("ul","qlist");(b.questions||[]).forEach(q=>ul.appendChild(el("li",null,String(q))));qs.appendChild(ul);
+  const std=(showData&&showData.standardQuestions)||DEFAULT_QUESTIONS;
+  if(std.length){const de=document.createElement("details");de.className="std";de.appendChild(el("summary",null,"Standard wholesale checklist"));const ul2=el("ul","qlist");std.forEach(q=>ul2.appendChild(el("li",null,String(q))));de.appendChild(ul2);qs.appendChild(de)}
+  body.appendChild(qs);
+  const n=myNote(id)||{};
+  const act=el("div","sec");act.appendChild(el("h3",null,"Your notes ("+(me||"")+")"));
+  const ar=el("div","actions");
+  const vb=el("button","act"+(n.visited?" on-visited":""),n.visited?"\u2713 Visited":"Mark visited");
+  vb.addEventListener("click",async()=>{await saveNote(id,{visited:!(myNote(id)&&myNote(id).visited)},b.name,b.adhoc);openDetail(id)});
+  const lb=el("button","act"+(n.lead?" on-lead":""),n.lead?"\u2605 Lead":"Mark as lead");
+  lb.addEventListener("click",async()=>{await saveNote(id,{lead:!(myNote(id)&&myNote(id).lead)},b.name,b.adhoc);openDetail(id)});
+  ar.appendChild(vb);ar.appendChild(lb);act.appendChild(ar);
+  if(n.lead)act.appendChild(el("p","savedat","Lead: contact person gets pulled after the show."));
+  const st=el("div","steps");
+  STEPS.forEach(s=>{const on=(n.steps||[]).includes(s);const c=el("button","stepchip"+(on?" on":""),s);
+    c.addEventListener("click",async()=>{const cur=myNote(id);const arr=(cur&&cur.steps||[]).slice();const i=arr.indexOf(s);if(i>=0)arr.splice(i,1);else arr.push(s);await saveNote(id,{steps:arr},b.name,b.adhoc);openDetail(id)});
+    st.appendChild(c)});
+  act.appendChild(st);
+  const ta=el("textarea","notebox");ta.placeholder="Meeting notes, sizes, prices, who you spoke to, next step...";ta.value=n.note||"";
+  ta.addEventListener("input",()=>saveNote(id,{note:ta.value},b.name,b.adhoc));
+  act.appendChild(ta);
+  if(n.updatedAt)act.appendChild(el("div","savedat","Saved "+new Date(n.updatedAt).toLocaleString()));
+  body.appendChild(act);
+  otherNotes(id).forEach(o=>{
+    if(!o.note&&!o.lead&&!o.visited&&!(o.steps&&o.steps.length))return;
+    const ob=el("div","othernote");ob.appendChild(el("div","who",(o.author||"?")+(o.visited?" · visited":"")+(o.lead?" · lead":"")));
+    if(o.steps&&o.steps.length)ob.appendChild(el("div","who",o.steps.join(" · ")));
+    ob.appendChild(el("div",null,o.note||""));body.appendChild(ob);
+  });
+  $("detailOvl").hidden=false;$("detailOvl").scrollTop=0;
+}
+$("dClose").addEventListener("click",()=>{$("detailOvl").hidden=true;state.brandId=null;renderList()});
+
+/* ================= add show ================= */
+let addTab="pack";
+$("addShowBtn").addEventListener("click",()=>{$("addErr").hidden=true;$("addModal").hidden=false});
+$("addCancel").addEventListener("click",()=>{$("addModal").hidden=true});
+document.querySelectorAll(".tabb").forEach(t=>t.addEventListener("click",()=>{
+  addTab=t.dataset.tab;
+  document.querySelectorAll(".tabb").forEach(x=>x.classList.toggle("on",x===t));
+  ["pack","file","paste"].forEach(n=>{$("tab-"+n).hidden=n!==addTab});
+}));
+function addErr(msg){const e=$("addErr");e.textContent=msg;e.hidden=false}
+$("packPick").addEventListener("click",()=>$("packFile").click());
+$("packFile").addEventListener("change",async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{
+    const pack=JSON.parse(await f.text());
+    if(pack.type!=="showscout-pack"&&!(pack.id&&pack.name&&Array.isArray(pack.brands)))throw new Error("not a pack");
+    normalizePack(pack);await savePack(pack);$("addModal").hidden=true;renderHome();
+  }catch(err){addErr("That file is not a Show Scout pack. Ask Claude for the .json show pack and try again.")}
+});
+function normalizePack(p){
+  p.id=p.id||slug(p.name);p.type="showscout-pack";
+  const seen={};p.brands=(p.brands||[]).map(b=>{b.id=b.id||slug(b.name);while(seen[b.id])b.id+="x";seen[b.id]=1;b.name=String(b.name||b.id);return b});
+}
+$("filePick").addEventListener("click",()=>{
+  if(!($("fShowName").value||"").trim())return addErr("Give the show a name first.");
+  $("listFile").click();
+});
+$("listFile").addEventListener("change",async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{
+    let rows;
+    if(/\.(xlsx|xls)$/i.test(f.name)){
+      if(typeof XLSX==="undefined")return addErr("Excel reader not loaded yet. Try once online, or save the file as CSV.");
+      const wb=XLSX.read(await f.arrayBuffer());
+      rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:""});
+    }else{
+      rows=parseCsv(await f.text());
+    }
+    const pack=rowsToPack(rows,$("fShowName").value.trim(),$("fShowMeta").value.trim());
+    if(!pack.brands.length)return addErr("No brand names found. Check the file has a header row with a brand / name / exhibitor column.");
+    await savePack(pack);$("addModal").hidden=true;renderHome();
+  }catch(err){addErr("Could not read that file: "+(err&&err.message||err))}
+});
+function parseCsv(text){
+  const rows=[];let row=[],cur="",inQ=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(inQ){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++}else inQ=false}else cur+=c}
+    else if(c==='"')inQ=true;
+    else if(c===','||c===';'||c==='\t'){row.push(cur);cur=""}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cur);cur="";if(row.some(x=>x.trim()!==""))rows.push(row);row=[]}
+    else cur+=c}
+  row.push(cur);if(row.some(x=>x.trim()!==""))rows.push(row);
+  return rows;
+}
+function rowsToPack(rows,name,meta){
+  const head=(rows[0]||[]).map(h=>norm(String(h)));
+  function col(...pats){for(let i=0;i<head.length;i++)for(const p of pats)if(head[i].includes(p))return i;return -1}
+  let nameCol=col("brand","exhibitor","companyname","company","name");
+  let dataRows=rows.slice(1);
+  if(nameCol<0){nameCol=0;dataRows=rows}  /* no header: take first column, all rows */
+  const boothCol=col("booth","stand","hall"),webCol=col("website","url","web"),catCol=col("category","product","segment"),countryCol=col("country","land","nation");
+  const seen={},brands=[];
+  dataRows.forEach(r=>{
+    const nm=String(r[nameCol]||"").trim();if(!nm||norm(nm)===head[nameCol])return;
+    let id=slug(nm);if(seen[id])return;seen[id]=1;
+    const b={id,name:nm};
+    if(boothCol>=0&&String(r[boothCol]||"").trim())b.booth=String(r[boothCol]).trim();
+    if(catCol>=0&&String(r[catCol]||"").trim())b.category=String(r[catCol]).trim();
+    if(countryCol>=0&&String(r[countryCol]||"").trim())b.country=String(r[countryCol]).trim();
+    if(webCol>=0){let w=String(r[webCol]||"").trim();if(w&&!/^https?:\/\//i.test(w))w="https://"+w;if(/^https:\/\//.test(w))b.website=w}
+    brands.push(b);
+  });
+  const [city,dates]=meta?meta.split(/\s*[-–]\s*/,2):["",""];
+  return {type:"showscout-pack",id:slug(name),name,city:city||"",dates:dates||"",brands};
+}
+$("addGo").addEventListener("click",async()=>{
+  $("addErr").hidden=true;
+  if(addTab==="pack")return $("packPick").click();
+  if(addTab==="file")return $("filePick").click();
+  const name=($("pShowName").value||"").trim();
+  if(!name)return addErr("Give the show a name first.");
+  const lines=($("pNames").value||"").split("\n").map(s=>s.trim()).filter(Boolean);
+  if(!lines.length)return addErr("Paste at least one brand name.");
+  const seen={},brands=[];
+  lines.forEach(nm=>{const id=slug(nm);if(!seen[id]){seen[id]=1;brands.push({id,name:nm})}});
+  const meta=($("pShowMeta").value||"").trim();const [city,dates]=meta?meta.split(/\s*[-–]\s*/,2):["",""];
+  await savePack({type:"showscout-pack",id:slug(name),name,city:city||"",dates:dates||"",brands});
+  $("addModal").hidden=true;renderHome();
+});
+
+/* ================= delete show ================= */
+$("deleteShowBtn").addEventListener("click",async()=>{
+  const meta=shows.find(s=>s.id===state.showId);if(!meta)return;
+  if(!confirm("Delete \u201C"+meta.name+"\u201D from this phone? Notes for it stay saved."))return;
+  await dbDel("shows",state.showId);await refreshShows();state.view="home";render();
+});
+
+/* ================= export / import notes ================= */
+$("exportBtn").addEventListener("click",()=>{$("expMsg").hidden=true;$("exportModal").hidden=false});
+$("expClose").addEventListener("click",()=>{$("exportModal").hidden=true});
+function exportPayload(){
+  const mine=Object.values(showNotes).filter(n=>n.author===me);
+  return {type:"showscout-notes",show:state.showId,showName:($("showTitle").textContent||""),author:me,exported:new Date().toISOString(),notes:mine};
+}
+function exportText(){
+  const p=exportPayload();
+  const L=[p.showName+" — notes by "+p.author+" ("+new Date().toLocaleDateString()+")",""];
+  const leads=p.notes.filter(n=>n.lead),rest=p.notes.filter(n=>!n.lead&&(n.note||n.visited||(n.steps&&n.steps.length)));
+  if(leads.length){L.push("LEADS:");leads.forEach(n=>{L.push("• "+n.brandName+(n.steps&&n.steps.length?" ["+n.steps.join(", ")+"]":""));if(n.note)L.push("  "+n.note.replace(/\n/g,"\n  "))});L.push("")}
+  if(rest.length){L.push("OTHER VISITS:");rest.forEach(n=>{L.push("• "+n.brandName+(n.steps&&n.steps.length?" ["+n.steps.join(", ")+"]":""));if(n.note)L.push("  "+n.note.replace(/\n/g,"\n  "))})}
+  if(!leads.length&&!rest.length)L.push("No notes yet.");
+  return L.join("\n");
+}
+function expOk(msg){const e=$("expMsg");e.textContent=msg;e.hidden=false}
+$("shareBtn").addEventListener("click",async()=>{
+  const p=exportPayload();
+  const file=new File([JSON.stringify(p,null,1)],"notes-"+p.show+"-"+(me||"me").toLowerCase()+".json",{type:"application/json"});
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Show Scout notes"});expOk("Shared.")}
+    else if(navigator.share){await navigator.share({title:"Show Scout notes",text:exportText()});expOk("Shared as text.")}
+    else expOk("Sharing not available here. Use Copy or Download.");
+  }catch(e){/* user cancelled */}
+});
+$("copyBtn").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(exportText());expOk("Copied. Paste it to Claude or WhatsApp.")}
+  catch(e){expOk("Copy blocked by the browser. Use Share or Download.")}
+});
+$("dlBtn").addEventListener("click",()=>{
+  const p=exportPayload();
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(p,null,1)],{type:"application/json"}));
+  a.download="notes-"+p.show+"-"+(me||"me").toLowerCase()+".json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);expOk("Downloaded.");
+});
+$("importNotesBtn").addEventListener("click",()=>$("notesFile").click());
+$("notesFile").addEventListener("change",async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{
+    const p=JSON.parse(await f.text());
+    if(p.type!=="showscout-notes"||!Array.isArray(p.notes))throw 0;
+    let n=0;
+    for(const rec of p.notes){
+      if(!rec.brand||!rec.author)continue;
+      rec.show=state.showId;rec.key=state.showId+"__"+rec.brand+"__"+rec.author;
+      const cur=showNotes[rec.key];
+      if(cur&&cur.author===me&&(cur.updatedAt||0)>=(rec.updatedAt||0))continue;  /* never let an import overwrite my newer notes */
+      showNotes[rec.key]=rec;await dbPut("notes",rec);n++;
+    }
+    alert("Imported "+n+" notes from "+(p.author||"file")+".");renderList();
+  }catch(err){alert("That is not a Show Scout notes file.")}
+});
+
+/* ================= QR ================= */
+$("qrBtn").addEventListener("click",()=>{$("qrOvl").hidden=false});
+$("qrClose").addEventListener("click",()=>{$("qrOvl").hidden=true});
+
+/* ================= demo ================= */
+const DEFAULT_QUESTIONS=[
+"Where is your wholesale strongest today, and which markets do you want to grow next?",
+"How do you find new stockists now: agents, shows, inbound?",
+"Where are you unrepresented, and are you looking for agents there or going direct?",
+"How many doors do you have, and where do you want to be in two seasons?",
+"What are your minimums and the margin structure for retailers?",
+"Who owns wholesale internally, and are they here at the show?",
+"Which stores would be a dream account for you, and why?"];
+const DEMO={type:"showscout-pack",id:"demo-show",name:"Demo Show",city:"Florence",dates:"13-16 Jan 2027",sample:true,standardQuestions:DEFAULT_QUESTIONS,brands:[
+{id:"arnesen-oslo",name:"Arnesen Oslo",mustVisit:true,fit:86,fitLabel:"Strong fit",fitWhy:"Mid-premium menswear, ~40 doors in Scandinavia, clearly hunting for DACH and Benelux.",category:"Menswear - knitwear & outerwear",priceRange:"EUR 150-450 retail",style:"Clean Scandinavian",profile:"Norwegian knitwear brand, family-owned, strong in Scandinavia with around 40 doors. Opened a Munich showroom slot last season.",markets:["NO","SE","DK","DE (starting)"],agentFlag:false,post:{date:"2026-12-18",text:"Excited to show AW27 in Florence."},questions:["You opened in Munich last season. How is DACH going, and what is missing to scale it?","Benelux has shops that carry exactly your Scandi peers. On the map for AW27?","Are you building DACH with an agent or direct from Oslo?"]},
+{id:"casa-morandi",name:"Casa Morandi",mustVisit:true,fit:78,fitLabel:"Strong fit",fitWhy:"Italian trouser specialist with export ambition and no visible agent network outside Italy.",category:"Menswear - trousers & tailoring",priceRange:"EUR 180-320 retail",style:"Sartorial casual",profile:"Veneto trouser maker, third generation, own production. Strong domestic wholesale, thin international footprint.",markets:["IT","ES","JP"],agentFlag:true,agentNote:"LinkedIn 10 Dec: stand hosted together with Studio Rivetti agency. Ask for the owner.",post:{date:"2026-12-10",text:"Our AW27 preview with Studio Rivetti at Pitti Uomo."},questions:["Japan works but northern Europe is empty. Choice or gap?","Who decides on new markets: you or Studio Rivetti?","If a Dutch store ordered tomorrow, could production handle +30 doors?"]},
+{id:"atelier-feroz",name:"Atelier Feroz",mustVisit:true,fit:81,fitLabel:"Strong fit",fitWhy:"Young premium outerwear label, hot on socials, almost no wholesale yet.",category:"Menswear - technical outerwear",priceRange:"EUR 350-700 retail",style:"Technical premium",profile:"Lisbon-based outerwear label, four seasons old, strong D2C and press. First Pitti. Founder-led, no agents, ~10 doors.",markets:["PT (D2C mainly)"],agentFlag:false,post:{date:"2026-12-20",text:"First time at Pitti Uomo. AW27: Shelter."},questions:["First Pitti: what does a successful show look like in orders?","Which 5 stores in Europe do you want most, honestly?","Wholesale needs margin room. Does your pricing carry it?"]},
+{id:"harbour-and-heath",name:"Harbour & Heath",mustVisit:true,fit:74,fitLabel:"Possible",fitWhy:"Strong UK brand pushed out of EU wholesale by Brexit friction. Motivated to rebuild.",category:"Menswear - casualwear",priceRange:"EUR 110-260 retail",style:"Coastal British",profile:"UK casualwear brand that lost most EU accounts after Brexit, rebuilding via an EU 3PL. 80 UK doors. Owner runs wholesale.",markets:["UK","IE"],agentFlag:false,post:{date:"2026-12-05",text:"Back at Pitti and back in Europe: AW27 ships from Rotterdam."},questions:["Rotterdam hub is live: which EU markets first?","What killed the old EU accounts: logistics or demand?","Agents again, or direct this time?"]},
+{id:"bruton-and-sons",name:"Bruton & Sons",mustVisit:false,fit:55,fitLabel:"Possible",fitWhy:"Great product but 200+ doors and a full agent network already.",category:"Menswear - shirting",priceRange:"EUR 90-160 retail",style:"British heritage",profile:"UK shirting brand, well distributed across UK and DACH with established agents.",markets:["UK","DE","AT","CH","NL"],agentFlag:true,agentNote:"Known agency setup per market; stand usually staffed by agents.",post:{date:"2026-12-15",text:"Book your appointment with your local agent."},questions:["Which market underperforms despite the agent coverage?","Any white spots left: Nordics, Iberia, North America?"]},
+{id:"kaplan-leather",name:"Kaplan Leather Goods",mustVisit:false,fit:38,fitLabel:"Low fit",fitWhy:"Accessories-led, mass price point, mainly looking for distributors and private label.",category:"Accessories - small leather goods",priceRange:"EUR 30-80 retail",style:"Commercial classic",profile:"Istanbul leather goods manufacturer with own brand. Volume-driven, also private label.",markets:["TR","Eastern EU","Middle East"],agentFlag:false,post:{date:"2026-11-28",text:"Distributor inquiries welcome."},questions:["Is the own brand strategic, or is private label the real business?"]}]};
+$("demoBtn").addEventListener("click",async()=>{await savePack(JSON.parse(JSON.stringify(DEMO)));renderHome()});
+
+/* ================= service worker + install hint ================= */
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").then(reg=>{
+    reg.addEventListener("updatefound",()=>{
+      const w=reg.installing;
+      w&&w.addEventListener("statechange",()=>{
+        if(w.state==="installed"&&navigator.serviceWorker.controller)$("updBanner").hidden=false;
+      });
+    });
+  }).catch(()=>{});
+  $("updBtn").addEventListener("click",()=>{navigator.serviceWorker.getRegistration().then(r=>{r&&r.waiting&&r.waiting.postMessage("SKIP_WAITING");setTimeout(()=>location.reload(),300)})});
+  $("updX").addEventListener("click",()=>{$("updBanner").hidden=true});
+}
+(function(){
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  if(isIOS&&!standalone&&!lsGet("ss_ioshint",false))$("iosHint").hidden=false;
+  $("iosX").addEventListener("click",()=>{$("iosHint").hidden=true;lsSet("ss_ioshint",true)});
+})();
+
+/* ================= boot ================= */
+(async function(){
+  try{idb=await openDb()}catch(e){alert("This browser blocks storage (private mode?). Notes will not survive a restart.");}
+  updateNet();ensureId();
+  if(idb)await refreshShows();
+  render();
+})();
+</script>
+</body>
+</html>
