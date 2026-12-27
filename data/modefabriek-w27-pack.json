@@ -1,0 +1,1165 @@
+{
+ "type": "showscout-pack",
+ "id": "modefabriek-w27",
+ "name": "Modefabriek Winter 2027",
+ "city": "Expo Greater Amsterdam, Vijfhuizen",
+ "dates": "24-25 Jan 2027",
+ "updated": "2026-12-28a",
+ "brands": [
+  {
+   "id": "cowoman",
+   "name": "&CO WOMAN",
+   "category": "Women"
+  },
+  {
+   "id": "0039italy",
+   "name": "0039ITALY",
+   "category": "Women"
+  },
+  {
+   "id": "2themoonnback",
+   "name": "2 THE MOON 'N BACK",
+   "category": "Women · Accessories"
+  },
+  {
+   "id": "24colours",
+   "name": "24COLOURS",
+   "category": "Women · Accessories"
+  },
+  {
+   "id": "aview",
+   "name": "A-VIEW",
+   "category": "Women · Lifestyle"
+  },
+  {
+   "id": "aaiko",
+   "name": "AAIKO",
+   "category": "Women"
+  },
+  {
+   "id": "aaledit",
+   "name": "AAL EDIT",
+   "category": "Women"
+  },
+  {
+   "id": "accentil",
+   "name": "ACCENTIL",
+   "category": "Women · Accessories"
+  },
+  {
+   "id": "aimeethelabel",
+   "name": "AIMÉE THE LABEL",
+   "category": "Women"
+  },
+  {
+   "id": "amayaamsterdam",
+   "name": "AMAYA AMSTERDAM",
+   "category": "Women"
+  },
+  {
+   "id": "amberlinen",
+   "name": "AMBER LINEN",
+   "category": "Women"
+  },
+  {
+   "id": "amelieamelie",
+   "name": "AMÉLIE & AMÉLIE",
+   "category": "Women"
+  },
+  {
+   "id": "angelsjeans",
+   "name": "ANGELS JEANS",
+   "category": "Women"
+  },
+  {
+   "id": "annyou",
+   "name": "ANN&YOU",
+   "category": "Women"
+  },
+  {
+   "id": "babouchelifestyle",
+   "name": "BABOUCHE LIFESTYLE",
+   "category": "Women · Shoes · Lifestyle"
+  },
+  {
+   "id": "ballin",
+   "name": "BALLIN",
+   "category": "Men"
+  },
+  {
+   "id": "barts",
+   "name": "BARTS",
+   "category": "Women · Men · Children · Accessories"
+  },
+  {
+   "id": "beaumont",
+   "name": "BEAUMONT",
+   "category": "Women"
+  },
+  {
+   "id": "belvudenmark",
+   "name": "BELVU DENMARK",
+   "category": "Women"
+  },
+  {
+   "id": "blackcolour",
+   "name": "BLACK COLOUR",
+   "category": "Women · Shoes · Accessories"
+  },
+  {
+   "id": "blackrose",
+   "name": "BLACK ROSE",
+   "category": "Women"
+  },
+  {
+   "id": "bloomings",
+   "name": "BLOOMINGS",
+   "category": "Women"
+  },
+  {
+   "id": "bluesevenmenwomen",
+   "name": "BLUE SEVEN MEN & WOMEN",
+   "category": "Women · Men · Children"
+  },
+  {
+   "id": "blueberryitalia",
+   "name": "BLUEBERRY ITALIA",
+   "category": "Women"
+  },
+  {
+   "id": "blutsgeschwister",
+   "name": "BLUTSGESCHWISTER",
+   "category": "Women"
+  },
+  {
+   "id": "boax",
+   "name": "BOAX",
+   "category": "Women"
+  },
+  {
+   "id": "boiistudios",
+   "name": "BOII STUDIOS",
+   "category": "Women"
+  },
+  {
+   "id": "brax",
+   "name": "BRAX",
+   "category": "Women · Men"
+  },
+  {
+   "id": "brownsfield",
+   "name": "BROWNSFIELD",
+   "category": "Men"
+  },
+  {
+   "id": "buttonamsterdam",
+   "name": "BUTTON AMSTERDAM",
+   "category": "Accessories"
+  },
+  {
+   "id": "byjam",
+   "name": "BY JAM",
+   "category": "Women"
+  },
+  {
+   "id": "byeloise",
+   "name": "BYELOISE",
+   "category": "Women"
+  },
+  {
+   "id": "circleoftrustmen",
+   "name": "CIRCLE OF TRUST MEN",
+   "category": "Men"
+  },
+  {
+   "id": "circleoftrustwomen",
+   "name": "CIRCLE OF TRUST WOMEN",
+   "category": "Women"
+  },
+  {
+   "id": "clublavenir",
+   "name": "CLUB L'AVENIR",
+   "category": "Women"
+  },
+  {
+   "id": "colourfulrebel",
+   "name": "COLOURFUL REBEL",
+   "category": "Women"
+  },
+  {
+   "id": "comma",
+   "name": "COMMA",
+   "category": "Women"
+  },
+  {
+   "id": "companeros",
+   "name": "COMPAÑEROS",
+   "category": "Men"
+  },
+  {
+   "id": "coolway",
+   "name": "COOLWAY",
+   "category": "Women · Shoes"
+  },
+  {
+   "id": "cosma",
+   "name": "COSMA",
+   "category": "Women"
+  },
+  {
+   "id": "costercopenhagen",
+   "name": "COSTER COPENHAGEN",
+   "category": "Women · Shoes · Accessories"
+  },
+  {
+   "id": "covered",
+   "name": "COVERED",
+   "category": "Women"
+  },
+  {
+   "id": "creenstone",
+   "name": "CREENSTONE",
+   "category": "Women"
+  },
+  {
+   "id": "csthelabel",
+   "name": "CS THE LABEL",
+   "category": "Women · Shoes · Accessories"
+  },
+  {
+   "id": "cycleurdeluxe",
+   "name": "CYCLEUR DE LUXE",
+   "category": "Women"
+  },
+  {
+   "id": "dfranklin",
+   "name": "D.FRANKLIN",
+   "category": "Shoes · Lifestyle"
+  },
+  {
+   "id": "daybirgeretmikkelsen",
+   "name": "DAY BIRGER ET MIKKELSEN",
+   "category": "Women"
+  },
+  {
+   "id": "deblon",
+   "name": "DEBLON",
+   "category": "Women"
+  },
+  {
+   "id": "despetitshauts",
+   "name": "DES PETITS HAUTS",
+   "category": "Women"
+  },
+  {
+   "id": "didriksonsmenwomen",
+   "name": "DIDRIKSONS MEN & WOMEN",
+   "category": "Women · Men · Children"
+  },
+  {
+   "id": "dnr",
+   "name": "DNR",
+   "category": "Women"
+  },
+  {
+   "id": "dolcevita",
+   "name": "DOLCE VITA",
+   "category": "Women · Shoes · Accessories"
+  },
+  {
+   "id": "donders1860",
+   "name": "DONDERS 1860",
+   "category": "Women · Men"
+  },
+  {
+   "id": "eavantgarde",
+   "name": "E AVANTGARDE",
+   "category": "Women · Accessories"
+  },
+  {
+   "id": "edited",
+   "name": "EDITED",
+   "category": "Women"
+  },
+  {
+   "id": "eelabels",
+   "name": "EE LABELS",
+   "category": "Women"
+  },
+  {
+   "id": "eight2nine",
+   "name": "EIGHT2NINE",
+   "category": "Women"
+  },
+  {
+   "id": "ekfashion",
+   "name": "EK FASHION",
+   "category": "Women"
+  },
+  {
+   "id": "elnaturalista",
+   "name": "EL NATURALISTA",
+   "category": "Women · Men · Shoes · Lifestyle"
+  },
+  {
+   "id": "elegancemissparis",
+   "name": "ELEGANCE MISS PARIS",
+   "category": "Women"
+  },
+  {
+   "id": "ellenbeekmans",
+   "name": "ELLEN BEEKMANS",
+   "category": "Women · Accessories"
+  },
+  {
+   "id": "emotions",
+   "name": "EMOTIONS",
+   "category": "Women"
+  },
+  {
+   "id": "esqualo",
+   "name": "ESQUALO",
+   "category": "Women"
+  },
+  {
+   "id": "etiquett",
+   "name": "ETIQUETT",
+   "category": "Women · Men"
+  },
+  {
+   "id": "expresso",
+   "name": "EXPRESSO",
+   "category": "Women"
+  },
+  {
+   "id": "feelo",
+   "name": "FEEL'O",
+   "category": "Women"
+  },
+  {
+   "id": "fiebig",
+   "name": "FIEBIG",
+   "category": "Accessories"
+  },
+  {
+   "id": "florisvanbommel",
+   "name": "FLORIS VAN BOMMEL",
+   "category": "Women · Men · Shoes · Accessories"
+  },
+  {
+   "id": "florez",
+   "name": "FLORÈZ",
+   "category": "Women"
+  },
+  {
+   "id": "flotte",
+   "name": "FLOTTE",
+   "category": "Accessories"
+  },
+  {
+   "id": "fraas",
+   "name": "FRAAS",
+   "category": "Accessories"
+  },
+  {
+   "id": "frankandlucie",
+   "name": "FRANK AND LUCIE",
+   "category": "Accessories"
+  },
+  {
+   "id": "freddelabretoniere",
+   "name": "FRED DE LA BRETONIERE",
+   "category": "Women · Shoes · Accessories"
+  },
+  {
+   "id": "freebird",
+   "name": "FREEBIRD",
+   "category": "Women"
+  },
+  {
+   "id": "fub",
+   "name": "FUB",
+   "category": "Children"
+  },
+  {
+   "id": "gmaxx",
+   "name": "G-MAXX",
+   "category": "Women"
+  },
+  {
+   "id": "garciamenwomen",
+   "name": "GARCIA MEN & WOMEN",
+   "category": "Women · Men · Children · Accessories"
+  },
+  {
+   "id": "gertrude",
+   "name": "GERTRUDE",
+   "category": "Women"
+  },
+  {
+   "id": "golaclassics",
+   "name": "GOLA CLASSICS",
+   "category": "Women · Men · Children · Shoes · Accessories"
+  },
+  {
+   "id": "gossia",
+   "name": "GOSSIA",
+   "category": "Women"
+  },
+  {
+   "id": "grenadine",
+   "name": "GRENADINE",
+   "category": "Women"
+  },
+  {
+   "id": "harperyve",
+   "name": "HARPER & YVE",
+   "category": "Women"
+  },
+  {
+   "id": "helenahart",
+   "name": "HELENA HART",
+   "category": "Women"
+  },
+  {
+   "id": "herzens",
+   "name": "HERZENS",
+   "category": "Women"
+  },
+  {
+   "id": "heybclub",
+   "name": "HEYB CLUB",
+   "category": "Women"
+  },
+  {
+   "id": "higheverydaycouture",
+   "name": "HIGH EVERYDAY COUTURE",
+   "category": "Women"
+  },
+  {
+   "id": "honneteatelier",
+   "name": "HONNÊTE ATELIER",
+   "category": "Women"
+  },
+  {
+   "id": "humility",
+   "name": "HUMILITY",
+   "category": "Women · Shoes · Accessories"
+  },
+  {
+   "id": "hunkn",
+   "name": "HUNKØN",
+   "category": "Women"
+  },
+  {
+   "id": "hvsociety",
+   "name": "HV SOCIETY",
+   "category": "Women"
+  },
+  {
+   "id": "ibujewels",
+   "name": "IBU JEWELS",
+   "category": "Women · Men · Accessories"
+  },
+  {
+   "id": "igor",
+   "name": "IGOR",
+   "category": "Women · Men · Shoes"
+  },
+  {
+   "id": "ikki",
+   "name": "IKKI",
+   "category": "Accessories"
+  },
+  {
+   "id": "ilsejacobsen",
+   "name": "ILSE JACOBSEN",
+   "category": "Women · Shoes · Accessories"
+  },
+  {
+   "id": "indicold",
+   "name": "INDI & COLD",
+   "category": "Women"
+  },
+  {
+   "id": "indicode",
+   "name": "INDICODE",
+   "category": "Men"
+  },
+  {
+   "id": "ivko",
+   "name": "IVKO",
+   "category": "Women"
+  },
+  {
+   "id": "iznaiz",
+   "name": "IZ NAIZ",
+   "category": "Women"
+  },
+  {
+   "id": "jackjones",
+   "name": "JACK & JONES",
+   "category": "Men"
+  },
+  {
+   "id": "janelushka",
+   "name": "JANE LUSHKA",
+   "category": "Women"
+  },
+  {
+   "id": "jansenamsterdam",
+   "name": "JANSEN AMSTERDAM",
+   "category": "Women"
+  },
+  {
+   "id": "jazujewellery",
+   "name": "JAZU JEWELLERY",
+   "category": "Accessories"
+  },
+  {
+   "id": "jcsophie",
+   "name": "JC SOPHIE",
+   "category": "Women"
+  },
+  {
+   "id": "jdy",
+   "name": "JDY",
+   "category": "Women"
+  },
+  {
+   "id": "jjxx",
+   "name": "JJXX",
+   "category": "Women"
+  },
+  {
+   "id": "khujo",
+   "name": "KHUJO",
+   "category": "Women · Men"
+  },
+  {
+   "id": "kimarafashion",
+   "name": "KIMARA FASHION",
+   "category": "Women"
+  },
+  {
+   "id": "kokosunglasses",
+   "name": "KOKO SUNGLASSES",
+   "category": "Accessories"
+  },
+  {
+   "id": "kronstadt",
+   "name": "KRONSTADT",
+   "category": "Men"
+  },
+  {
+   "id": "lafeemaraboutee",
+   "name": "LA FÉE MARABOUTÉE",
+   "category": "Women · Shoes · Accessories"
+  },
+  {
+   "id": "lasalle",
+   "name": "LA SALLE",
+   "category": "Women"
+  },
+  {
+   "id": "labeldot",
+   "name": "LABEL DOT",
+   "category": "Women"
+  },
+  {
+   "id": "labelkiki",
+   "name": "LABEL KIKI",
+   "category": "Women · Accessories · Lifestyle"
+  },
+  {
+   "id": "ladyday",
+   "name": "LADY DAY",
+   "category": "Women"
+  },
+  {
+   "id": "lalaberlin",
+   "name": "LALA BERLIN",
+   "category": "Women"
+  },
+  {
+   "id": "laurie",
+   "name": "LAURIE",
+   "category": "Women"
+  },
+  {
+   "id": "legend",
+   "name": "LEGEND",
+   "category": "Women · Accessories"
+  },
+  {
+   "id": "leougo",
+   "name": "LEO & UGO",
+   "category": "Women"
+  },
+  {
+   "id": "lesnereides",
+   "name": "LES NÉRÉIDES",
+   "category": "Accessories"
+  },
+  {
+   "id": "lessoeurs",
+   "name": "LES SOEURS",
+   "category": "Women · Accessories"
+  },
+  {
+   "id": "lieblingsstuck",
+   "name": "LIEBLINGSSTÜCK",
+   "category": "Women"
+  },
+  {
+   "id": "lightspeed",
+   "name": "LIGHTSPEED",
+   "category": "Men"
+  },
+  {
+   "id": "loftymanner",
+   "name": "LOFTY MANNER",
+   "category": "Women · Men"
+  },
+  {
+   "id": "lolacasademunt",
+   "name": "LOLA CASADEMUNT",
+   "category": "Women · Shoes · Accessories"
+  },
+  {
+   "id": "lollyslaundry",
+   "name": "LOLLYS LAUNDRY",
+   "category": "Women · Accessories · Lifestyle"
+  },
+  {
+   "id": "lovestories",
+   "name": "LOVE STORIES",
+   "category": "Women"
+  },
+  {
+   "id": "luhta",
+   "name": "LUHTA",
+   "category": "Women"
+  },
+  {
+   "id": "luje",
+   "name": "LUJÉ",
+   "category": "Women"
+  },
+  {
+   "id": "mablehappiness",
+   "name": "MABLE HAPPINESS",
+   "category": "Women"
+  },
+  {
+   "id": "macjeansmenwomen",
+   "name": "MAC JEANS MEN & WOMEN",
+   "category": "Women · Men"
+  },
+  {
+   "id": "maloka",
+   "name": "MALOKA",
+   "category": "Women"
+  },
+  {
+   "id": "mariemero",
+   "name": "MARIE MÉRO",
+   "category": "Women"
+  },
+  {
+   "id": "martaduchateau",
+   "name": "MARTA DU CHÂTEAU",
+   "category": "Women"
+  },
+  {
+   "id": "maruti",
+   "name": "MARUTI",
+   "category": "Women · Lifestyle"
+  },
+  {
+   "id": "mcgregormenwomen",
+   "name": "MCGREGOR MEN & WOMEN",
+   "category": "Women · Men"
+  },
+  {
+   "id": "mexxmenwomen",
+   "name": "MEXX MEN & WOMEN",
+   "category": "Women · Men · Shoes · Accessories"
+  },
+  {
+   "id": "mipiace",
+   "name": "MI PIACE",
+   "category": "Women"
+  },
+  {
+   "id": "milestone",
+   "name": "MILESTONE",
+   "category": "Women"
+  },
+  {
+   "id": "milla",
+   "name": "MILLA",
+   "category": "Women"
+  },
+  {
+   "id": "minuitdouze",
+   "name": "MINUIT DOUZE",
+   "category": "Women"
+  },
+  {
+   "id": "minus",
+   "name": "MINUS",
+   "category": "Women"
+  },
+  {
+   "id": "miocaro",
+   "name": "MIO CARO",
+   "category": "Women"
+  },
+  {
+   "id": "mosmosh",
+   "name": "MOS MOSH",
+   "category": "Women · Lifestyle"
+  },
+  {
+   "id": "mpdenmark",
+   "name": "MP DENMARK",
+   "category": "Children"
+  },
+  {
+   "id": "mschcopenhagen",
+   "name": "MSCH COPENHAGEN",
+   "category": "Women · Accessories"
+  },
+  {
+   "id": "murielleperrotti",
+   "name": "MURIELLE PERROTTI",
+   "category": "Women · Accessories"
+  },
+  {
+   "id": "memeroad",
+   "name": "MÈME ROAD",
+   "category": "Women"
+  },
+  {
+   "id": "neonoir",
+   "name": "NEO NOIR",
+   "category": "Women"
+  },
+  {
+   "id": "noname",
+   "name": "NO NAME",
+   "category": "Women · Men · Shoes"
+  },
+  {
+   "id": "nosecretsmilano",
+   "name": "NO SECRETS MILANO",
+   "category": "Women"
+  },
+  {
+   "id": "noen",
+   "name": "NOEN",
+   "category": "Women"
+  },
+  {
+   "id": "norton",
+   "name": "NORTON",
+   "category": "Women"
+  },
+  {
+   "id": "notshycashmere",
+   "name": "NOTSHY CASHMERE",
+   "category": "Women"
+  },
+  {
+   "id": "nudenmark",
+   "name": "NÜ DENMARK",
+   "category": "Women"
+  },
+  {
+   "id": "oakwood",
+   "name": "OAKWOOD",
+   "category": "Women · Men"
+  },
+  {
+   "id": "ohneproject",
+   "name": "OHNE PROJECT",
+   "category": "Shoes"
+  },
+  {
+   "id": "oilily",
+   "name": "OILILY",
+   "category": "Women · Children · Accessories"
+  },
+  {
+   "id": "onlysons",
+   "name": "ONLY & SONS",
+   "category": "Men"
+  },
+  {
+   "id": "parami",
+   "name": "PARA MI",
+   "category": "Women"
+  },
+  {
+   "id": "pedromiralles",
+   "name": "PEDRO MIRALLES",
+   "category": "Women · Shoes · Accessories · Lifestyle"
+  },
+  {
+   "id": "penninkny",
+   "name": "PENN&INK N.Y",
+   "category": "Women"
+  },
+  {
+   "id": "pennyblack",
+   "name": "PENNYBLACK",
+   "category": "Women"
+  },
+  {
+   "id": "peppercorn",
+   "name": "PEPPERCORN",
+   "category": "Women"
+  },
+  {
+   "id": "petrolindustries",
+   "name": "PETROL INDUSTRIES",
+   "category": "Women · Men · Children · Accessories"
+  },
+  {
+   "id": "pieces",
+   "name": "PIECES",
+   "category": "Women · Accessories"
+  },
+  {
+   "id": "pilgrim",
+   "name": "PILGRIM",
+   "category": "Accessories"
+  },
+  {
+   "id": "pinknoir",
+   "name": "PINK NOIR",
+   "category": "Women"
+  },
+  {
+   "id": "pomamsterdam",
+   "name": "POM AMSTERDAM",
+   "category": "Women"
+  },
+  {
+   "id": "pourmoi",
+   "name": "POUR MOI",
+   "category": "Women"
+  },
+  {
+   "id": "preslysun",
+   "name": "PRESLY & SUN",
+   "category": "Men · Accessories · Lifestyle"
+  },
+  {
+   "id": "rabenssaloner",
+   "name": "RABENS SALONER",
+   "category": "Women"
+  },
+  {
+   "id": "rainsmenwomen",
+   "name": "RAINS MEN & WOMEN",
+   "category": "Women · Men · Accessories"
+  },
+  {
+   "id": "refineddepartment",
+   "name": "REFINED DEPARTMENT",
+   "category": "Women"
+  },
+  {
+   "id": "relish",
+   "name": "RELISH",
+   "category": "Women"
+  },
+  {
+   "id": "reset",
+   "name": "RESET",
+   "category": "Women"
+  },
+  {
+   "id": "riani",
+   "name": "RIANI",
+   "category": "Women"
+  },
+  {
+   "id": "rilabel",
+   "name": "RILABEL",
+   "category": "Women"
+  },
+  {
+   "id": "rinopelle",
+   "name": "RINO & PELLE",
+   "category": "Women · Accessories"
+  },
+  {
+   "id": "ripani",
+   "name": "RIPANI",
+   "category": "Women · Accessories"
+  },
+  {
+   "id": "rockandblue",
+   "name": "ROCKANDBLUE",
+   "category": "Women · Men"
+  },
+  {
+   "id": "rosecamellia",
+   "name": "ROSE & CAMELLIA",
+   "category": "Women"
+  },
+  {
+   "id": "sarlini",
+   "name": "SARLINI",
+   "category": "Women · Accessories"
+  },
+  {
+   "id": "scotchsoda",
+   "name": "SCOTCH & SODA",
+   "category": "Women · Men · Shoes"
+  },
+  {
+   "id": "seabarrier",
+   "name": "SEA BARRIER",
+   "category": "Men"
+  },
+  {
+   "id": "secondfemale",
+   "name": "SECOND FEMALE",
+   "category": "Women"
+  },
+  {
+   "id": "selectedmenwomen",
+   "name": "SELECTED MEN & WOMEN",
+   "category": "Women · Men"
+  },
+  {
+   "id": "selfobsessed",
+   "name": "SELF-OBSESSED",
+   "category": "Women"
+  },
+  {
+   "id": "sevenized",
+   "name": "SEVENIZED",
+   "category": "Women"
+  },
+  {
+   "id": "shabbies",
+   "name": "SHABBIES",
+   "category": "Women · Shoes · Accessories"
+  },
+  {
+   "id": "shoecolate",
+   "name": "SHOECOLATE",
+   "category": "Shoes"
+  },
+  {
+   "id": "sisterspoint",
+   "name": "SISTERS POINT",
+   "category": "Women"
+  },
+  {
+   "id": "smaak",
+   "name": "SMAAK",
+   "category": "Women · Accessories"
+  },
+  {
+   "id": "smashedlemon",
+   "name": "SMASHED LEMON",
+   "category": "Women"
+  },
+  {
+   "id": "sofieschnoor",
+   "name": "SOFIE SCHNOOR",
+   "category": "Women"
+  },
+  {
+   "id": "sosue",
+   "name": "SOSUE",
+   "category": "Women"
+  },
+  {
+   "id": "spooqthelabel",
+   "name": "SPOOQ THE LABEL",
+   "category": "Women"
+  },
+  {
+   "id": "stevemadden",
+   "name": "STEVE MADDEN",
+   "category": "Women · Men · Children · Shoes · Accessories · Lifestyle"
+  },
+  {
+   "id": "studioamaya",
+   "name": "STUDIO AMAYA",
+   "category": "Women"
+  },
+  {
+   "id": "studiogimme",
+   "name": "STUDIO GIMME",
+   "category": "Women"
+  },
+  {
+   "id": "studionordiic",
+   "name": "STUDIO NORDIIC",
+   "category": "Women"
+  },
+  {
+   "id": "studionoen",
+   "name": "STUDIO-NOEN",
+   "category": "Women"
+  },
+  {
+   "id": "sublevel",
+   "name": "SUBLEVEL",
+   "category": "Women"
+  },
+  {
+   "id": "suncooparis",
+   "name": "SUNCOO PARIS",
+   "category": "Women"
+  },
+  {
+   "id": "surkana",
+   "name": "SURKANA",
+   "category": "Women · Accessories"
+  },
+  {
+   "id": "swing",
+   "name": "SWING",
+   "category": "Women"
+  },
+  {
+   "id": "tangoshoes",
+   "name": "TANGO SHOES",
+   "category": "Women · Shoes"
+  },
+  {
+   "id": "tasdesign",
+   "name": "TAS DESIGN",
+   "category": "Accessories"
+  },
+  {
+   "id": "tenne",
+   "name": "TENNÉ",
+   "category": "Women"
+  },
+  {
+   "id": "tessakoops",
+   "name": "TESSA KOOPS",
+   "category": "Women"
+  },
+  {
+   "id": "theclothed",
+   "name": "THE CLOTHED",
+   "category": "Women · Lifestyle"
+  },
+  {
+   "id": "thehoffbrand",
+   "name": "THE HOFF BRAND",
+   "category": "Shoes"
+  },
+  {
+   "id": "thelolaclub",
+   "name": "THE LOLA CLUB",
+   "category": "Women · Lifestyle"
+  },
+  {
+   "id": "therubyclub",
+   "name": "THE RUBY CLUB",
+   "category": "Women"
+  },
+  {
+   "id": "theshirtproject",
+   "name": "THE SHIRT PROJECT",
+   "category": "Women"
+  },
+  {
+   "id": "thing",
+   "name": "THING",
+   "category": "Women"
+  },
+  {
+   "id": "tica",
+   "name": "TICA",
+   "category": "Women · Accessories"
+  },
+  {
+   "id": "tiffosimenwomen",
+   "name": "TIFFOSI MEN & WOMEN",
+   "category": "Women · Men · Accessories"
+  },
+  {
+   "id": "timsimonsen",
+   "name": "TIM & SIMONSEN",
+   "category": "Women · Shoes · Accessories"
+  },
+  {
+   "id": "toni",
+   "name": "TONI",
+   "category": "Women"
+  },
+  {
+   "id": "tuzzi",
+   "name": "TUZZI",
+   "category": "Women"
+  },
+  {
+   "id": "twnsthelabel",
+   "name": "TWNS THE LABEL",
+   "category": "Women · Lifestyle"
+  },
+  {
+   "id": "urbanpioneers",
+   "name": "URBAN PIONEERS",
+   "category": "Women"
+  },
+  {
+   "id": "uzurii",
+   "name": "UZURII",
+   "category": "Shoes"
+  },
+  {
+   "id": "vila",
+   "name": "VILA",
+   "category": "Women"
+  },
+  {
+   "id": "vivajewellery",
+   "name": "VIVA JEWELLERY",
+   "category": "Accessories"
+  },
+  {
+   "id": "vltsbyvalentinas",
+   "name": "VLT'S BY VALENTINA'S",
+   "category": "Women"
+  },
+  {
+   "id": "weekendoffender",
+   "name": "WEEKEND OFFENDER",
+   "category": "Women"
+  },
+  {
+   "id": "woden",
+   "name": "WODEN",
+   "category": "Women · Shoes · Lifestyle"
+  },
+  {
+   "id": "yas",
+   "name": "YAS",
+   "category": "Women"
+  },
+  {
+   "id": "yest",
+   "name": "YEST",
+   "category": "Women"
+  },
+  {
+   "id": "zoso",
+   "name": "ZOSO",
+   "category": "Women"
+  }
+ ]
+}
