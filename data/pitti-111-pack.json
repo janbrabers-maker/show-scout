@@ -1,0 +1,3154 @@
+{
+ "type": "showscout-pack",
+ "id": "pitti-uomo-111",
+ "name": "Pitti Uomo 111",
+ "city": "Florence",
+ "dates": "12-15 Jan 2027",
+ "updated": "2026-12-27",
+ "standardQuestions": [
+  "Where is your wholesale strongest today, and which markets do you want to grow next?",
+  "How do you find new stockists now: agents, shows, inbound?",
+  "Where are you unrepresented, and are you looking for agents there or going direct?",
+  "How many doors do you have, and where do you want to be in two seasons?",
+  "What are your minimums and the margin structure for retailers?",
+  "Who owns wholesale internally, and are they here at the show?",
+  "Which stores would be a dream account for you, and why?"
+ ],
+ "brands": [
+  {
+   "id": "03studio",
+   "name": "03STUDIO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/0-9/03studio"
+  },
+  {
+   "id": "04651atripinabag",
+   "name": "04651/ A TRIP IN A BAG",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/0-9/04651--a-trip-in-a-bag"
+  },
+  {
+   "id": "070studio",
+   "name": "070 STUDIO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/0-9/070-studio"
+  },
+  {
+   "id": "24bottles",
+   "name": "24BOTTLES",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/0-9/24bottles"
+  },
+  {
+   "id": "3070trentasettanta",
+   "name": "30/70 TRENTA SETTANTA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/0-9/30-70-trenta-settanta"
+  },
+  {
+   "id": "40weft",
+   "name": "40 WEFT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/0-9/40-weft"
+  },
+  {
+   "id": "aleyva",
+   "name": "A. LEYVA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/a--leyva"
+  },
+  {
+   "id": "actrunning",
+   "name": "ACT RUNNING",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/act-running"
+  },
+  {
+   "id": "add",
+   "name": "ADD",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/add"
+  },
+  {
+   "id": "adhoconcept",
+   "name": "ADHOCONCEPT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/adhoconcept"
+  },
+  {
+   "id": "aesseeqp",
+   "name": "AESSE EQP",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/aesse-eqp"
+  },
+  {
+   "id": "agfmarostica",
+   "name": "AGF MAROSTICA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/agf-marostica"
+  },
+  {
+   "id": "aikon",
+   "name": "AIKON",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/aikon"
+  },
+  {
+   "id": "ajobyajocodekorea",
+   "name": "AJOBYAJO - CODE KOREA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/ajobyajo---code-korea"
+  },
+  {
+   "id": "albertofasciani",
+   "name": "ALBERTO FASCIANI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/alberto-fasciani"
+  },
+  {
+   "id": "albertoluti",
+   "name": "ALBERTO LUTI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/alberto-luti"
+  },
+  {
+   "id": "aldennewengland",
+   "name": "ALDEN NEW ENGLAND",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/alden-new-england"
+  },
+  {
+   "id": "alessandrogherardi",
+   "name": "ALESSANDRO GHERARDI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/alessandro-gherardi"
+  },
+  {
+   "id": "alessandrogilles",
+   "name": "ALESSANDRO GILLES",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/alessandro-gilles"
+  },
+  {
+   "id": "alexanderhotto",
+   "name": "ALEXANDER HOTTO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/alexander-hotto"
+  },
+  {
+   "id": "alfonsodeste",
+   "name": "ALFONSO D'ESTE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/alfonso-d-este"
+  },
+  {
+   "id": "alfronce",
+   "name": "ALFRONCE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/alfronce"
+  },
+  {
+   "id": "algoribrand",
+   "name": "ALGORI BRAND",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/algori-brand"
+  },
+  {
+   "id": "alleydocks963",
+   "name": "ALLEY DOCKS 963",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/alley-docks-963"
+  },
+  {
+   "id": "allude",
+   "name": "ALLUDE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/allude"
+  },
+  {
+   "id": "alpepiano",
+   "name": "ALPE PIANO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/alpe-piano"
+  },
+  {
+   "id": "alphastudio",
+   "name": "ALPHA STUDIO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/alpha-studio"
+  },
+  {
+   "id": "alstermobruk",
+   "name": "ALSTERMO BRUK",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/alstermo-bruk"
+  },
+  {
+   "id": "amabrand",
+   "name": "AMA-BRAND",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/ama-brand"
+  },
+  {
+   "id": "amandachristensen",
+   "name": "AMANDA CHRISTENSEN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/amanda-christensen"
+  },
+  {
+   "id": "amarun",
+   "name": "AMARUN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/amarun"
+  },
+  {
+   "id": "amerigovespuccicollectionbymarinamilitare",
+   "name": "AMERIGO VESPUCCI COLLECTION BY MARINA MILITARE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/amerigo-vespucci-collection-by-marina-militare"
+  },
+  {
+   "id": "and1",
+   "name": "AND1",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/and1"
+  },
+  {
+   "id": "andreagreco",
+   "name": "ANDREA GRECO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/andrea-greco"
+  },
+  {
+   "id": "andreu",
+   "name": "ANDREU",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/andreu"
+  },
+  {
+   "id": "anerkjendt",
+   "name": "ANERKJENDT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/anerkjendt"
+  },
+  {
+   "id": "angelojakobswitzerland",
+   "name": "ANGELO JAKOB SWITZERLAND",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/angelo-jakob-switzerland"
+  },
+  {
+   "id": "angeloroma",
+   "name": "ANGELO ROMA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/angelo-roma"
+  },
+  {
+   "id": "ant45",
+   "name": "ANT45",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/ant45"
+  },
+  {
+   "id": "anticacuoieria",
+   "name": "ANTICA CUOIERIA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/antica-cuoieria"
+  },
+  {
+   "id": "anticaocchialeria",
+   "name": "ANTICA OCCHIALERIA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/antica-occhialeria"
+  },
+  {
+   "id": "aquascutumactive",
+   "name": "AQUASCUTUM ACTIVE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/aquascutum-active"
+  },
+  {
+   "id": "archivium",
+   "name": "ARCHIVIUM",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/archivium"
+  },
+  {
+   "id": "arcuri",
+   "name": "ARCURI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/arcuri"
+  },
+  {
+   "id": "arkkcopenhagen",
+   "name": "ARKK COPENHAGEN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/arkk-copenhagen"
+  },
+  {
+   "id": "armorlux",
+   "name": "ARMOR LUX",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/armor-lux"
+  },
+  {
+   "id": "aro",
+   "name": "ARO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/aro"
+  },
+  {
+   "id": "artico",
+   "name": "ARTICO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/artico"
+  },
+  {
+   "id": "astorflex",
+   "name": "ASTORFLEX",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/astorflex"
+  },
+  {
+   "id": "atpco",
+   "name": "AT.P.CO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/at-p-co"
+  },
+  {
+   "id": "atalasport",
+   "name": "ATALASPORT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/atalasport"
+  },
+  {
+   "id": "athison",
+   "name": "ATHISON",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/athison"
+  },
+  {
+   "id": "aubinwills",
+   "name": "AUBIN & WILLS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/aubin---wills"
+  },
+  {
+   "id": "aurafenggychinawave",
+   "name": "AURA FENGGY - CHINA WAVE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/aura-fenggy---china-wave"
+  },
+  {
+   "id": "aurelien",
+   "name": "AURÉLIEN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/aur-lien"
+  },
+  {
+   "id": "avanttoi",
+   "name": "AVANT TOI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/avant-toi"
+  },
+  {
+   "id": "aidama",
+   "name": "AÏDAMA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/A/a-dama"
+  },
+  {
+   "id": "bdbaggies",
+   "name": "B.D. BAGGIES",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/b-d--baggies"
+  },
+  {
+   "id": "babettewassermanlondon",
+   "name": "BABETTE WASSERMAN LONDON",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/babette-wasserman-london"
+  },
+  {
+   "id": "baldinini",
+   "name": "BALDININI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/baldinini"
+  },
+  {
+   "id": "ballantyne",
+   "name": "BALLANTYNE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/ballantyne"
+  },
+  {
+   "id": "baracuta",
+   "name": "BARACUTA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/baracuta"
+  },
+  {
+   "id": "barbarulonapoli1894",
+   "name": "BARBARULO NAPOLI 1894",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/barbarulo-napoli-1894"
+  },
+  {
+   "id": "barbour",
+   "name": "BARBOUR",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/barbour"
+  },
+  {
+   "id": "barkunique",
+   "name": "BARK UNIQUE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/bark-unique"
+  },
+  {
+   "id": "barmas",
+   "name": "BARMAS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/barmas"
+  },
+  {
+   "id": "barnacashmere",
+   "name": "BARNA CASHMERE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/barna-cashmere"
+  },
+  {
+   "id": "barracuda",
+   "name": "BARRACUDA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/barracuda"
+  },
+  {
+   "id": "barrett",
+   "name": "BARRETT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/barrett"
+  },
+  {
+   "id": "basicomilano",
+   "name": "BASICO MILANO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/basico-milano"
+  },
+  {
+   "id": "beltsdipiazzastefano",
+   "name": "BELTS DI PIAZZA STEFANO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/belts-di-piazza-stefano"
+  },
+  {
+   "id": "belvest",
+   "name": "BELVEST",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/belvest"
+  },
+  {
+   "id": "bencibrothers",
+   "name": "BENCI BROTHERS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/benci-brothers"
+  },
+  {
+   "id": "beorma",
+   "name": "BEORMA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/beorma"
+  },
+  {
+   "id": "berna",
+   "name": "BERNA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/berna"
+  },
+  {
+   "id": "berwich",
+   "name": "BERWICH",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/berwich"
+  },
+  {
+   "id": "beverlyhillspoloclub",
+   "name": "BEVERLY HILLS POLO CLUB",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/beverly-hills-polo-club"
+  },
+  {
+   "id": "biagini",
+   "name": "BIAGINI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/biagini"
+  },
+  {
+   "id": "bianco",
+   "name": "BIANCO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/bianco"
+  },
+  {
+   "id": "bigicravattemilano",
+   "name": "BIGI CRAVATTE MILANO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/bigi-cravatte-milano"
+  },
+  {
+   "id": "blkervintage",
+   "name": "BL'KER VINTAGE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/bl-ker-vintage"
+  },
+  {
+   "id": "blackisland",
+   "name": "BLACK ISLAND",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/black-island"
+  },
+  {
+   "id": "blick",
+   "name": "BLICK.",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/blick-"
+  },
+  {
+   "id": "blockeleven",
+   "name": "BLOCK ELEVEN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/block-eleven"
+  },
+  {
+   "id": "blueindustry",
+   "name": "BLUE INDUSTRY",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/blue-industry"
+  },
+  {
+   "id": "bluemint",
+   "name": "BLUEMINT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/bluemint"
+  },
+  {
+   "id": "blundstone",
+   "name": "BLUNDSTONE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/blundstone"
+  },
+  {
+   "id": "bob",
+   "name": "BOB",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/bob"
+  },
+  {
+   "id": "boemos",
+   "name": "BOEMOS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/boemos"
+  },
+  {
+   "id": "boldriniselleriadal1955",
+   "name": "BOLDRINI SELLERIA DAL 1955",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/boldrini-selleria-dal-1955"
+  },
+  {
+   "id": "bombersoriginal",
+   "name": "BOMBERS ORIGINAL",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/bombers-original"
+  },
+  {
+   "id": "bomboogie",
+   "name": "BOMBOOGIE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/bomboogie"
+  },
+  {
+   "id": "bonastre",
+   "name": "BONASTRE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/bonastre"
+  },
+  {
+   "id": "bonfanti",
+   "name": "BONFANTI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/bonfanti"
+  },
+  {
+   "id": "bonheur",
+   "name": "BONHEUR",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/bonheur"
+  },
+  {
+   "id": "bootblack",
+   "name": "BOOT BLACK",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/boot-black"
+  },
+  {
+   "id": "borriello",
+   "name": "BORRIELLO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/borriello"
+  },
+  {
+   "id": "bourrienneparisx",
+   "name": "BOURRIENNE PARIS X",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/bourrienne-paris-x"
+  },
+  {
+   "id": "boxeurdesrues",
+   "name": "BOXEUR DES RUES®",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/boxeur-des-rues-"
+  },
+  {
+   "id": "bramanicashmere",
+   "name": "BRAMANI CASHMERE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/bramani-cashmere"
+  },
+  {
+   "id": "bramante",
+   "name": "BRAMANTE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/bramante"
+  },
+  {
+   "id": "breras",
+   "name": "BRERAS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/breras"
+  },
+  {
+   "id": "bresciani",
+   "name": "BRESCIANI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/bresciani"
+  },
+  {
+   "id": "bretellebraces",
+   "name": "BRETELLE & BRACES",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/bretelle---braces"
+  },
+  {
+   "id": "brettjohnson",
+   "name": "BRETT JOHNSON",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/brett-johnson"
+  },
+  {
+   "id": "briglia1949",
+   "name": "BRIGLIA 1949",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/briglia--1949"
+  },
+  {
+   "id": "brixia",
+   "name": "BRIXIA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/brixia"
+  },
+  {
+   "id": "brunellocucinelli",
+   "name": "BRUNELLO CUCINELLI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/brunello-cucinelli"
+  },
+  {
+   "id": "brunocenere",
+   "name": "BRUNOCENERE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/brunocenere"
+  },
+  {
+   "id": "brunos",
+   "name": "BRUNOS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/brunos"
+  },
+  {
+   "id": "bruhlfinetrouserssince1923",
+   "name": "BRÜHL FINE TROUSERS - SINCE 1923",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/br-hl-fine-trousers---since-1923"
+  },
+  {
+   "id": "bugatti",
+   "name": "BUGATTI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/B/bugatti"
+  },
+  {
+   "id": "cadini",
+   "name": "CADINI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/cadini"
+  },
+  {
+   "id": "cala1789",
+   "name": "CALA 1789",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/cala-1789"
+  },
+  {
+   "id": "calabresedal1924",
+   "name": "CALABRESE DAL 1924",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/calabrese-dal-1924"
+  },
+  {
+   "id": "calce",
+   "name": "CALCE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/calce"
+  },
+  {
+   "id": "callitapuredaychinawave",
+   "name": "CALL IT A PURE DAY - CHINA WAVE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/call-it-a-pure-day---china-wave"
+  },
+  {
+   "id": "calvinklein",
+   "name": "CALVIN KLEIN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/calvin-klein"
+  },
+  {
+   "id": "campobello",
+   "name": "CAMPOBELLO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/campobello"
+  },
+  {
+   "id": "canadian",
+   "name": "CANADIAN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/canadian"
+  },
+  {
+   "id": "canadiens",
+   "name": "CANADIENS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/canadiens"
+  },
+  {
+   "id": "candicecooper",
+   "name": "CANDICE COOPER",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/candice-cooper"
+  },
+  {
+   "id": "capalbio",
+   "name": "CAPALBIO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/capalbio"
+  },
+  {
+   "id": "carlfriedrik",
+   "name": "CARL FRIEDRIK",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/carl-friedrik"
+  },
+  {
+   "id": "carlgross",
+   "name": "CARL GROSS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/carl-gross"
+  },
+  {
+   "id": "carlocolucci",
+   "name": "CARLO COLUCCI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/carlo-colucci"
+  },
+  {
+   "id": "casaisaac",
+   "name": "CASA ISAAC",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/casa-isaac"
+  },
+  {
+   "id": "casheartmadeinitaly",
+   "name": "CASHEART MADE IN ITALY",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/casheart-made-in-italy"
+  },
+  {
+   "id": "cathcartlondon",
+   "name": "CATHCART LONDON",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/cathcart-london"
+  },
+  {
+   "id": "cgclubofgents",
+   "name": "CG - CLUB OF GENTS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/cg---club-of-gents"
+  },
+  {
+   "id": "chapal",
+   "name": "CHAPAL",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/chapal"
+  },
+  {
+   "id": "charlestyrwhitt",
+   "name": "CHARLES TYRWHITT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/charles-tyrwhitt"
+  },
+  {
+   "id": "chinchinchinawave",
+   "name": "CHIN CHIN- CHINA WAVE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/chin-chin--china-wave"
+  },
+  {
+   "id": "chpobrand",
+   "name": "CHPO BRAND",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/chpo-brand"
+  },
+  {
+   "id": "claq",
+   "name": "CLAQ",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/claq"
+  },
+  {
+   "id": "classiclegendmotors",
+   "name": "CLASSIC LEGEND MOTORS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/classic-legend-motors"
+  },
+  {
+   "id": "clubofcomfort",
+   "name": "CLUB OF COMFORT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/club-of-comfort"
+  },
+  {
+   "id": "clomor",
+   "name": "CLÒ MÒR",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/cl--m-r"
+  },
+  {
+   "id": "cma",
+   "name": "CMA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/cma"
+  },
+  {
+   "id": "colorsofcalifornia",
+   "name": "COLORS OF CALIFORNIA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/colors-of-california"
+  },
+  {
+   "id": "consinee",
+   "name": "CONSINEE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/consinee"
+  },
+  {
+   "id": "coopettebros",
+   "name": "COOPETTEBROS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/coopettebros"
+  },
+  {
+   "id": "copenhagenstudios",
+   "name": "COPENHAGEN STUDIOS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/copenhagen-studios"
+  },
+  {
+   "id": "cordone1956",
+   "name": "CORDONE1956",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/cordone1956"
+  },
+  {
+   "id": "corsomille",
+   "name": "CORSO MILLE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/corso-mille"
+  },
+  {
+   "id": "cotopaxi",
+   "name": "COTOPAXI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/cotopaxi"
+  },
+  {
+   "id": "coyt",
+   "name": "COYT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/coyt"
+  },
+  {
+   "id": "crimelondon",
+   "name": "CRIME LONDON",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/crime-london"
+  },
+  {
+   "id": "crispi",
+   "name": "CRISPI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/crispi"
+  },
+  {
+   "id": "crocs",
+   "name": "CROCS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/crocs"
+  },
+  {
+   "id": "crootsengland",
+   "name": "CROOTS ENGLAND",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/croots-england"
+  },
+  {
+   "id": "cruciani",
+   "name": "CRUCIANI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/cruciani"
+  },
+  {
+   "id": "cruna",
+   "name": "CRUNA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/cruna"
+  },
+  {
+   "id": "cultglory",
+   "name": "CULT & GLORY",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/cult---glory"
+  },
+  {
+   "id": "cycleurdeluxe",
+   "name": "CYCLEUR DE LUXE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/cycleur-de-luxe"
+  },
+  {
+   "id": "coteciel",
+   "name": "CÔTE&CIEL",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/c-te-ciel"
+  },
+  {
+   "id": "date",
+   "name": "D.A.T.E.",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/d-a-t-e-"
+  },
+  {
+   "id": "dailymirrorcodekorea",
+   "name": "DAILY MIRROR - CODE KOREA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/daily-mirror---code-korea"
+  },
+  {
+   "id": "damattween",
+   "name": "DAMAT TWEEN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/damat-tween"
+  },
+  {
+   "id": "danielealessandrini",
+   "name": "DANIELE ALESSANDRINI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/daniele-alessandrini"
+  },
+  {
+   "id": "danielefiesoli",
+   "name": "DANIELE FIESOLI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/daniele-fiesoli"
+  },
+  {
+   "id": "danner",
+   "name": "DANNER",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/danner"
+  },
+  {
+   "id": "davidoff",
+   "name": "DAVIDOFF",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/davidoff"
+  },
+  {
+   "id": "daytona73",
+   "name": "DAYTONA73",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/daytona73"
+  },
+  {
+   "id": "dekker",
+   "name": "DEKKER",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/dekker"
+  },
+  {
+   "id": "delbarba",
+   "name": "DELBARBA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/delbarba"
+  },
+  {
+   "id": "demon",
+   "name": "DEMON",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/demon"
+  },
+  {
+   "id": "descaiola",
+   "name": "DES CAIOLA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/des-caiola"
+  },
+  {
+   "id": "desigual",
+   "name": "DESIGUAL",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/desigual"
+  },
+  {
+   "id": "desototheoriginaljerseyfeeling",
+   "name": "DESOTO - THE ORIGINAL JERSEY FEELING",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/desoto---the-original-jersey-feeling"
+  },
+  {
+   "id": "devoreincipit",
+   "name": "DEVORE INCIPIT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/devore-incipit"
+  },
+  {
+   "id": "dfour",
+   "name": "DFOUR",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/dfour"
+  },
+  {
+   "id": "digel",
+   "name": "DIGEL",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/digel"
+  },
+  {
+   "id": "diktat",
+   "name": "DIKTAT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/diktat"
+  },
+  {
+   "id": "distretto12",
+   "name": "DISTRETTO12",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/distretto12"
+  },
+  {
+   "id": "ditza",
+   "name": "DITZA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/ditza"
+  },
+  {
+   "id": "dnmbriglia",
+   "name": "DNM BRIGLIA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/dnm-briglia"
+  },
+  {
+   "id": "doria1905",
+   "name": "DORIA 1905",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/doria-1905"
+  },
+  {
+   "id": "dorianicashmere",
+   "name": "DORIANI CASHMERE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/doriani-cashmere"
+  },
+  {
+   "id": "doucals",
+   "name": "DOUCAL'S",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/doucal-s"
+  },
+  {
+   "id": "dressler",
+   "name": "DRESSLER",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/dressler"
+  },
+  {
+   "id": "drykorn",
+   "name": "DRYKORN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/drykorn"
+  },
+  {
+   "id": "dublo",
+   "name": "DUBLO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/dublo"
+  },
+  {
+   "id": "ducanero",
+   "name": "DUCANERO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/ducanero"
+  },
+  {
+   "id": "duno",
+   "name": "DUNO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/D/duno"
+  },
+  {
+   "id": "eccokollektive",
+   "name": "ECCO KOLLEKTIVE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/E/ecco-kollektive"
+  },
+  {
+   "id": "ecoshopper",
+   "name": "ECO-SHOPPER",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/E/eco-shopper"
+  },
+  {
+   "id": "edhardy",
+   "name": "ED HARDY",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/E/ed-hardy"
+  },
+  {
+   "id": "edocamiceriasartoriale",
+   "name": "EDO CAMICERIA SARTORIALE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/E/edo-camiceria-sartoriale"
+  },
+  {
+   "id": "edwardgreen",
+   "name": "EDWARD GREEN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/edward-green"
+  },
+  {
+   "id": "eliamaurizi",
+   "name": "ELIA MAURIZI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/E/elia-maurizi"
+  },
+  {
+   "id": "elizabethparker",
+   "name": "ELIZABETH PARKER",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/E/elizabeth-parker"
+  },
+  {
+   "id": "emanuelemaffeisdal1958",
+   "name": "EMANUELE MAFFEIS DAL 1958",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/E/emanuele-maffeis-dal-1958"
+  },
+  {
+   "id": "emuaustralia",
+   "name": "EMU AUSTRALIA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/E/emu-australia"
+  },
+  {
+   "id": "enzopisanonapoli",
+   "name": "ENZO PISANO NAPOLI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/E/enzo-pisano-napoli"
+  },
+  {
+   "id": "ep13",
+   "name": "EP13",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/E/ep13"
+  },
+  {
+   "id": "equipementdevie",
+   "name": "EQUIPEMENT DE VIE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/E/equipement-de-vie"
+  },
+  {
+   "id": "eribe",
+   "name": "ERIBÉ",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/E/erib-"
+  },
+  {
+   "id": "erricoformicola",
+   "name": "ERRICO FORMICOLA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/E/errico-formicola"
+  },
+  {
+   "id": "ess",
+   "name": "ES:S",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/E/es-s"
+  },
+  {
+   "id": "esercito",
+   "name": "ESERCITO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/E/esercito"
+  },
+  {
+   "id": "etiamjleatherproject",
+   "name": "ETIAM - JLEATHER PROJECT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/E/etiam---jleather-project"
+  },
+  {
+   "id": "europann",
+   "name": "EUROPANN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/E/europann"
+  },
+  {
+   "id": "extr4",
+   "name": "EXTR4",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/E/extr4"
+  },
+  {
+   "id": "fhammann",
+   "name": "F. HAMMANN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/f--hammann"
+  },
+  {
+   "id": "fhitalia",
+   "name": "F.H - ITALIA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/f-h---italia"
+  },
+  {
+   "id": "fabi",
+   "name": "FABI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/fabi"
+  },
+  {
+   "id": "fabriziolesi",
+   "name": "FABRIZIO LESI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/fabrizio-lesi"
+  },
+  {
+   "id": "falierosarti",
+   "name": "FALIERO SARTI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/faliero-sarti"
+  },
+  {
+   "id": "fefenapoli",
+   "name": "FEFE' NAPOLI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/fefe--napoli"
+  },
+  {
+   "id": "felisi",
+   "name": "FELISI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/felisi"
+  },
+  {
+   "id": "ferrante",
+   "name": "FERRANTE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/ferrante"
+  },
+  {
+   "id": "ffpackaging",
+   "name": "FF-PACKAGING",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/ff-packaging"
+  },
+  {
+   "id": "fila",
+   "name": "FILA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/fila"
+  },
+  {
+   "id": "fillingpieces",
+   "name": "FILLING PIECES",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/filling-pieces"
+  },
+  {
+   "id": "filson",
+   "name": "FILSON",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/filson"
+  },
+  {
+   "id": "finoacinquecodekorea",
+   "name": "FINOACINQUE - CODE KOREA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/finoacinque---code-korea"
+  },
+  {
+   "id": "fiore1957",
+   "name": "FIORE 19.57",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/fiore-19-57"
+  },
+  {
+   "id": "florencestyle",
+   "name": "FLORENCE STYLE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/florence-style"
+  },
+  {
+   "id": "flowermountain",
+   "name": "FLOWER MOUNTAIN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/flower-mountain"
+  },
+  {
+   "id": "fly3",
+   "name": "FLY3",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/fly3"
+  },
+  {
+   "id": "formbags",
+   "name": "FORM BAGS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/form-bags"
+  },
+  {
+   "id": "fornari",
+   "name": "FORNARI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/fornari"
+  },
+  {
+   "id": "foulon",
+   "name": "FOULON",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/foulon"
+  },
+  {
+   "id": "foxumbrellas",
+   "name": "FOX UMBRELLAS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/fox-umbrellas"
+  },
+  {
+   "id": "fracap",
+   "name": "FRACAP",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/fracap"
+  },
+  {
+   "id": "franceschetti",
+   "name": "FRANCESCHETTI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/franceschetti"
+  },
+  {
+   "id": "francescobenigno",
+   "name": "FRANCESCO BENIGNO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/francesco-benigno"
+  },
+  {
+   "id": "francescosmalto",
+   "name": "FRANCESCO SMALTO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/francesco-smalto"
+  },
+  {
+   "id": "fraycamiceria",
+   "name": "FRAY CAMICERIA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/fray-camiceria"
+  },
+  {
+   "id": "ftc",
+   "name": "FTC",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/ftc"
+  },
+  {
+   "id": "fugato",
+   "name": "FUGÀTO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/fug-to"
+  },
+  {
+   "id": "fujitaka",
+   "name": "FUJITAKA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/fujitaka"
+  },
+  {
+   "id": "fumeocarlo",
+   "name": "FUMEO CARLO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/F/fumeo-carlo"
+  },
+  {
+   "id": "grp",
+   "name": "G.R.P.",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/g-r-p-"
+  },
+  {
+   "id": "g1920gardeur",
+   "name": "G1920 - GARDEUR",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/g1920---gardeur"
+  },
+  {
+   "id": "gabba",
+   "name": "GABBA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/gabba"
+  },
+  {
+   "id": "gabrielepasini",
+   "name": "GABRIELE PASINI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/gabriele-pasini"
+  },
+  {
+   "id": "galagloves",
+   "name": "GALA GLOVES",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/gala-gloves"
+  },
+  {
+   "id": "galliaknitproject",
+   "name": "GALLIA KNIT PROJECT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/gallia-knit-project"
+  },
+  {
+   "id": "gallucci",
+   "name": "GALLUCCI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/gallucci"
+  },
+  {
+   "id": "gant",
+   "name": "GANT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/gant"
+  },
+  {
+   "id": "gardenofgod",
+   "name": "GARDEN OF GOD",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/garden-of-god"
+  },
+  {
+   "id": "garrett",
+   "name": "GARRETT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/garrett"
+  },
+  {
+   "id": "gaudiuomo",
+   "name": "GAUDÍ UOMO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/gaud--uomo"
+  },
+  {
+   "id": "gazzarrini",
+   "name": "GAZZARRINI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/gazzarrini"
+  },
+  {
+   "id": "giabsarchivio",
+   "name": "GIABSARCHIVIO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/giabsarchivio"
+  },
+  {
+   "id": "gianginapoli",
+   "name": "GIANGI NAPOLI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/giangi-napoli"
+  },
+  {
+   "id": "giannettoportofino",
+   "name": "GIANNETTO PORTOFINO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/giannetto-portofino"
+  },
+  {
+   "id": "giannilupo",
+   "name": "GIANNI LUPO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/gianni-lupo"
+  },
+  {
+   "id": "giano",
+   "name": "GIANO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/giano"
+  },
+  {
+   "id": "gicapri",
+   "name": "GICAPRI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/gicapri"
+  },
+  {
+   "id": "gierremilano",
+   "name": "GIERRE MILANO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/gierre-milano"
+  },
+  {
+   "id": "gimositaliana",
+   "name": "GIMO'S ITALIANA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/gimo-s-italiana"
+  },
+  {
+   "id": "ginogori1968",
+   "name": "GINO GORI 1968",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/gino-gori-1968"
+  },
+  {
+   "id": "giosamilano",
+   "name": "GIOSA MILANO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/giosa--milano"
+  },
+  {
+   "id": "gms75",
+   "name": "GMS75",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/gms75"
+  },
+  {
+   "id": "gnlfootwear",
+   "name": "GNL FOOTWEAR",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/gnl-footwear"
+  },
+  {
+   "id": "goldwin",
+   "name": "GOLDWIN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/goldwin"
+  },
+  {
+   "id": "goodpeoplegoodstitchinggoodproduct",
+   "name": "GOOD PEOPLE GOOD STITCHING GOOD PRODUCT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/good-people-good-stitching-good-product"
+  },
+  {
+   "id": "goorinbros",
+   "name": "GOORIN BROS.",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/goorin-bros-"
+  },
+  {
+   "id": "gotbag",
+   "name": "GOT BAG",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/got-bag"
+  },
+  {
+   "id": "gransasso",
+   "name": "GRAN SASSO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/gran-sasso"
+  },
+  {
+   "id": "greengeorge",
+   "name": "GREEN GEORGE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/green-george"
+  },
+  {
+   "id": "greentexwaterville",
+   "name": "GREENTEX - WATERVILLE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/greentex---waterville"
+  },
+  {
+   "id": "guardiani",
+   "name": "GUARDIANI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/guardiani"
+  },
+  {
+   "id": "guessman",
+   "name": "GUESS MAN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/guess-man"
+  },
+  {
+   "id": "guidirosellini",
+   "name": "GUIDI&ROSELLINI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/guidi-rosellini"
+  },
+  {
+   "id": "guyrover",
+   "name": "GUY ROVER",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/G/guy-rover"
+  },
+  {
+   "id": "h2o",
+   "name": "H2O",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/H/h2o"
+  },
+  {
+   "id": "hannesroether",
+   "name": "HANNES ROETHER",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/H/hannes-roether"
+  },
+  {
+   "id": "harberlondon",
+   "name": "HARBER LONDON",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/H/harber-london"
+  },
+  {
+   "id": "hardyparsons",
+   "name": "HARDY & PARSONS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/H/hardy---parsons"
+  },
+  {
+   "id": "harriswharflondon",
+   "name": "HARRIS WHARF LONDON",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/H/harris-wharf-london"
+  },
+  {
+   "id": "heimplanet",
+   "name": "HEIMPLANET",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/H/heimplanet"
+  },
+  {
+   "id": "heinrichdinkelacker",
+   "name": "HEINRICH DINKELACKER",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/H/heinrich-dinkelacker"
+  },
+  {
+   "id": "henderson",
+   "name": "HENDERSON",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/H/henderson"
+  },
+  {
+   "id": "herno",
+   "name": "HERNO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/H/herno"
+  },
+  {
+   "id": "hestern",
+   "name": "HESTERN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/H/hestern"
+  },
+  {
+   "id": "hestra",
+   "name": "HESTRA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/H/hestra"
+  },
+  {
+   "id": "hetrego",
+   "name": "HETREGO'",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/H/hetrego-"
+  },
+  {
+   "id": "hettabretz",
+   "name": "HETTABRETZ",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/H/hettabretz"
+  },
+  {
+   "id": "heydude",
+   "name": "HEYDUDE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/H/heydude"
+  },
+  {
+   "id": "homeward",
+   "name": "HOMEWARD",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/H/homeward"
+  },
+  {
+   "id": "hosio",
+   "name": "HOSIO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/H/hosio"
+  },
+  {
+   "id": "heskimo",
+   "name": "HèSKIMO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/H/h-skimo"
+  },
+  {
+   "id": "imbrian",
+   "name": "I'M BRIAN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/I/i-m-brian"
+  },
+  {
+   "id": "impmadeforpleasure",
+   "name": "I'MP MADE FOR PLEASURE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/I/i-mp-made-for-pleasure"
+  },
+  {
+   "id": "ibeliv",
+   "name": "IBELIV",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/I/ibeliv"
+  },
+  {
+   "id": "ideight",
+   "name": "ID.EIGHT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/I/id-eight"
+  },
+  {
+   "id": "iliosmeraldo",
+   "name": "ILIOSMERALDO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/I/iliosmeraldo"
+  },
+  {
+   "id": "ilsejacobsenhornbk",
+   "name": "ILSE JACOBSEN HORNBÆK",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/I/ilse-jacobsen-hornb-k"
+  },
+  {
+   "id": "impure",
+   "name": "IMPURE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/I/impure"
+  },
+  {
+   "id": "inthebox",
+   "name": "IN THE BOX",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/I/in-the-box"
+  },
+  {
+   "id": "indicode",
+   "name": "INDICODE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/I/indicode"
+  },
+  {
+   "id": "inismeainireland",
+   "name": "INIS MEÁIN IRELAND",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/I/inis-me-in-ireland"
+  },
+  {
+   "id": "inuikii",
+   "name": "INUIKII",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/I/inuikii"
+  },
+  {
+   "id": "ironandresin",
+   "name": "IRON AND RESIN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/I/iron-and-resin"
+  },
+  {
+   "id": "isaora",
+   "name": "ISAORA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/I/isaora"
+  },
+  {
+   "id": "j8quality",
+   "name": "J8QUALITY",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/J/j8quality"
+  },
+  {
+   "id": "jacquessoloviereparis",
+   "name": "JACQUES SOLOVIÈRE PARIS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/J/jacques-solovi-re-paris"
+  },
+  {
+   "id": "jaggy",
+   "name": "JAGGY",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/J/jaggy"
+  },
+  {
+   "id": "jagvirivegauche",
+   "name": "JAGVI. RIVE GAUCHE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/J/jagvi--rive-gauche"
+  },
+  {
+   "id": "jeordies",
+   "name": "JEORDIE'S",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/J/jeordie-s"
+  },
+  {
+   "id": "jerrykey",
+   "name": "JERRY KEY",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/J/jerry-key"
+  },
+  {
+   "id": "jjhatsnewyork",
+   "name": "JJ HATS NEW YORK",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/J/jj-hats-new-york"
+  },
+  {
+   "id": "johnsmedley",
+   "name": "JOHN SMEDLEY",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/J/john-smedley"
+  },
+  {
+   "id": "josephcheaneysons",
+   "name": "JOSEPH CHEANEY & SONS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/C/joseph-cheaney---sons"
+  },
+  {
+   "id": "jp5concept",
+   "name": "JP5 CONCEPT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/J/jp5-concept"
+  },
+  {
+   "id": "kangol",
+   "name": "KANGOL",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/K/kangol"
+  },
+  {
+   "id": "kangra",
+   "name": "KANGRA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/K/kangra"
+  },
+  {
+   "id": "kavki",
+   "name": "KAVKI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/K/kavki"
+  },
+  {
+   "id": "keeling",
+   "name": "KEELING",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/K/keeling"
+  },
+  {
+   "id": "keen",
+   "name": "KEEN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/K/keen"
+  },
+  {
+   "id": "ketroy",
+   "name": "KETROY",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/K/ketroy"
+  },
+  {
+   "id": "kiefermann",
+   "name": "KIEFERMANN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/K/kiefermann"
+  },
+  {
+   "id": "kiwad",
+   "name": "KIWAD",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/K/kiwad"
+  },
+  {
+   "id": "kntkitonnewtextures",
+   "name": "KNT KITON NEW TEXTURES",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/K/knt-kiton-new-textures"
+  },
+  {
+   "id": "kronstadt",
+   "name": "KRONSTADT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/K/kronstadt"
+  },
+  {
+   "id": "limpermeabile",
+   "name": "L'IMPERMEABILE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/l-impermeabile"
+  },
+  {
+   "id": "lflidfort",
+   "name": "L. F. LIDFORT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/l--f--lidfort"
+  },
+  {
+   "id": "lbm1911",
+   "name": "L.B.M. 1911",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/l-b-m--1911"
+  },
+  {
+   "id": "laboucle",
+   "name": "LA BOUCLE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/la-boucle"
+  },
+  {
+   "id": "lamartina",
+   "name": "LA MARTINA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/la-martina"
+  },
+  {
+   "id": "lapaz",
+   "name": "LA PAZ",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/la-paz"
+  },
+  {
+   "id": "laidbacklondon",
+   "name": "LAIDBACK LONDON",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/laidback-london"
+  },
+  {
+   "id": "lamanoartisans",
+   "name": "LAMANO ARTISANS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/lamano-artisans"
+  },
+  {
+   "id": "laneus",
+   "name": "LANEUS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/laneus"
+  },
+  {
+   "id": "latorre",
+   "name": "LATORRE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/latorre"
+  },
+  {
+   "id": "lemontsaintmichel",
+   "name": "LE MONT SAINT MICHEL",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/le-mont-saint-michel"
+  },
+  {
+   "id": "leathersmithoflondon",
+   "name": "LEATHERSMITH OF LONDON",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/leathersmith-of-london"
+  },
+  {
+   "id": "lebole",
+   "name": "LEBOLE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/lebole"
+  },
+  {
+   "id": "leecooper",
+   "name": "LEE COOPER",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/lee-cooper"
+  },
+  {
+   "id": "lemargo",
+   "name": "LEMARGO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/lemargo"
+  },
+  {
+   "id": "lesdeux",
+   "name": "LES DEUX",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/les-deux"
+  },
+  {
+   "id": "lflineafashion",
+   "name": "LF LINEA FASHION",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/lf-linea-fashion"
+  },
+  {
+   "id": "loake",
+   "name": "LOAKE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/loake"
+  },
+  {
+   "id": "lockcohatters",
+   "name": "LOCK & CO. HATTERS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/lock---co--hatters"
+  },
+  {
+   "id": "lodenfrey",
+   "name": "LODENFREY",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/lodenfrey"
+  },
+  {
+   "id": "londinese",
+   "name": "LONDINESE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/londinese"
+  },
+  {
+   "id": "loonari",
+   "name": "LOONARI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/loonari"
+  },
+  {
+   "id": "lordsofharlech",
+   "name": "LORDS OF HARLECH",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/lords-of-harlech"
+  },
+  {
+   "id": "lorenzomancini",
+   "name": "LORENZO MANCINI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/lorenzo-mancini"
+  },
+  {
+   "id": "lorenzoni",
+   "name": "LORENZONI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/lorenzoni"
+  },
+  {
+   "id": "lottoleggenda",
+   "name": "LOTTO LEGGENDA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/lotto-leggenda"
+  },
+  {
+   "id": "lovatgreen",
+   "name": "LOVAT & GREEN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/lovat---green"
+  },
+  {
+   "id": "lucafaloni",
+   "name": "LUCA FALONI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/luca-faloni"
+  },
+  {
+   "id": "luigibianchi",
+   "name": "LUIGI BIANCHI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/luigi-bianchi"
+  },
+  {
+   "id": "luigigentile",
+   "name": "LUIGI GENTILE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/luigi-gentile"
+  },
+  {
+   "id": "lylescott",
+   "name": "LYLE & SCOTT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/lyle---scott"
+  },
+  {
+   "id": "lemme",
+   "name": "LÈMME",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/L/l-mme"
+  },
+  {
+   "id": "m5",
+   "name": "M5",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/m5"
+  },
+  {
+   "id": "maryya",
+   "name": "MA' RY' YA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/ma--ry--ya"
+  },
+  {
+   "id": "mackie",
+   "name": "MACKIE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mackie"
+  },
+  {
+   "id": "mackintosh",
+   "name": "MACKINTOSH",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mackintosh"
+  },
+  {
+   "id": "maerzmuenchen",
+   "name": "MAERZ MUENCHEN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/maerz-muenchen"
+  },
+  {
+   "id": "maestrami",
+   "name": "MAESTRAMI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/maestrami"
+  },
+  {
+   "id": "magazzinoricambi",
+   "name": "MAGAZZINO RICAMBI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/magazzino-ricambi"
+  },
+  {
+   "id": "maisonboinet",
+   "name": "MAISON BOINET",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/maison-boinet"
+  },
+  {
+   "id": "maisonmontagut",
+   "name": "MAISON MONTAGUT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/maison-montagut"
+  },
+  {
+   "id": "maisonphilippemontagne",
+   "name": "MAISON PHILIPPE MONTAGNE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/maison-philippe-montagne"
+  },
+  {
+   "id": "mancino",
+   "name": "MANCINO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mancino"
+  },
+  {
+   "id": "manidelsud",
+   "name": "MANI DEL SUD",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mani-del-sud"
+  },
+  {
+   "id": "manifatturaceccarelli",
+   "name": "MANIFATTURA CECCARELLI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/manifattura-ceccarelli"
+  },
+  {
+   "id": "manikomiodsgn",
+   "name": "MANIKOMIO DSGN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/manikomio-dsgn"
+  },
+  {
+   "id": "manipuri",
+   "name": "MANIPURI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/manipuri"
+  },
+  {
+   "id": "manovietoscane",
+   "name": "MANOVIE TOSCANE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/manovie-toscane"
+  },
+  {
+   "id": "mantoreale",
+   "name": "MANTO REALE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/manto-reale"
+  },
+  {
+   "id": "manuelritz",
+   "name": "MANUEL RITZ",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/manuel-ritz"
+  },
+  {
+   "id": "manzoni24",
+   "name": "MANZONI24",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/manzoni24"
+  },
+  {
+   "id": "marcpointvenezia",
+   "name": "MARC POINT VENEZIA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/marc-point-venezia"
+  },
+  {
+   "id": "marcopescarolonapoli",
+   "name": "MARCO PESCAROLO NAPOLI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/marco-pescarolo-napoli"
+  },
+  {
+   "id": "mariasantangelo",
+   "name": "MARIA SANTANGELO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/maria-santangelo"
+  },
+  {
+   "id": "marioportolano",
+   "name": "MARIO PORTOLANO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/mario-portolano"
+  },
+  {
+   "id": "markup",
+   "name": "MARKUP",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/markup"
+  },
+  {
+   "id": "martinsallieres",
+   "name": "MARTIN SALLIÈRES",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/martin-salli-res"
+  },
+  {
+   "id": "masq",
+   "name": "MASQ",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/masq"
+  },
+  {
+   "id": "maxfoucaut",
+   "name": "MAX FOUCAUT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/max-foucaut"
+  },
+  {
+   "id": "maxrohr",
+   "name": "MAX ROHR",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/max-rohr"
+  },
+  {
+   "id": "mayser",
+   "name": "MAYSER",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mayser"
+  },
+  {
+   "id": "mazzarelli",
+   "name": "MAZZARELLI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mazzarelli"
+  },
+  {
+   "id": "mazzolenigloves",
+   "name": "MAZZOLENI GLOVES",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mazzoleni-gloves"
+  },
+  {
+   "id": "mc2saintbarth",
+   "name": "MC2 SAINT BARTH",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mc2-saint-barth"
+  },
+  {
+   "id": "mcalson",
+   "name": "MCALSON",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mcalson"
+  },
+  {
+   "id": "mcgregornewyork1921",
+   "name": "MCGREGOR NEW YORK 1921",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mcgregor-new-york-1921"
+  },
+  {
+   "id": "meindlauthenticluxury",
+   "name": "MEINDL AUTHENTIC LUXURY",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/meindl-authentic-luxury"
+  },
+  {
+   "id": "mephisto",
+   "name": "MEPHISTO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mephisto"
+  },
+  {
+   "id": "mexicana",
+   "name": "MEXICANA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mexicana"
+  },
+  {
+   "id": "meyer",
+   "name": "MEYER",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/meyer"
+  },
+  {
+   "id": "michaelcoal",
+   "name": "MICHAEL COAL",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/michael-coal"
+  },
+  {
+   "id": "miez",
+   "name": "MIEZ",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/miez"
+  },
+  {
+   "id": "milestone",
+   "name": "MILESTONE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/milestone"
+  },
+  {
+   "id": "mille885",
+   "name": "MILLE885",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mille885"
+  },
+  {
+   "id": "minoronzoni1953",
+   "name": "MINORONZONI 1953",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/minoronzoni-1953"
+  },
+  {
+   "id": "mirkobuffinifirenze",
+   "name": "MIRKO BUFFINI FIRENZE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mirko-buffini-firenze"
+  },
+  {
+   "id": "mismo",
+   "name": "MISMO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mismo"
+  },
+  {
+   "id": "missnomisschinawave",
+   "name": "MISS NO MISS - CHINA WAVE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/miss-no-miss---china-wave"
+  },
+  {
+   "id": "mmxgermany2010",
+   "name": "MMX GERMANY 2010",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mmx-germany-2010"
+  },
+  {
+   "id": "moessmer",
+   "name": "MOESSMER",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/moessmer"
+  },
+  {
+   "id": "moma",
+   "name": "MOMA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/moma"
+  },
+  {
+   "id": "monartfirenze",
+   "name": "MON ART FIRENZE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mon-art-firenze"
+  },
+  {
+   "id": "monofoo",
+   "name": "MONOFOO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/monofoo"
+  },
+  {
+   "id": "montechiaro",
+   "name": "MONTECHIARO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/montechiaro"
+  },
+  {
+   "id": "more",
+   "name": "MORE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/more"
+  },
+  {
+   "id": "morgano",
+   "name": "MORGANO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/morgano"
+  },
+  {
+   "id": "morrez",
+   "name": "MORREZ",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/morrez"
+  },
+  {
+   "id": "mosmoshgallery",
+   "name": "MOS MOSH GALLERY",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mos-mosh-gallery"
+  },
+  {
+   "id": "mou",
+   "name": "MOU",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mou"
+  },
+  {
+   "id": "mrsmithparis",
+   "name": "MR SMITH PARIS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mr-smith-paris"
+  },
+  {
+   "id": "mungaifattoamano",
+   "name": "MUNGAI - FATTO A MANO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mungai---fatto-a-mano"
+  },
+  {
+   "id": "munichx",
+   "name": "MUNICH X",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/munich-x"
+  },
+  {
+   "id": "munrotailoring",
+   "name": "MUNRO TAILORING",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/munro-tailoring"
+  },
+  {
+   "id": "murphynye",
+   "name": "MURPHY&NYE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/murphy-nye"
+  },
+  {
+   "id": "mustang",
+   "name": "MUSTANG",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mustang"
+  },
+  {
+   "id": "mwmmodwavemovement",
+   "name": "MWM MOD WAVE MOVEMENT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/M/mwm-mod-wave-movement"
+  },
+  {
+   "id": "nakedwolfe",
+   "name": "NAKED WOLFE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/N/naked-wolfe"
+  },
+  {
+   "id": "nanamica",
+   "name": "NANAMICA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/N/nanamica"
+  },
+  {
+   "id": "nasodirazaparfum",
+   "name": "NASO DI RAZA PARFUM",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/N/naso-di-raza-parfum"
+  },
+  {
+   "id": "naturalworld",
+   "name": "NATURAL WORLD",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/N/natural-world"
+  },
+  {
+   "id": "navigare",
+   "name": "NAVIGARE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/N/navigare"
+  },
+  {
+   "id": "nickbronson",
+   "name": "NICK BRONSON",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/N/nick-bronson"
+  },
+  {
+   "id": "nineinthemorning",
+   "name": "NINE: INTHE: MORNING",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/N/nine--inthe--morning"
+  },
+  {
+   "id": "nntlab",
+   "name": "NNT LAB",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/N/nnt-lab"
+  },
+  {
+   "id": "nomapsociety",
+   "name": "NO MAP SOCIETY",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/N/no-map-society"
+  },
+  {
+   "id": "noname",
+   "name": "NO NAME",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/N/no-name"
+  },
+  {
+   "id": "nomaka",
+   "name": "NOMAKA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/N/nomaka"
+  },
+  {
+   "id": "norda",
+   "name": "NORDA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/N/norda"
+  },
+  {
+   "id": "norseprojects",
+   "name": "NORSE PROJECTS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/N/norse-projects"
+  },
+  {
+   "id": "offgrideverythingisconnected",
+   "name": "OFF GRID - EVERYTHING IS CONNECTED",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/O/off-grid---everything-is-connected"
+  },
+  {
+   "id": "officina36",
+   "name": "OFFICINA36",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/O/officina36"
+  },
+  {
+   "id": "okkiaclub",
+   "name": "OKKIA CLUB",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/O/okkia-club"
+  },
+  {
+   "id": "olymp",
+   "name": "OLYMP",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/O/olymp"
+  },
+  {
+   "id": "olympsignature",
+   "name": "OLYMP SIGNATURE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/O/olymp-signature"
+  },
+  {
+   "id": "onthebund",
+   "name": "ONTHEBUND",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/O/onthebund"
+  },
+  {
+   "id": "ordinarypeoplecodekorea",
+   "name": "ORDINARY PEOPLE - CODE KOREA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/O/ordinary-people---code-korea"
+  },
+  {
+   "id": "originalpenguin",
+   "name": "ORIGINAL PENGUIN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/O/original-penguin"
+  },
+  {
+   "id": "orlebarbrown",
+   "name": "ORLEBAR BROWN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/O/orlebar-brown"
+  },
+  {
+   "id": "ortigni1930",
+   "name": "ORTIGNI 1930",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/O/ortigni-1930"
+  },
+  {
+   "id": "osborne",
+   "name": "OSBORNE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/O/osborne"
+  },
+  {
+   "id": "oscilab",
+   "name": "OSCI LAB",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/O/osci-lab"
+  },
+  {
+   "id": "ouder",
+   "name": "OUDER",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/O/ouder"
+  },
+  {
+   "id": "outfititaly",
+   "name": "OUTFIT ITALY",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/O/outfit-italy"
+  },
+  {
+   "id": "overd",
+   "name": "OVER/D",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/O/over-d"
+  },
+  {
+   "id": "paige",
+   "name": "PAIGE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/paige"
+  },
+  {
+   "id": "pajar",
+   "name": "PAJAR",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/pajar"
+  },
+  {
+   "id": "palladium",
+   "name": "PALLADIUM",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/palladium"
+  },
+  {
+   "id": "palto",
+   "name": "PALTÒ",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/palt-"
+  },
+  {
+   "id": "pampeano",
+   "name": "PAMPEANO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/pampeano"
+  },
+  {
+   "id": "panchic",
+   "name": "PANCHIC",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/panchic"
+  },
+  {
+   "id": "paoloalbizzati",
+   "name": "PAOLO ALBIZZATI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/paolo-albizzati"
+  },
+  {
+   "id": "paoloscaforanapoli",
+   "name": "PAOLO SCAFORA NAPOLI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/paolo-scafora-napoli"
+  },
+  {
+   "id": "paoloni",
+   "name": "PAOLONI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/paoloni"
+  },
+  {
+   "id": "paraboot",
+   "name": "PARABOOT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/paraboot"
+  },
+  {
+   "id": "partsoffour",
+   "name": "PARTS OF FOUR",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/parts-of-four"
+  },
+  {
+   "id": "pashmere",
+   "name": "PASHMERE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/pashmere"
+  },
+  {
+   "id": "pasotti",
+   "name": "PASOTTI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/pasotti"
+  },
+  {
+   "id": "patchoulibyclaudiocutuli",
+   "name": "PATCHOULI BY CLAUDIO CUTULI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/patchouli-by-claudio-cutuli"
+  },
+  {
+   "id": "paulshark",
+   "name": "PAUL & SHARK",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/paul---shark"
+  },
+  {
+   "id": "peopleofshibuya",
+   "name": "PEOPLE OF SHIBUYA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/people-of-shibuya"
+  },
+  {
+   "id": "peronifirenze",
+   "name": "PERONI - FIRENZE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/peroni---firenze"
+  },
+  {
+   "id": "petronius1926",
+   "name": "PETRONIUS 1926",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/petronius-1926"
+  },
+  {
+   "id": "pieroguidi",
+   "name": "PIERO GUIDI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/piero-guidi"
+  },
+  {
+   "id": "pietrasalatanapoli",
+   "name": "PIETRA SALATA NAPOLI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/pietra-salata-napoli"
+  },
+  {
+   "id": "piquadro",
+   "name": "PIQUADRO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/piquadro"
+  },
+  {
+   "id": "piumhastudio",
+   "name": "PIUMHA STUDIO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/piumha-studio"
+  },
+  {
+   "id": "pockies",
+   "name": "POCKIES",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/pockies"
+  },
+  {
+   "id": "poggianti1958",
+   "name": "POGGIANTI 1958",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/poggianti-1958"
+  },
+  {
+   "id": "postco",
+   "name": "POST & CO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/post---co"
+  },
+  {
+   "id": "premiata",
+   "name": "PREMIATA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/premiata"
+  },
+  {
+   "id": "primofilo",
+   "name": "PRIMOFILO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/primofilo"
+  },
+  {
+   "id": "privatewhitevc",
+   "name": "PRIVATE WHITE V.C.",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/private-white-v-c-"
+  },
+  {
+   "id": "privatifirenze",
+   "name": "PRIVATI FIRENZE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/privati-firenze"
+  },
+  {
+   "id": "prohibited",
+   "name": "PROHIBITED",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/prohibited"
+  },
+  {
+   "id": "psychobunny",
+   "name": "PSYCHO BUNNY",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/psycho-bunny"
+  },
+  {
+   "id": "purplemountainobservatory",
+   "name": "PURPLE MOUNTAIN OBSERVATORY",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/P/purple-mountain-observatory"
+  },
+  {
+   "id": "quartzco",
+   "name": "QUARTZ CO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/Q/quartz-co"
+  },
+  {
+   "id": "ragbone",
+   "name": "RAG & BONE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/rag---bone"
+  },
+  {
+   "id": "raidyboer",
+   "name": "RAIDY BOER",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/raidy-boer"
+  },
+  {
+   "id": "rails",
+   "name": "RAILS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/rails"
+  },
+  {
+   "id": "rakkiwear",
+   "name": "RAKKI WEAR",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/rakki-wear"
+  },
+  {
+   "id": "red",
+   "name": "RED",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/red"
+  },
+  {
+   "id": "refrigiwear",
+   "name": "REFRIGIWEAR",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/refrigiwear"
+  },
+  {
+   "id": "refrigue",
+   "name": "REFRIGUE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/refrigue"
+  },
+  {
+   "id": "regal",
+   "name": "REGAL",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/regal"
+  },
+  {
+   "id": "reign",
+   "name": "REIGN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/reign"
+  },
+  {
+   "id": "resolute",
+   "name": "RESOLUTE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/resolute"
+  },
+  {
+   "id": "restelliguanti",
+   "name": "RESTELLI GUANTI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/restelli-guanti"
+  },
+  {
+   "id": "reveres1949",
+   "name": "REVERES 1949",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/reveres-1949"
+  },
+  {
+   "id": "revolution",
+   "name": "REVOLUTION",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/revolution"
+  },
+  {
+   "id": "richardjbrownitalianluxurydenim",
+   "name": "RICHARD J. BROWN ITALIAN LUXURY DENIM",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/richard-j--brown-italian-luxury-denim"
+  },
+  {
+   "id": "rifugio",
+   "name": "RIFUGIO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/rifugio"
+  },
+  {
+   "id": "rifo",
+   "name": "RIFÒ",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/rif-"
+  },
+  {
+   "id": "ringjacket",
+   "name": "RING JACKET",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/ring-jacket"
+  },
+  {
+   "id": "robertapieri",
+   "name": "ROBERTA PIERI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/roberta-pieri"
+  },
+  {
+   "id": "robertocollina",
+   "name": "ROBERTO COLLINA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/roberto-collina"
+  },
+  {
+   "id": "roop",
+   "name": "ROOP",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/roop"
+  },
+  {
+   "id": "rosicollection",
+   "name": "ROSI COLLECTION",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/rosi-collection"
+  },
+  {
+   "id": "royrobson",
+   "name": "ROY ROBSON",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/roy-robson"
+  },
+  {
+   "id": "royrogers",
+   "name": "ROY ROGER'S",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/roy-roger-s"
+  },
+  {
+   "id": "rp",
+   "name": "RP",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/rp"
+  },
+  {
+   "id": "rpl",
+   "name": "RPL",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/rpl"
+  },
+  {
+   "id": "rudsak",
+   "name": "RUDSAK",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/rudsak"
+  },
+  {
+   "id": "rustmood",
+   "name": "RUST MOOD",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/R/rust-mood"
+  },
+  {
+   "id": "spierpaoli",
+   "name": "S.PIERPAOLI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/s-pierpaoli"
+  },
+  {
+   "id": "s001",
+   "name": "S001",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/s001"
+  },
+  {
+   "id": "sandmenswear",
+   "name": "SAND MENSWEAR",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/sand-menswear"
+  },
+  {
+   "id": "santipoeti",
+   "name": "SANTI&POETI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/santi-poeti"
+  },
+  {
+   "id": "sapaf1954",
+   "name": "SAPAF 1954",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/sapaf-1954"
+  },
+  {
+   "id": "saranghaeyo",
+   "name": "SARANGHAEYO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/saranghaeyo"
+  },
+  {
+   "id": "sartoriamassacri",
+   "name": "SARTORIA MASSACRI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/sartoria-massacri"
+  },
+  {
+   "id": "sartoriamelinanapoli",
+   "name": "SARTORIA MELINA NAPOLI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/sartoria-melina-napoli"
+  },
+  {
+   "id": "sartoriatrinchese",
+   "name": "SARTORIA TRINCHESE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/sartoria-trinchese"
+  },
+  {
+   "id": "satorisan",
+   "name": "SATORISAN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/satorisan"
+  },
+  {
+   "id": "savetheduck",
+   "name": "SAVE THE DUCK",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/save-the-duck"
+  },
+  {
+   "id": "scaglione",
+   "name": "SCAGLIONE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/scaglione"
+  },
+  {
+   "id": "scandinavianedition",
+   "name": "SCANDINAVIAN EDITION",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/scandinavian-edition"
+  },
+  {
+   "id": "scartilab",
+   "name": "SCARTI-LAB",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/scarti-lab"
+  },
+  {
+   "id": "schmoove",
+   "name": "SCHMOOVE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/schmoove"
+  },
+  {
+   "id": "schneiders",
+   "name": "SCHNEIDERS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/schneiders"
+  },
+  {
+   "id": "sebago",
+   "name": "SEBAGO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/sebago"
+  },
+  {
+   "id": "seidensticker",
+   "name": "SEIDENSTICKER",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/seidensticker"
+  },
+  {
+   "id": "seinse",
+   "name": "SEINSE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/seinse"
+  },
+  {
+   "id": "senzamarca",
+   "name": "SENZAMARCA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/senzamarca"
+  },
+  {
+   "id": "serafinesilk",
+   "name": "SERA' FINE SILK",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/sera--fine-silk"
+  },
+  {
+   "id": "settefilicashmere",
+   "name": "SETTEFILI CASHMERE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/settefili-cashmere"
+  },
+  {
+   "id": "sevengauge",
+   "name": "SEVEN GAUGE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/seven-gauge"
+  },
+  {
+   "id": "shzero",
+   "name": "SH ZERO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/sh-zero"
+  },
+  {
+   "id": "shoto",
+   "name": "SHOTO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/shoto"
+  },
+  {
+   "id": "silviofiorello",
+   "name": "SILVIO FIORELLO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/silvio-fiorello"
+  },
+  {
+   "id": "snowpeak",
+   "name": "SNOW PEAK",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/snow-peak"
+  },
+  {
+   "id": "sockaffairs",
+   "name": "SOCK AFFAIRS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/sock-affairs"
+  },
+  {
+   "id": "soldini80",
+   "name": "SOLDINI80",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/soldini80"
+  },
+  {
+   "id": "sonrisacamiceriauomo",
+   "name": "SONRISA CAMICERIA UOMO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/sonrisa-camiceria-uomo"
+  },
+  {
+   "id": "sozzimilano",
+   "name": "SOZZI MILANO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/sozzi-milano"
+  },
+  {
+   "id": "spacefriends",
+   "name": "SPACE FRIENDS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/space-friends"
+  },
+  {
+   "id": "spektreeyewear",
+   "name": "SPEKTRE EYEWEAR",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/spektre-eyewear"
+  },
+  {
+   "id": "sperry",
+   "name": "SPERRY",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/sperry"
+  },
+  {
+   "id": "ssyynn",
+   "name": "SSYYNN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/ssyynn"
+  },
+  {
+   "id": "stefanbrandt",
+   "name": "STEFAN BRANDT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/stefan-brandt"
+  },
+  {
+   "id": "stefanomugnai",
+   "name": "STEFANO MUGNAI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/stefano-mugnai"
+  },
+  {
+   "id": "stefanoricci",
+   "name": "STEFANO RICCI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/stefano-ricci"
+  },
+  {
+   "id": "stefanobigi",
+   "name": "STEFANOBIGI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/stefanobigi"
+  },
+  {
+   "id": "steinbockinternational",
+   "name": "STEINBOCK INTERNATIONAL",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/steinbock-international"
+  },
+  {
+   "id": "stetson",
+   "name": "STETSON",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/stetson"
+  },
+  {
+   "id": "stewart",
+   "name": "STEWART",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/stewart"
+  },
+  {
+   "id": "studiomartini",
+   "name": "STUDIO MARTINI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/studio-martini"
+  },
+  {
+   "id": "studioseidensticker",
+   "name": "STUDIO SEIDENSTICKER",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/studio-seidensticker"
+  },
+  {
+   "id": "subu",
+   "name": "SUBU",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/subu"
+  },
+  {
+   "id": "sun68",
+   "name": "SUN68",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/sun68"
+  },
+  {
+   "id": "sunsboards",
+   "name": "SUNS BOARDS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/suns-boards"
+  },
+  {
+   "id": "superdry",
+   "name": "SUPERDRY",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/superdry"
+  },
+  {
+   "id": "svevo",
+   "name": "SVEVO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/svevo"
+  },
+  {
+   "id": "synesthesie",
+   "name": "SYNESTHÉSIE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/synesth-sie"
+  },
+  {
+   "id": "sryn",
+   "name": "SØRYN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/S/s-ryn"
+  },
+  {
+   "id": "taannerrjleatherproject",
+   "name": "TAANNERR - JLEATHER PROJECT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/taannerr---jleather-project"
+  },
+  {
+   "id": "tardia",
+   "name": "TARDIA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/tardia"
+  },
+  {
+   "id": "tateossianlondon",
+   "name": "TATEOSSIAN LONDON",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/tateossian-london"
+  },
+  {
+   "id": "tatras",
+   "name": "TATRAS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/tatras"
+  },
+  {
+   "id": "tbdeyewear",
+   "name": "TBD EYEWEAR",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/tbd-eyewear"
+  },
+  {
+   "id": "teclor",
+   "name": "TECLOR",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/teclor"
+  },
+  {
+   "id": "telagenova",
+   "name": "TELA GENOVA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/tela-genova"
+  },
+  {
+   "id": "teppjleatherproject",
+   "name": "TEP_P - JLEATHER PROJECT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/tep_p---jleather-project"
+  },
+  {
+   "id": "tesi",
+   "name": "TESI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/tesi"
+  },
+  {
+   "id": "thechinorevived",
+   "name": "THE CHINO REVIVED",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/the-chino-revived"
+  },
+  {
+   "id": "thejackleathers",
+   "name": "THE JACK LEATHERS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/J/the-jack-leathers"
+  },
+  {
+   "id": "thewhitebriefs",
+   "name": "THE WHITE BRIEFS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/the-white-briefs"
+  },
+  {
+   "id": "thenim",
+   "name": "THE.NIM",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/the-nim"
+  },
+  {
+   "id": "thestroy",
+   "name": "THESTROY",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/thestroy"
+  },
+  {
+   "id": "thomasmaine",
+   "name": "THOMAS MAINE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/thomas-maine"
+  },
+  {
+   "id": "thompsonoflondon",
+   "name": "THOMPSON OF LONDON",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/thompson-of-london"
+  },
+  {
+   "id": "tigerofsweden",
+   "name": "TIGER OF SWEDEN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/tiger-of-sweden"
+  },
+  {
+   "id": "tiki",
+   "name": "TIKI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/tiki"
+  },
+  {
+   "id": "timotheeparis",
+   "name": "TIMOTHÉE PARIS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/timoth-e-paris"
+  },
+  {
+   "id": "tmb",
+   "name": "TMB",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/tmb"
+  },
+  {
+   "id": "tomripley",
+   "name": "TOM RIPLEY",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/tom-ripley"
+  },
+  {
+   "id": "tombolini",
+   "name": "TOMBOLINI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/tombolini"
+  },
+  {
+   "id": "tommyhilfiger",
+   "name": "TOMMY HILFIGER",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/tommy-hilfiger"
+  },
+  {
+   "id": "tooco",
+   "name": "TOOCO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/tooco"
+  },
+  {
+   "id": "topgun",
+   "name": "TOP GUN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/top-gun"
+  },
+  {
+   "id": "tramarossa",
+   "name": "TRAMAROSSA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/tramarossa"
+  },
+  {
+   "id": "transit",
+   "name": "TRANSIT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/transit"
+  },
+  {
+   "id": "trecime",
+   "name": "TRE CIME",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/tre-cime"
+  },
+  {
+   "id": "trez",
+   "name": "TREZ",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/trez"
+  },
+  {
+   "id": "tsuchiyakabanjleatherproject",
+   "name": "TSUCHIYA KABAN - JLEATHER PROJECT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/tsuchiya-kaban---jleather-project"
+  },
+  {
+   "id": "tucano",
+   "name": "TUCANO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/tucano"
+  },
+  {
+   "id": "tumi",
+   "name": "TUMI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/T/tumi"
+  },
+  {
+   "id": "uspoloassn",
+   "name": "U.S. POLO ASSN.",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/U/u-s--polo-assn-"
+  },
+  {
+   "id": "unchartedaestheticquestcodekorea",
+   "name": "UNCHARTED AESTHETIC QUEST - CODE KOREA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/U/uncharted-aesthetic-quest---code-korea"
+  },
+  {
+   "id": "unimatic",
+   "name": "UNIMATIC",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/U/unimatic"
+  },
+  {
+   "id": "unity",
+   "name": "UNITY",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/U/unity"
+  },
+  {
+   "id": "universaloverall",
+   "name": "UNIVERSAL OVERALL",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/U/universal-overall"
+  },
+  {
+   "id": "urbanshepherdboots",
+   "name": "URBAN SHEPHERD BOOTS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/U/urban-shepherd-boots"
+  },
+  {
+   "id": "vandoma",
+   "name": "VANDOMA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/V/vandoma"
+  },
+  {
+   "id": "vaxine",
+   "name": "VAXINE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/V/vaxine"
+  },
+  {
+   "id": "vegantigercodekorea",
+   "name": "VEGAN TIGER - CODE KOREA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/V/vegan-tiger---code-korea"
+  },
+  {
+   "id": "venancioikem",
+   "name": "VENANCIO IKÉM",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/V/venancio-ik-m"
+  },
+  {
+   "id": "venetacinture",
+   "name": "VENETA CINTURE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/V/veneta-cinture"
+  },
+  {
+   "id": "venue",
+   "name": "VENUE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/V/venue"
+  },
+  {
+   "id": "victoria",
+   "name": "VICTORIA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/V/victoria"
+  },
+  {
+   "id": "vien",
+   "name": "VIEN",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/V/vien"
+  },
+  {
+   "id": "vignolbags",
+   "name": "VIGNOLBAGS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/V/vignolbags"
+  },
+  {
+   "id": "vivobarefoot",
+   "name": "VIVOBAREFOOT",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/V/vivobarefoot"
+  },
+  {
+   "id": "voileblanche",
+   "name": "VOILE BLANCHE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/V/voile-blanche"
+  },
+  {
+   "id": "vtr",
+   "name": "VTR",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/V/vtr"
+  },
+  {
+   "id": "w6yz",
+   "name": "W6YZ",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/W/w6yz"
+  },
+  {
+   "id": "wahts",
+   "name": "WAHTS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/W/wahts"
+  },
+  {
+   "id": "walkerslater",
+   "name": "WALKER SLATER",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/W/walker-slater"
+  },
+  {
+   "id": "wantlesessentiels",
+   "name": "WANT LES ESSENTIELS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/W/want-les-essentiels"
+  },
+  {
+   "id": "waxlondon",
+   "name": "WAX LONDON",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/W/wax-london"
+  },
+  {
+   "id": "waxed",
+   "name": "WAXED",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/W/waxed"
+  },
+  {
+   "id": "weekendoffender",
+   "name": "WEEKEND OFFENDER",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/W/weekend-offender"
+  },
+  {
+   "id": "wigens",
+   "name": "WIGÉNS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/W/wig-ns"
+  },
+  {
+   "id": "woc",
+   "name": "WOC",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/W/woc"
+  },
+  {
+   "id": "woodbird",
+   "name": "WOODBIRD",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/W/woodbird"
+  },
+  {
+   "id": "woolco",
+   "name": "WOOL & CO",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/W/wool---co"
+  },
+  {
+   "id": "woz",
+   "name": "WOZ",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/W/woz"
+  },
+  {
+   "id": "wrongfriends",
+   "name": "WRONG FRIENDS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/W/wrong-friends"
+  },
+  {
+   "id": "wyeth",
+   "name": "WYETH",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/W/wyeth"
+  },
+  {
+   "id": "xacus",
+   "name": "XACUS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/X/xacus"
+  },
+  {
+   "id": "yachtingsoul",
+   "name": "YACHTING SOUL",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/Y/yachting-soul"
+  },
+  {
+   "id": "yeszee",
+   "name": "YES ZEE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/Y/yes-zee"
+  },
+  {
+   "id": "zampiere",
+   "name": "ZAMPIERE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/Z/zampiere"
+  },
+  {
+   "id": "zanchetti",
+   "name": "ZANCHETTI",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/Z/zanchetti"
+  },
+  {
+   "id": "zardus",
+   "name": "ZARDUS",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/Z/zardus"
+  },
+  {
+   "id": "zeybra",
+   "name": "ZEYBRA",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/Z/zeybra"
+  },
+  {
+   "id": "zona20",
+   "name": "ZONA20",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/Z/zona20"
+  },
+  {
+   "id": "zuitable",
+   "name": "ZUITABLE",
+   "pitti": "https://uomo.pittimmagine.com/en/exhibitors/Z/zuitable"
+  }
+ ]
+}

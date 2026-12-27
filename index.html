@@ -688,12 +688,32 @@ if("serviceWorker" in navigator){
   $("iosX").addEventListener("click",()=>{$("iosHint").hidden=true;lsSet("ss_ioshint",true)});
 })();
 
+/* ================= bundled packs (pulled from the app's own hosting when online) ================= */
+async function pullBundledPacks(){
+  if(!idb||!navigator.onLine)return;
+  try{
+    const idx=await fetch("data/packs.json",{cache:"no-store"}).then(r=>r.ok?r.json():null);
+    if(!idx||!Array.isArray(idx.packs))return;
+    let changed=false;
+    for(const p of idx.packs){
+      const have=await dbGet("shows",p.id);
+      if(have&&have.updated&&p.updated&&have.updated>=p.updated)continue;
+      try{
+        const pack=await fetch(p.file,{cache:"no-store"}).then(r=>r.ok?r.json():null);
+        if(pack&&pack.name&&Array.isArray(pack.brands)){normalizePack(pack);await dbPut("shows",pack);changed=true}
+      }catch(e){}
+    }
+    if(changed){await refreshShows();if(state.view==="home")renderHome()}
+  }catch(e){}
+}
+
 /* ================= boot ================= */
 (async function(){
   try{idb=await openDb()}catch(e){alert("This browser blocks storage (private mode?). Notes will not survive a restart.");}
   updateNet();ensureId();
   if(idb)await refreshShows();
   render();
+  pullBundledPacks();
 })();
 </script>
 </body>
