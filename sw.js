@@ -1,5 +1,5 @@
 /* Show Scout service worker — offline-first app shell */
-const VERSION = "ss-v3";
+const VERSION = "ss-v4";
 const SHELL = [
   "./",
   "index.html",
@@ -31,8 +31,30 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
+  /* navigations: network first (3s), so online users always get the newest app;
+     offline or slow falls back to the cached shell instantly */
+  if (req.mode === "navigate") {
+    e.respondWith((async () => {
+      const cached = await caches.match("index.html");
+      try {
+        const net = await Promise.race([
+          fetch(req),
+          new Promise((_, rej) => setTimeout(() => rej(new Error("slow")), cached ? 3000 : 20000))
+        ]);
+        if (net && net.ok) {
+          const copy = net.clone();
+          caches.open(VERSION).then((c) => c.put("index.html", copy)).catch(() => {});
+          return net;
+        }
+        return cached || net;
+      } catch (err) {
+        return cached || Response.error();
+      }
+    })());
+    return;
+  }
   e.respondWith(
-    caches.match(req, { ignoreSearch: req.mode === "navigate" }).then((hit) => {
+    caches.match(req).then((hit) => {
       const net = fetch(req)
         .then((res) => {
           if (res && (res.ok || res.type === "opaque")) {
@@ -42,13 +64,7 @@ self.addEventListener("fetch", (e) => {
           return res;
         })
         .catch(() => hit);
-      /* navigations: serve cached shell instantly, refresh in background */
-      if (hit) return hit;
-      if (req.mode === "navigate") {
-        return net.then((r) => r || caches.match("index.html"))
-                  .catch(() => caches.match("index.html"));
-      }
-      return net;
+      return hit || net;
     })
   );
 });

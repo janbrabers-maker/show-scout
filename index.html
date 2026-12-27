@@ -714,6 +714,10 @@ async function pullBundledPacks(){
   if(idb)await refreshShows();
   render();
   pullBundledPacks();
+  /* retry pulls: slow first load, flaky venue wifi, or app left open */
+  setTimeout(()=>{if(!shows.length)pullBundledPacks()},6000);
+  setInterval(pullBundledPacks,120000);
+  addEventListener("online",pullBundledPacks);
 })();
 </script>
 </body>
