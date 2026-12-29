@@ -152,9 +152,32 @@ details.std summary{font-size:14px;color:var(--azure);cursor:pointer;padding:4px
 .camrm{background:none;border:none;color:#8a2f0f;font-size:13px;padding:8px 0 0;text-decoration:underline}
 .agrow{display:flex;gap:8px;align-items:center;font-size:14px;margin:2px 0 10px;cursor:pointer}
 .agrow input{width:18px;height:18px;accent-color:#994214}
+.mini.both{background:var(--orange);color:#fff}
+.heart{color:var(--orange);font-size:15px}
+.dhead{background:#fff;border-radius:14px;padding:14px 15px;margin-bottom:10px;box-shadow:0 1px 2px rgba(19,39,68,.07);display:flex;gap:12px;align-items:flex-start}
+.dhead .hl{flex:1;min-width:0}
+.dhead .sub{font-size:13px;color:#6a6d60;margin-top:4px;line-height:1.4}
+.fitpill{flex:none;display:flex;flex-direction:column;align-items:center;border-radius:12px;padding:8px 12px;color:#fff;background:#9aa0a6;min-width:54px}
+.fitpill.hi{background:#2c6e49}.fitpill.mid{background:#6d7f99}
+.fitpill .n{font-family:'Space Grotesk';font-weight:700;font-size:22px;line-height:1}
+.fitpill .l{font-size:9px;letter-spacing:.05em;text-transform:uppercase;margin-top:2px}
+.dtabs{display:flex;gap:6px;margin-bottom:12px;position:sticky;top:calc(env(safe-area-inset-top) + 54px);z-index:4;background:var(--beige);padding:4px 0}
+.dtab{flex:1;border:1px solid var(--dove);background:#fff;border-radius:10px;padding:10px 4px;font-size:13.5px;font-weight:500;color:var(--ink)}
+.dtab.on{background:var(--blue);color:var(--beige);border-color:var(--blue);font-weight:700}
+.dfoot{position:sticky;bottom:0;z-index:6;display:flex;gap:9px;padding:10px 0 calc(env(safe-area-inset-bottom) + 8px);background:linear-gradient(transparent,var(--beige) 30%)}
+.dfoot .main{flex:1;background:var(--blue);color:var(--beige);border:none;border-radius:13px;padding:15px;font-family:'Space Grotesk';font-weight:700;font-size:16px}
+.dfoot .mic{flex:1;background:#fff;color:var(--blue);border:1.5px solid var(--dove);border-radius:13px;padding:15px;font-size:15px;font-weight:500}
+.dfoot .mic.rec{background:#8a2f0f;color:#fff;border-color:#8a2f0f;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.75}}
+.heartbtn{background:none;border:none;font-size:24px;color:var(--dove);padding:2px 8px}
+.heartbtn.on{color:#ff8a65}
+.vrow{display:flex;align-items:center;gap:10px;background:#eef2f5;border-radius:10px;padding:9px 12px;margin-top:8px;font-size:13px}
+.vrow audio{height:32px;max-width:46%}
+.vrow .vs{flex:1;color:#55584e;line-height:1.35}
+.vrow .vdel{background:none;border:none;color:#8a2f0f;font-size:16px;padding:2px 6px}
 </style>
 <div class="ovl" id="detailOvl" hidden>
-  <div class="bar"><h2 id="dName"></h2><button class="closebtn" id="dClose">&#215;</button></div>
+  <div class="bar"><h2 id="dName"></h2><button class="heartbtn" id="dHeart" aria-label="Add to my wishlist">&#9825;</button><button class="closebtn" id="dClose">&#215;</button></div>
   <div class="inner" id="dBody"></div>
 </div>
 
@@ -255,6 +278,8 @@ details.std summary{font-size:14px;color:var(--azure);cursor:pointer;padding:4px
   <input id="syncRepo" placeholder="janbrabers-maker/show-scout-notes" autocapitalize="off" autocorrect="off">
   <label>Access token</label>
   <input id="syncToken" placeholder="github_pat_..." autocapitalize="off" autocorrect="off">
+  <label>Voice transcription key (optional)</label>
+  <input id="sttKeyInp" placeholder="sk-... (OpenAI key, turns voice notes into text)" autocapitalize="off" autocorrect="off">
   <div class="status" id="syncStatus"></div>
   <div class="row"><button id="syncSave">Turn on</button><button class="ghost" id="syncOff">Turn off</button></div>
   <div class="row"><button class="ghost" id="syncNowBtn">Sync now</button><button class="ghost" id="syncClose">Close</button></div>
@@ -284,10 +309,11 @@ function slug(s){return norm(s).slice(0,48)||("b"+Date.now())}
 /* ================= IndexedDB ================= */
 let idb=null;
 function openDb(){return new Promise((res,rej)=>{
-  const r=indexedDB.open("showscout",1);
+  const r=indexedDB.open("showscout",2);
   r.onupgradeneeded=()=>{const d=r.result;
     if(!d.objectStoreNames.contains("shows"))d.createObjectStore("shows",{keyPath:"id"});
-    if(!d.objectStoreNames.contains("notes"))d.createObjectStore("notes",{keyPath:"key"});};
+    if(!d.objectStoreNames.contains("notes"))d.createObjectStore("notes",{keyPath:"key"});
+    if(!d.objectStoreNames.contains("voice"))d.createObjectStore("voice",{keyPath:"id"});};
   r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error);
 })}
 function tx(store,mode){return idb.transaction(store,mode).objectStore(store)}
@@ -349,22 +375,35 @@ function renderHome(){
     box.appendChild(b);
   });
 }
-const FILTERS=[["all","All"],["must","Must visit"],["fit","Strong fit"],["lead","Leads"],["unvisited","Not visited"],["visited","Visited"],["agent","Agent on stand"]];
+function wishAuthors(){ /* authors with at least one wish in this show, me first */
+  const set={};for(const k in showNotes){const r=showNotes[k];if(r.wish&&r.author)set[r.author]=1}
+  if(me)set[me]=1;
+  return Object.keys(set).sort((a,b)=>(a===me?-1:b===me?1:a.localeCompare(b)));
+}
+function wishedBy(brandId,author){const r=showNotes[state.showId+"__"+brandId+"__"+author];return !!(r&&r.wish)}
+function filters(){
+  const f=[["all","All"]];
+  wishAuthors().forEach(a=>f.push(["wl:"+a,"\u2665 "+a]));
+  if(wishAuthors().length>1)f.push(["wl-both","\u2665 Both"]);
+  f.push(["lead","Leads"],["unvisited","Not visited"],["visited","Visited"],["agent","Agent on stand"],["must","\u2605 Must"]);
+  return f;
+}
 function renderShow(){
   const meta=shows.find(s=>s.id===state.showId);
   $("showTitle").textContent=meta?meta.name:"";
   $("sampleBar").hidden=!(showData&&showData.sample);
   const ch=$("chips");ch.textContent="";
-  FILTERS.forEach(([id,label])=>{const c=el("button","chip"+(state.filter===id?" on":""),label);c.addEventListener("click",()=>{state.filter=id;renderShow()});ch.appendChild(c)});
+  filters().forEach(([id,label])=>{const c=el("button","chip"+(state.filter===id?" on":""),label);c.addEventListener("click",()=>{state.filter=id;renderShow()});ch.appendChild(c)});
   renderList();
 }
 function brandList(){const base=(showData&&showData.brands)||[];return base.concat(adhocBrands().filter(a=>!base.some(b=>b.id===a.id)))}
 function passFilter(b,n,others){
   const anyLead=(n&&n.lead)||others.some(o=>o.lead);
   const anyVisited=(n&&n.visited)||others.some(o=>o.visited);
+  if(state.filter.indexOf("wl:")===0)return wishedBy(b.id,state.filter.slice(3));
   switch(state.filter){
     case "must":return !!b.mustVisit;
-    case "fit":return (b.fit||0)>=70;
+    case "wl-both":{const au=wishAuthors();return au.length>1&&au.every(a=>wishedBy(b.id,a))}
     case "lead":return anyLead;
     case "visited":return anyVisited;
     case "unvisited":return !anyVisited;
@@ -391,6 +430,9 @@ function renderList(){
     if((n&&n.lead)||others.some(o=>o.lead))tags.appendChild(el("span","mini lead","LEAD"));
     if((n&&n.visited)||others.some(o=>o.visited))tags.appendChild(el("span","mini seen","SEEN"));
     if(b.agentFlag)tags.appendChild(el("span","mini agent","AGENT"));
+    const wAu=wishAuthors().filter(a=>wishedBy(b.id,a));
+    if(wAu.length>1)tags.appendChild(el("span","mini both","BOTH"));
+    else if(wAu.length)tags.appendChild(el("span","heart","\u2665"));
     if(b.mustVisit)tags.appendChild(el("span","star","\u2605"));
     if(b.fit!=null)tags.appendChild(el("span","fit"+(b.fit>=75?" hi":b.fit>=50?" mid":""),String(b.fit)));
     row.appendChild(tags);
@@ -410,28 +452,85 @@ $("backBtn").addEventListener("click",()=>{state.view="home";state.brandId=null;
 
 /* ================= detail ================= */
 function findBrand(id){return brandList().find(b=>b.id===id)}
+function splitProfile(txt){
+  const intel=[],prof=[];
+  String(txt||"").split("\n").forEach(l=>{
+    if(/^(Where they sell|Retail check|Hyperscout|POS\b)/i.test(l.trim()))intel.push(l.trim());else prof.push(l)});
+  return {intel,prof:prof.join("\n").trim()};
+}
+let lastDetailId=null;
 function openDetail(id){
   state.brandId=id;const b=findBrand(id);if(!b)return;
+  if(!state.dtab)state.dtab="profile";
+  const fresh=lastDetailId!==id;if(fresh){state.dtab="profile";lastDetailId=id}
   $("dName").textContent=b.name;
+  const hb=$("dHeart");const myW=!!(myNote(id)&&myNote(id).wish);
+  hb.textContent=myW?"\u2665":"\u2661";hb.className="heartbtn"+(myW?" on":"");
+  hb.onclick=async()=>{await saveNote(id,{wish:!(myNote(id)&&myNote(id).wish)},b.name,b.adhoc);openDetail(id);renderList()};
   const body=$("dBody");body.textContent="";
   if(showData&&showData.sample&&!b.adhoc)body.appendChild(el("div","samplebar","DEMO brand — invented."));
+  const sp=splitProfile(b.profile);
+  /* header */
+  const hd=el("div","dhead");const hl=el("div","hl");
+  const sub1=[b.category,b.country,b.booth].filter(Boolean).join(" · ");
+  if(sub1)hl.appendChild(el("div","sub",sub1));
+  if(b.markets&&b.markets.length)hl.appendChild(el("div","sub",b.markets.join(" · ")));
+  if(b.website&&String(b.website).indexOf("https://")===0){const a=el("a","weblink",b.website.replace(/^https:\/\/(www\.)?/,""));a.href=b.website;a.target="_blank";a.rel="noopener";a.style.fontSize="13px";hl.appendChild(a)}
+  hd.appendChild(hl);
+  if(b.fit!=null){const fp=el("div","fitpill"+(b.fit>=75?" hi":b.fit>=50?" mid":""));fp.appendChild(el("div","n",String(b.fit)));fp.appendChild(el("div","l",(b.fitLabel||"fit").split("\u00B7")[0].trim().replace(/ fit$/i,"").slice(0,12)));hd.appendChild(fp)}
+  body.appendChild(hd);
+  if(b.mustVisit)body.appendChild(el("div","count","\u2605 Must visit"));
+  /* tabs */
+  const others=otherNotes(id).filter(o=>o.note||o.lead||o.visited||(o.steps&&o.steps.length));
+  const n0=myNote(id);const nCount=others.length+((n0&&(n0.note||n0.lead||n0.visited))?1:0);
+  const tr=el("div","dtabs");
+  [["profile","Profile"],["intel","Intel"],["ask","Ask"],["notes","Notes"+(nCount?" ("+nCount+")":"")]].forEach(([tid,label])=>{
+    const t=el("button","dtab"+(state.dtab===tid?" on":""),label);
+    t.addEventListener("click",()=>{state.dtab=tid;openDetail(id)});tr.appendChild(t)});
+  body.appendChild(tr);
+  if(state.dtab==="profile")buildProfileTab(body,b,sp);
+  else if(state.dtab==="intel")buildIntelTab(body,b,sp);
+  else if(state.dtab==="ask")buildAskTab(body,b);
+  else buildNotesTab(body,b,id);
+  /* footer */
+  const ft=el("div","dfoot");
+  const nb=el("button","main","+ Note");
+  nb.addEventListener("click",()=>{state.dtab="notes";openDetail(id);setTimeout(()=>{const ta=document.querySelector("#dBody .notebox");if(ta)ta.focus()},60)});
+  const mic=el("button","mic"+(recState.on?" rec":""),recState.on?"\u25A0 Stop recording":"\uD83C\uDF99 Dictate");
+  mic.addEventListener("click",()=>toggleDictate(b,id));
+  ft.appendChild(nb);ft.appendChild(mic);
+  body.appendChild(ft);
+  $("detailOvl").hidden=false;if(fresh)$("detailOvl").scrollTop=0;
+}
+function buildProfileTab(body,b,sp){
   if(b.img&&typeof b.img==="string"&&b.img.indexOf("data:image/")===0){const im=el("img","bphoto");im.src=b.img;im.alt=b.name;body.appendChild(im)}
-  if(b.agentFlag){const ab=el("div","agentbox");ab.appendChild(el("b",null,"Agent likely on the stand. "));ab.appendChild(document.createTextNode(b.agentNote||"Ask who owns wholesale in-house."));body.appendChild(ab)}
   const prof=el("div","sec");prof.appendChild(el("h3",null,"Profile"));
-  if(b.fit!=null){const kv=el("div","kv");kv.appendChild(el("span","k","Fit"));kv.appendChild(el("span",null,b.fit+" · "+(b.fitLabel||"")+(b.mustVisit?" · \u2605 must visit":"")));prof.appendChild(kv)}
-  if(b.fitWhy){const p=el("p",null,b.fitWhy);p.style.marginBottom="8px";prof.appendChild(p)}
-  [["Category",b.category],["Price",b.priceRange],["Style",b.style],["Booth",b.booth],["Country",b.country]].forEach(([k,v])=>{if(v){const kv=el("div","kv");kv.appendChild(el("span","k",k));kv.appendChild(el("span",null,String(v)));prof.appendChild(kv)}});
-  if(b.profile)prof.appendChild(el("p",null,b.profile));
-  if(b.website&&String(b.website).indexOf("https://")===0){const a=el("a","weblink",b.website);a.href=b.website;a.target="_blank";a.rel="noopener";prof.appendChild(a)}
-  if(b.instagram&&String(b.instagram).indexOf("https://")===0){const a=el("a","weblink","Instagram: @"+b.instagram.split("/").filter(Boolean).pop());a.href=b.instagram;a.target="_blank";a.rel="noopener";a.style.display="block";a.style.marginTop="4px";prof.appendChild(a)}
+  [["Price",b.priceRange],["Style",b.style]].forEach(([k,v])=>{if(v){const kv=el("div","kv");kv.appendChild(el("span","k",k));kv.appendChild(el("span",null,String(v)));prof.appendChild(kv)}});
+  if(sp.prof)prof.appendChild(el("p",null,sp.prof));
+  if(b.instagram&&String(b.instagram).indexOf("https://")===0){const a=el("a","weblink","Instagram: @"+b.instagram.split("/").filter(Boolean).pop());a.href=b.instagram;a.target="_blank";a.rel="noopener";a.style.display="block";a.style.marginTop="8px";prof.appendChild(a)}
   body.appendChild(prof);
-  if(b.markets&&b.markets.length){const m=el("div","sec");m.appendChild(el("h3",null,"Wholesale markets today"));m.appendChild(el("p",null,b.markets.join(" · ")));body.appendChild(m)}
   if(b.post&&b.post.text){const po=el("div","sec");po.appendChild(el("h3",null,"Latest post (snapshot)"));po.appendChild(el("p","poste","\u201C"+b.post.text+"\u201D"));po.appendChild(el("div","postd",b.post.date||""));body.appendChild(po)}
+}
+function buildIntelTab(body,b,sp){
+  if(b.fitWhy){const w=el("div","sec");w.appendChild(el("h3",null,"Why this fit"+(b.fit!=null?" ("+b.fit+")":"")));w.appendChild(el("p",null,b.fitWhy));body.appendChild(w)}
+  if(b.agentFlag){const ab=el("div","agentbox");ab.appendChild(el("b",null,"Agent likely on the stand. "));ab.appendChild(document.createTextNode(b.agentNote||"Ask who owns wholesale in-house."));body.appendChild(ab)}
+  const retail=sp.intel.filter(l=>/^(Where they sell|Retail check|POS\b)/i.test(l));
+  const hs=sp.intel.filter(l=>/^Hyperscout/i.test(l));
+  if(retail.length){const r=el("div","sec");r.appendChild(el("h3",null,"Where they sell"));
+    retail.forEach(l=>{const p=el("p",null,l.replace(/^(Where they sell|Retail check)[^:]*:\s*/i,""));p.style.marginBottom="6px";r.appendChild(p)});body.appendChild(r)}
+  if(hs.length){const r=el("div","sec");r.appendChild(el("h3",null,"Hyperscout intel"));
+    hs.forEach(l=>{const p=el("p",null,l.replace(/^Hyperscout[^:]*:\s*/i,""));p.style.marginBottom="6px";r.appendChild(p)});body.appendChild(r)}
+  if(!b.fitWhy&&!b.agentFlag&&!retail.length&&!hs.length)body.appendChild(el("p","homehint","No intel on this brand yet. Ask at the stand where they sell and how many doors."));
+}
+function buildAskTab(body,b){
   const qs=el("div","sec");qs.appendChild(el("h3",null,"Ask them"));
   const ul=el("ul","qlist");(b.questions||[]).forEach(q=>ul.appendChild(el("li",null,String(q))));qs.appendChild(ul);
+  if(!(b.questions||[]).length)qs.appendChild(el("p","homehint","No tailored questions for this brand."));
   const std=(showData&&showData.standardQuestions)||DEFAULT_QUESTIONS;
   if(std.length){const de=document.createElement("details");de.className="std";de.appendChild(el("summary",null,"Standard wholesale checklist"));const ul2=el("ul","qlist");std.forEach(q=>ul2.appendChild(el("li",null,String(q))));de.appendChild(ul2);qs.appendChild(de)}
   body.appendChild(qs);
+}
+function buildNotesTab(body,b,id){
   const n=myNote(id)||{};
   const act=el("div","sec");act.appendChild(el("h3",null,"Your notes ("+(me||"")+")"));
   const ar=el("div","actions");
@@ -485,9 +584,96 @@ function openDetail(id){
     if(o.steps&&o.steps.length)ob.appendChild(el("div","who",o.steps.join(" · ")));
     ob.appendChild(el("div",null,o.note||""));body.appendChild(ob);
   });
-  $("detailOvl").hidden=false;$("detailOvl").scrollTop=0;
+  const vbox=el("div");body.appendChild(vbox);renderVoices(vbox,id);
 }
-$("dClose").addEventListener("click",()=>{$("detailOvl").hidden=true;state.brandId=null;renderList()});
+$("dClose").addEventListener("click",()=>{$("detailOvl").hidden=true;state.brandId=null;lastDetailId=null;renderList()});
+
+/* ================= voice notes / dictation ================= */
+let recState={on:false,rec:null,chunks:[],t0:0};
+function sttKey(){return (lsGet("ss_stt",{key:""}).key||"").trim()}
+async function toggleDictate(b,id){
+  if(recState.on){try{recState.rec.stop()}catch(e){recState={on:false,rec:null,chunks:[],t0:0}}return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){alert("This browser cannot record audio.");return}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const mime=(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported("audio/mp4"))?"audio/mp4":((MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported("audio/webm"))?"audio/webm":"");
+    const rec=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+    recState={on:true,rec,chunks:[],t0:Date.now()};
+    const vShow=state.showId;
+    rec.ondataavailable=e=>{if(e.data&&e.data.size)recState.chunks.push(e.data)};
+    rec.onstop=async()=>{
+      stream.getTracks().forEach(t=>t.stop());
+      const blob=new Blob(recState.chunks,{type:rec.mimeType||"audio/webm"});
+      const dur=Math.round((Date.now()-recState.t0)/1000);
+      recState={on:false,rec:null,chunks:[],t0:0};
+      if(blob.size>800){
+        const v={id:vShow+"__"+id+"__"+Date.now(),show:vShow,brand:id,brandName:b.name,adhoc:!!b.adhoc,author:me,blob,mime:blob.type,dur,created:Date.now(),status:"pending",text:null};
+        try{await dbPut("voice",v)}catch(e){alert("Could not save the recording.")}
+      }
+      if(state.brandId===id){state.dtab="notes";openDetail(id)}
+      transcribeQueue();
+    };
+    rec.start();
+    openDetail(id);
+  }catch(e){alert("Microphone blocked. Allow microphone access for Show Scout and try again.")}
+}
+async function renderVoices(box,id){
+  let vs=[];try{vs=(await dbAll("voice")).filter(v=>v.show===state.showId&&v.brand===id&&v.author===me).sort((a,b)=>a.created-b.created)}catch(e){return}
+  if(!vs.length)return;
+  const sec=el("div","sec");sec.appendChild(el("h3",null,"Voice notes"));
+  vs.forEach(v=>{
+    const row=el("div","vrow");
+    const au=document.createElement("audio");au.controls=true;au.preload="none";
+    try{au.src=URL.createObjectURL(v.blob)}catch(e){}
+    row.appendChild(au);
+    let st;
+    if(v.status==="done")st="\u2713 In your note";
+    else if(v.status==="error")st=v.text||"Could not transcribe.";
+    else if(!sttKey())st="Saved ("+v.dur+"s). Add a transcription key in settings (tap \u201Conline\u201D) to auto-convert to text.";
+    else if(!navigator.onLine)st="Saved ("+v.dur+"s) \u00B7 converts to text when internet is back.";
+    else st="Converting to text...";
+    row.appendChild(el("div","vs",st));
+    const del=el("button","vdel","\u00D7");del.setAttribute("aria-label","Delete voice note");
+    del.addEventListener("click",async()=>{if(confirm("Delete this voice note?")){await dbDel("voice",v.id);openDetail(id)}});
+    row.appendChild(del);
+    sec.appendChild(row);
+  });
+  box.appendChild(sec);
+}
+async function appendVoiceText(v,txt){
+  const k=v.show+"__"+v.brand+"__"+(v.author||me);
+  let rec=await dbGet("notes",k);
+  if(!rec)rec={key:k,show:v.show,brand:v.brand,brandName:v.brandName||v.brand,author:v.author||me,note:"",lead:false,visited:false,steps:[],adhoc:!!v.adhoc};
+  rec.note=(rec.note?rec.note+"\n":"")+"\uD83C\uDF99 "+txt;
+  rec.updatedAt=Date.now();
+  await dbPut("notes",rec);
+  if(state.showId===v.show)showNotes[k]=rec;
+  if(typeof queueSync==="function")queueSync();
+}
+let sttBusy=false;
+async function transcribeQueue(){
+  if(sttBusy||!navigator.onLine||!idb)return;
+  const key=sttKey();if(!key)return;
+  sttBusy=true;
+  try{
+    const all=(await dbAll("voice")).filter(v=>v.status==="pending"&&v.author===me).sort((a,b)=>a.created-b.created);
+    for(const v of all){
+      const fd=new FormData();
+      const ext=(v.mime||"").indexOf("mp4")>=0?"m4a":"webm";
+      fd.append("file",new File([v.blob],"note."+ext,{type:v.mime||"audio/webm"}));
+      fd.append("model","whisper-1");
+      let r;
+      try{r=await fetch("https://api.openai.com/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:fd})}catch(e){break}
+      if(r.status===401||r.status===403){v.status="error";v.text="Transcription key rejected. Check it in settings.";await dbPut("voice",v);continue}
+      if(!r.ok)break; /* rate limit or server trouble: retry on the next pass */
+      let txt="";try{txt=((await r.json()).text||"").trim()}catch(e){}
+      v.status="done";v.text=txt;await dbPut("voice",v);
+      if(txt)await appendVoiceText(v,txt);
+      const typing=document.activeElement&&/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName);
+      if(state.brandId===v.brand&&state.showId===v.show&&!typing)openDetail(v.brand);
+    }
+  }finally{sttBusy=false}
+}
 
 /* ================= add show ================= */
 let addTab="pack";
@@ -816,6 +1002,7 @@ function queueSync(){clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(fa
 /* overlay wiring */
 document.querySelector(".netwrap").addEventListener("click",()=>{
   const cfg=syncCfg();$("syncRepo").value=cfg.repo||"";$("syncToken").value=cfg.token||"";
+  $("sttKeyInp").value=sttKey();
   setSyncStatus(cfg.on?("Auto-sync is ON."+(cfg.lastOk?" Last sync "+new Date(cfg.lastOk).toLocaleString():"")):"Auto-sync is off.");
   $("syncOvl").hidden=false;
 });
@@ -829,6 +1016,7 @@ $("syncSave").addEventListener("click",()=>{
 });
 $("syncOff").addEventListener("click",()=>{const c=syncCfg();c.on=false;lsSet("ss_sync",c);setSyncStatus("Auto-sync is off. Manual export still works.");updateNet()});
 $("syncNowBtn").addEventListener("click",()=>{setSyncStatus("Syncing...");syncNow(true)});
+$("sttKeyInp").addEventListener("change",()=>{lsSet("ss_stt",{key:$("sttKeyInp").value.trim()});setSyncStatus($("sttKeyInp").value.trim()?"Transcription key saved on this phone.":"Transcription key removed.");transcribeQueue()});
 
 /* ================= boot ================= */
 (async function(){
@@ -846,6 +1034,10 @@ $("syncNowBtn").addEventListener("click",()=>{setSyncStatus("Syncing...");syncNo
   setInterval(()=>syncNow(false),120000);
   addEventListener("online",()=>syncNow(false));
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncNow(false)});
+  /* voice notes: transcribe whenever internet is there */
+  setTimeout(transcribeQueue,4000);
+  setInterval(transcribeQueue,90000);
+  addEventListener("online",()=>setTimeout(transcribeQueue,1500));
 })();
 </script>
 </body>
