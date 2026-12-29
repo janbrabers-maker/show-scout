@@ -1,5 +1,5 @@
 /* Show Scout service worker — offline-first app shell */
-const VERSION = "ss-v9";
+const VERSION = "ss-v10";
 const SHELL = [
   "./",
   "index.html",
