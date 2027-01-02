@@ -300,6 +300,7 @@ details.std summary{font-size:14px;color:var(--azure);cursor:pointer;padding:4px
   <label>Voice transcription key (optional)</label>
   <input id="sttKeyInp" placeholder="sk-... (OpenAI key, turns voice notes into text)" autocapitalize="off" autocorrect="off">
   <div class="status" id="syncStatus"></div>
+  <div class="status" id="appVer" style="opacity:.7"></div>
   <div class="row"><button id="syncSave">Turn on</button><button class="ghost" id="syncOff">Turn off</button></div>
   <div class="row"><button class="ghost" id="syncNowBtn">Sync now</button><button class="ghost" id="syncClose">Close</button></div>
 </div>
@@ -991,8 +992,12 @@ const DEMO={type:"showscout-pack",id:"demo-show",name:"Demo Show",city:"Florence
 $("demoBtn").addEventListener("click",async()=>{await savePack(JSON.parse(JSON.stringify(DEMO)));renderHome()});
 
 /* ================= service worker + install hint ================= */
+const APP_VER="v12";
 if("serviceWorker" in navigator){
+  let reloaded=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!reloaded){reloaded=true;location.reload()}});
   navigator.serviceWorker.register("sw.js").then(reg=>{
+    setInterval(()=>{try{reg.update()}catch(e){}},60000);
     reg.addEventListener("updatefound",()=>{
       const w=reg.installing;
       w&&w.addEventListener("statechange",()=>{
@@ -1116,6 +1121,8 @@ function setSyncStatus(t){const s=$("syncStatus");if(s)s.textContent=t||""}
 function queueSync(){clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(false),8000)}
 /* overlay wiring */
 document.querySelector(".netwrap").addEventListener("click",()=>{
+  if("serviceWorker" in navigator)navigator.serviceWorker.getRegistration().then(r=>{try{r&&r.update()}catch(e){}});
+  const v=$("appVer");if(v)v.textContent="App version "+APP_VER+" \u00B7 checks for updates automatically";
   const cfg=syncCfg();$("syncRepo").value=cfg.repo||"";$("syncToken").value=cfg.token||"";
   $("sttKeyInp").value=sttKey();
   setSyncStatus(cfg.on?("Auto-sync is ON."+(cfg.lastOk?" Last sync "+new Date(cfg.lastOk).toLocaleString():"")):"Auto-sync is off.");
