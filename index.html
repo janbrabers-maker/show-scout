@@ -44,6 +44,7 @@ button{font-family:inherit;cursor:pointer}
   <div class="mark"><b>Show</b><span> Scout</span></div>
   <div class="spacer"></div>
   <div class="netwrap"><span class="dot" id="netDot"></span><span id="netTxt"></span></div>
+  <button class="qrbtn" id="todayBtn">TODAY</button>
   <button class="whoami" id="whoBtn"></button>
   <button class="qrbtn" id="qrBtn">KIT QR</button>
 </header>
@@ -175,6 +176,20 @@ details.std summary{font-size:14px;color:var(--azure);cursor:pointer;padding:4px
 .vrow audio{height:32px;max-width:46%}
 .vrow .vs{flex:1;color:#55584e;line-height:1.35}
 .vrow .vdel{background:none;border:none;color:#8a2f0f;font-size:16px;padding:2px 6px}
+.pbtns{display:flex;gap:8px;margin-bottom:8px}
+.pbtns .cambtn{flex:1;margin:0}
+.photorow{display:flex;gap:8px;flex-wrap:wrap}
+.pthumb{position:relative;width:31%;min-width:96px}
+.pthumb img{width:100%;border-radius:10px;display:block;border:1px solid var(--line)}
+.plab{font-size:10.5px;color:#6a6d60;margin-top:2px}
+.prm{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:none;background:rgba(19,39,68,.75);color:#fff;font-size:14px;line-height:1}
+.trow{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.trow .tbrand{font-family:'Space Grotesk';font-weight:700;font-size:16px}
+.trow .tmeta{font-size:13px;color:#6a6d60;margin:2px 0 8px}
+.trow .tphotos{display:flex;gap:6px;margin-bottom:8px}
+.trow .tphotos img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.trow .sharebtn{width:100%;background:var(--blue);color:var(--beige);border:none;border-radius:11px;padding:12px;font-family:'DM Sans';font-weight:700;font-size:14.5px}
+.trow .aglead{display:inline-block;font-size:10px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--orange);color:#fff;margin-left:6px}
 </style>
 <div class="ovl" id="detailOvl" hidden>
   <div class="bar"><h2 id="dName"></h2><button class="heartbtn" id="dHeart" aria-label="Add to my wishlist">&#9825;</button><button class="closebtn" id="dClose">&#215;</button></div>
@@ -271,6 +286,10 @@ details.std summary{font-size:14px;color:var(--azure);cursor:pointer;padding:4px
   <p>Jan's contact card and Hyperscout in 90 seconds.</p>
   <button class="qrclose" id="qrClose">Close</button>
 </div>
+<div class="detail" id="todayOvl" hidden>
+  <div class="bar"><h2>Today at the show</h2><button class="closebtn" id="todayClose">&#215;</button></div>
+  <div class="dbody" id="todayBody"></div>
+</div>
 <div class="syncovl" id="syncOvl" hidden>
   <h2>Auto-sync notes</h2>
   <p>Syncs notes between the phones through a private GitHub space, whenever the app is open and has internet. Nothing public. Works alongside manual export.</p>
@@ -309,11 +328,12 @@ function slug(s){return norm(s).slice(0,48)||("b"+Date.now())}
 /* ================= IndexedDB ================= */
 let idb=null;
 function openDb(){return new Promise((res,rej)=>{
-  const r=indexedDB.open("showscout",2);
+  const r=indexedDB.open("showscout",3);
   r.onupgradeneeded=()=>{const d=r.result;
     if(!d.objectStoreNames.contains("shows"))d.createObjectStore("shows",{keyPath:"id"});
     if(!d.objectStoreNames.contains("notes"))d.createObjectStore("notes",{keyPath:"key"});
-    if(!d.objectStoreNames.contains("voice"))d.createObjectStore("voice",{keyPath:"id"});};
+    if(!d.objectStoreNames.contains("voice"))d.createObjectStore("voice",{keyPath:"id"});
+    if(!d.objectStoreNames.contains("photos"))d.createObjectStore("photos",{keyPath:"id"});};
   r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error);
 })}
 function tx(store,mode){return idb.transaction(store,mode).objectStore(store)}
@@ -551,15 +571,28 @@ function buildNotesTab(body,b,id){
   if(n.updatedAt)act.appendChild(el("div","savedat","Saved "+new Date(n.updatedAt).toLocaleString()));
   body.appendChild(act);
 
+  /* booth & meeting photos */
+  const ph=el("div","sec");ph.appendChild(el("h3",null,"Photos (booth, you + contact)"));
+  const pb=el("div","pbtns");
+  [["booth","\uD83D\uDCF7 Booth photo"],["meeting","\uD83E\uDD1D Meeting photo"]].forEach(([kind,label])=>{
+    const btn=el("button","cambtn",label);
+    btn.addEventListener("click",()=>{cardTarget={id,name:b.name,adhoc:b.adhoc,kind};$("cardFile").click()});
+    pb.appendChild(btn);
+  });
+  ph.appendChild(pb);
+  const pt=el("div","photorow");ph.appendChild(pt);
+  renderPhotos(pt,id);
+  body.appendChild(ph);
+
   /* contact captured at the stand */
   const con=el("div","sec");con.appendChild(el("h3",null,"Contact (fill in during or after the chat)"));
   const c=n.contact||{};
-  [["cName","Name",c.name],["cRole","Role",c.role],["cEmail","Email",c.email],["cPhone","Phone",c.phone]].forEach(([cid,ph,val])=>{
-    const inp=el("input","cinput");inp.type=cid==="cEmail"?"email":(cid==="cPhone"?"tel":"text");
-    inp.placeholder=ph;inp.value=val||"";inp.autocapitalize=cid==="cEmail"?"off":"words";
+  [["cName","Name",c.name],["cRole","Role (sales director / owner / agent...)",c.role],["cEmail","Email",c.email],["cPhone","Phone",c.phone],["cLinkedIn","LinkedIn URL",c.linkedin]].forEach(([cid,ph,val])=>{
+    const inp=el("input","cinput");inp.type=cid==="cEmail"?"email":(cid==="cPhone"?"tel":(cid==="cLinkedIn"?"url":"text"));
+    inp.placeholder=ph;inp.value=val||"";inp.autocapitalize=(cid==="cEmail"||cid==="cLinkedIn")?"off":"words";
     inp.addEventListener("input",()=>{
       const cur=(myNote(id)&&myNote(id).contact)||{};
-      cur[{cName:"name",cRole:"role",cEmail:"email",cPhone:"phone"}[cid]]=inp.value;
+      cur[{cName:"name",cRole:"role",cEmail:"email",cPhone:"phone",cLinkedIn:"linkedin"}[cid]]=inp.value;
       saveNote(id,{contact:cur},b.name,b.adhoc);
     });
     con.appendChild(inp);
@@ -573,7 +606,7 @@ function buildNotesTab(body,b,id){
   agencyInp.addEventListener("input",()=>{const cur=(myNote(id)&&myNote(id).contact)||{};cur.agency=agencyInp.value;saveNote(id,{contact:cur},b.name,b.adhoc)});
   con.appendChild(agencyInp);
   const camBtn=el("button","cambtn",n.cardImg?"Retake business card photo":"\uD83D\uDCF7 Photo of business card");
-  camBtn.addEventListener("click",()=>{cardTarget={id,name:b.name,adhoc:b.adhoc};$("cardFile").click()});
+  camBtn.addEventListener("click",()=>{cardTarget={id,name:b.name,adhoc:b.adhoc,kind:"card"};$("cardFile").click()});
   con.appendChild(camBtn);
   if(n.cardImg){const im=el("img","cardimg");im.src=n.cardImg;im.alt="Business card";con.appendChild(im);
     const rm=el("button","camrm","Remove photo");rm.addEventListener("click",async()=>{await saveNote(id,{cardImg:null},b.name,b.adhoc);openDetail(id)});con.appendChild(rm)}
@@ -843,10 +876,31 @@ $("cardFile").addEventListener("change",async e=>{
   const f=e.target.files[0];e.target.value="";if(!f||!cardTarget)return;
   try{
     const dataUri=await compressImage(f,1400,0.72);
-    await saveNote(cardTarget.id,{cardImg:dataUri},cardTarget.name,cardTarget.adhoc);
+    if(cardTarget.kind==="card"){
+      await saveNote(cardTarget.id,{cardImg:dataUri},cardTarget.name,cardTarget.adhoc);
+    }else{
+      const p={id:state.showId+"__"+cardTarget.id+"__"+cardTarget.kind+"__"+Date.now(),
+        show:state.showId,brand:cardTarget.id,brandName:cardTarget.name,adhoc:!!cardTarget.adhoc,
+        kind:cardTarget.kind,author:me,dataUri,created:Date.now(),synced:false};
+      await dbPut("photos",p);
+      queueSync&&queueSync();
+    }
     openDetail(cardTarget.id);
   }catch(err){alert("Could not read that photo.")}
 });
+async function renderPhotos(box,id){
+  let ps=[];try{ps=(await dbAll("photos")).filter(p=>p.show===state.showId&&p.brand===id).sort((a,b)=>a.created-b.created)}catch(e){return}
+  box.textContent="";
+  ps.forEach(p=>{
+    const w=el("div","pthumb");
+    const im=document.createElement("img");im.src=p.dataUri;im.alt=p.kind;w.appendChild(im);
+    const lab=el("div","plab",(p.kind==="booth"?"Booth":"Meeting")+(p.author&&p.author!==me?" · "+p.author:"")+(p.synced?" \u2713":""));
+    w.appendChild(lab);
+    if(p.author===me){const rm=el("button","prm","\u00D7");rm.setAttribute("aria-label","Delete photo");
+      rm.addEventListener("click",async()=>{if(confirm("Delete this photo?")){await dbDel("photos",p.id);openDetail(id)}});w.appendChild(rm)}
+    box.appendChild(w);
+  });
+}
 function compressImage(file,maxSide,quality){
   return new Promise((res,rej)=>{
     const url=URL.createObjectURL(file);
@@ -865,6 +919,53 @@ function compressImage(file,maxSide,quality){
     img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("bad image"))};
     img.src=url;
   });
+}
+
+/* ================= Today / follow-up ================= */
+$("todayBtn").addEventListener("click",()=>{renderToday();$("todayOvl").hidden=false});
+$("todayClose").addEventListener("click",()=>{$("todayOvl").hidden=true});
+function sameDay(ts){const d=new Date(ts),n=new Date();return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate()}
+async function renderToday(){
+  const body=$("todayBody");body.textContent="";
+  let notes=[],photos=[];
+  try{notes=(await dbAll("notes")).filter(n=>n.author===me&&n.updatedAt&&sameDay(n.updatedAt));
+      photos=(await dbAll("photos")).filter(p=>p.author===me&&sameDay(p.created))}catch(e){}
+  const keys={};notes.forEach(n=>keys[n.show+"__"+n.brand]=n);
+  photos.forEach(p=>{const k=p.show+"__"+p.brand;if(!keys[k])keys[k]={show:p.show,brand:p.brand,brandName:p.brandName,author:me}});
+  const items=Object.values(keys);
+  if(!items.length){body.appendChild(el("p","homehint","Nothing captured today yet. Open a brand, add a note, a contact or a photo, and it shows up here for the follow-up."));return}
+  const shows=await dbAll("shows");
+  for(const n of items){
+    const showName=(shows.find(s=>s.id===n.show)||{}).name||n.show;
+    const c=n.contact||{};
+    const row=el("div","trow");
+    const head=el("div","tbrand",n.brandName||n.brand);
+    if(c.isAgent)head.appendChild(el("span","aglead","AGENT LEAD"));
+    row.appendChild(head);
+    const meta=[c.name,c.role,c.agency,c.email].filter(Boolean).join(" \u00B7 ");
+    row.appendChild(el("div","tmeta",(meta||"No contact saved yet")+" \u00B7 "+showName));
+    const myPh=photos.filter(p=>p.show===n.show&&p.brand===n.brand);
+    if(myPh.length){const tp=el("div","tphotos");myPh.forEach(p=>{const im=document.createElement("img");im.src=p.dataUri;im.alt=p.kind;tp.appendChild(im)});row.appendChild(tp)}
+    if(c.linkedin&&String(c.linkedin).indexOf("http")===0){const a=el("a","weblink","LinkedIn profile");a.href=c.linkedin;a.target="_blank";a.rel="noopener";a.style.display="block";a.style.marginBottom="8px";row.appendChild(a)}
+    const sb=el("button","sharebtn",myPh.length?"\uD83D\uDCE4 Share follow-up (photo + message)":"\uD83D\uDCE4 Share follow-up message");
+    sb.addEventListener("click",()=>shareFollowUp(n,c,myPh,showName));
+    row.appendChild(sb);
+    body.appendChild(row);
+  }
+}
+async function shareFollowUp(n,c,myPh,showName){
+  const first=(c.name||"").trim().split(" ")[0];
+  const txt="Hi"+(first?" "+first:"")+", good to meet you today at the "+(n.brandName||"")+" stand at "+showName+"."
+    +(c.isAgent?" As discussed, I work with brands looking for the right agents and would like to stay in touch about that.":" As discussed: Hyperscout matches brands with the right retailers and agents, on data.")
+    +" Here is the photo from today. Let's follow up.\n\nJan Brabers \u00B7 Hyperscout \u00B7 jan@hyperscout.io";
+  let files=[];
+  const pick=myPh.find(p=>p.kind==="meeting")||myPh[0];
+  if(pick){try{const bl=await (await fetch(pick.dataUri)).blob();files=[new File([bl],(n.brandName||"photo").replace(/[^A-Za-z0-9 _-]/g,"")+" "+pick.kind+".jpg",{type:"image/jpeg"})]}catch(e){}}
+  try{
+    if(files.length&&navigator.canShare&&navigator.canShare({files})){await navigator.share({files,text:txt});return}
+    if(navigator.share){await navigator.share({text:txt});return}
+  }catch(e){if(e&&e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(txt);alert("Message copied. Paste it in Mail or LinkedIn; attach the photo from the brand card.")}catch(e){alert(txt)}
 }
 
 /* ================= QR ================= */
@@ -990,6 +1091,20 @@ async function syncNow(manual){
       if(pr.ok)pushed[showId]=stamp;else if(pr.status===401||pr.status===403)throw new Error("token");
     }
     lsSet("ss_sync_pushed",pushed);
+    /* 4. push my photos (upload once, max 8 per pass) */
+    const pbase="https://api.github.com/repos/"+cfg.repo+"/contents/photos";
+    const pend=(await dbAll("photos")).filter(p=>p.author===me&&!p.synced).slice(0,8);
+    for(const p of pend){
+      const slug=(p.brandName||p.brand).replace(/[^A-Za-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,50)||"brand";
+      const d=new Date(p.created);
+      const pad=x=>String(x).padStart(2,"0");
+      const name=(me||"me").toLowerCase()+"-"+p.kind+"-"+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+".jpg";
+      const path=pbase+"/"+encodeURIComponent(p.show)+"/"+encodeURIComponent(slug)+"/"+encodeURIComponent(name);
+      const b64data=(p.dataUri.split(",")[1]||"");if(!b64data)continue;
+      const pr=await fetch(path,{method:"PUT",headers:ghHdr(cfg),body:JSON.stringify({message:"photo "+p.brandName+" "+p.kind+" by "+me,content:b64data})});
+      if(pr.ok||pr.status===422){p.synced=true;await dbPut("photos",p)}
+      else if(pr.status===401||pr.status===403)throw new Error("token");
+    }
     cfg.lastOk=Date.now();lsSet("ss_sync",cfg);updateNet();
     setSyncStatus("Synced "+new Date().toLocaleTimeString().slice(0,5)+(pulled?(" · "+pulled+" new from the team"):""));
     if(pulled&&state.view==="show"){renderList();if(state.brandId)openDetail(state.brandId)}
