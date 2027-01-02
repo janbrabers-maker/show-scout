@@ -992,7 +992,7 @@ const DEMO={type:"showscout-pack",id:"demo-show",name:"Demo Show",city:"Florence
 $("demoBtn").addEventListener("click",async()=>{await savePack(JSON.parse(JSON.stringify(DEMO)));renderHome()});
 
 /* ================= service worker + install hint ================= */
-const APP_VER="v12";
+const APP_VER="v13";
 if("serviceWorker" in navigator){
   let reloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!reloaded){reloaded=true;location.reload()}});
@@ -1094,6 +1094,7 @@ async function syncNow(manual){
         if(rr.ok){body.sha=(await rr.json()).sha;pr=await fetch(base+"/"+encodeURIComponent(name),{method:"PUT",headers:ghHdr(cfg),body:JSON.stringify(body)})}
       }
       if(pr.ok)pushed[showId]=stamp;else if(pr.status===401||pr.status===403)throw new Error("token");
+      else throw new Error("push "+pr.status);
     }
     lsSet("ss_sync_pushed",pushed);
     /* 4. push my photos (upload once, max 8 per pass) */
@@ -1109,12 +1110,15 @@ async function syncNow(manual){
       const pr=await fetch(path,{method:"PUT",headers:ghHdr(cfg),body:JSON.stringify({message:"photo "+p.brandName+" "+p.kind+" by "+me,content:b64data})});
       if(pr.ok||pr.status===422){p.synced=true;await dbPut("photos",p)}
       else if(pr.status===401||pr.status===403)throw new Error("token");
+      else throw new Error("photo "+pr.status);
     }
     cfg.lastOk=Date.now();lsSet("ss_sync",cfg);updateNet();
     setSyncStatus("Synced "+new Date().toLocaleTimeString().slice(0,5)+(pulled?(" · "+pulled+" new from the team"):""));
     if(pulled&&state.view==="show"){renderList();if(state.brandId)openDetail(state.brandId)}
   }catch(e){
-    setSyncStatus(e.message==="token"?"Token rejected. Check repo name and token.":"Could not reach GitHub, will retry.");
+    setSyncStatus(e.message==="token"?"Token rejected. Check repo name and token."
+      :/^(push|photo) /.test(e.message)?"Sync FAILED writing to GitHub ("+e.message+"). A 404 here means the token has no access to the repo: open the token on GitHub, set Repository access to show-scout-notes and Contents to Read and write."
+      :"Could not reach GitHub, will retry.");
   }finally{syncBusy=false}
 }
 function setSyncStatus(t){const s=$("syncStatus");if(s)s.textContent=t||""}
